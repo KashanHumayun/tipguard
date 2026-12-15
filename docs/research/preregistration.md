@@ -104,4 +104,8 @@ bagD is replaced only if one finalist meets the synthC superiority criterion **a
   - **Screening sample:** a seeded random sample (seed 2026121640) of Levelled images, 120 Leeds + 60 Scheuring + 60 Gupta, downloaded to `data/raw/external/afmlevel_subset/` (git-ignored, never committed).
   - **Licence:** the afMLevel-data dataset is CC-BY-4.0. Attribution is via the provenance CSV and the dataset DOI 10.57967/hf/11026.
   - **Conversion from image to surface:** the challenge did not ship its own, so ours is documented as an assumption. Levelled image → resize to 1024 × 1024 → heights in nm (units checked against the official afMLevel train scans' height statistics) → used as S in the official twin with the standard tip, confounder and seed samplers. Its plausibility is checked against the 10 official real-derived train scans only; val is never used.
+- **A3 (2026-12-15, after the screening sample, before any scan was simulated from external images).**
+  - The screen passed 31/120 Leeds, 10/60 Scheuring and 30/60 Gupta images. That gives 41 training-group images, below the ≥ 100 condition.
+  - A second, disjoint, seeded sample (seed 2026121641) of 300 Leeds + 150 Scheuring Levelled images is drawn from the training groups only, and screened with the same unchanged envelope.
+  - The near-duplicate check is done against the 10 official afMLevel train scans (reference lines) instead of the excluded Pyne-Lab images. Downloading those could touch base images of the hidden test split, which we must not access.
 
