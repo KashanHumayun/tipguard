@@ -1,0 +1,64 @@
+{
+ "synthD": {
+  "bagD": {
+   "tau": 0.8272207531877916,
+   "mean": 166.73,
+   "clean_fa": 5,
+   "valid": 305,
+   "premature": 8,
+   "missed": 87
+  },
+  "fused": {
+   "tau": 0.7696333335084137,
+   "mean": 162.78,
+   "clean_fa": 5,
+   "valid": 318,
+   "premature": 6,
+   "missed": 76
+  },
+  "paired": {
+   "delta": -3.95,
+   "ci": [
+    -14.4,
+    6.29
+   ]
+  },
+  "strict_bagD": 207.81,
+  "strict_fused": 225.16,
+  "double_tip_bagD": 333.3,
+  "double_tip_fused": 300.1,
+  "obsDev_healthy": {
+   "bagD": 16,
+   "fused": 15
+  }
+ },
+ "synthB": {
+  "bagD": {
+   "tau": 0.7423538645841633,
+   "mean": 149.97,
+   "clean_fa": 5,
+   "valid": 311,
+   "premature": 9,
+   "missed": 80
+  },
+  "fused": {
+   "tau": 0.530290261390352,
+   "mean": 135.09,
+   "clean_fa": 5,
+   "valid": 332,
+   "premature": 2,
+   "missed": 66
+  },
+  "paired": {
+   "delta": -14.88,
+   "ci": [
+    -27.23,
+    -1.91
+   ]
+  },
+  "strict_bagD": 191.71,
+  "strict_fused": 156.48,
+  "double_tip_bagD": 322.1,
+  "double_tip_fused": 263.0
+ }
+}
