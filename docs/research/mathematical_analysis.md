@@ -210,3 +210,30 @@ GPT's script `tipguard_independent_analysis.py` was rerun by us on the same bund
 
 Naming: the GPT "R9" becomes **R10** here, because R9 is the stratified false-alarm calibration (M5). The onset-innovation features are **R11** and the seam statistic is **R12**.
 
+### M5 correction (2026-12-15): censoring- and nonstationarity-aware check
+
+The first M5 expectation (3.8) assumed a constant per-line hazard. Replaced by an exposure-matched count over **actual** clean CUSUM trajectories: for each degraded scan, the fraction of reference clean trajectories that cross the same fold τ before that scan's onset.
+
+| Reference | Expected premature (official train) | Observed |
+|---|---|---|
+| synthB clean, pooled | 3.1 | 13 |
+| synthB clean, matched pitch × category | 3.6 | 13 |
+
+Follow-up checks:
+- **The simulator alters nothing before onset.** All 9 analytic premature scans regenerated: max|ideal − nominal| = 0.0000 nm before onset; radius exactly 2 nm.
+- **synthB at its own τ:** 9 observed vs 7.9 expected (no excess).
+- **synthB at the official CV τ 0.705:** 16/400 (4.0 %) vs 9.9 expected, a modest **1.6× excess** that is general.
+- **Official analytic:** 9/105 (8.6 %), about 2× synthB's rate (binomial P ≈ 0.03).
+- Pre-onset evidence means are identical (official −2.05 vs synthB −2.05, MWU p = 0.71).
+- 4 of the 13 are non-analytic (3 SimuScan, 1 afMLevel), i.e. domain shift.
+
+**Revised reading of the 13:**
+- ≈ 4 come from the ordinary clean hazard;
+- ≈ 2–3 from a general excess in degraded scans' pre-change segments (cause not identified; the simulator itself is exonerated);
+- ≈ 2–3 look like a chance fluctuation of this particular draw;
+- 4 come from real-derived domain shift.
+
+**Consequence for R9:** stratification by public pitch × category evens out the clean-hazard part, which varies 0–29 % across strata. It cannot touch the chance part, and it touches the domain part only where calibration data exists.
+
+**Revised expectation:** a recovery of roughly 5–10 lines, not the 22-line hindsight ceiling (GPT's 139.65 and our 139.5 are both upper bounds).
+
