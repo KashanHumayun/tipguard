@@ -94,3 +94,14 @@ bagD is replaced only if one finalist meets the synthC superiority criterion **a
 - **A1 (2026-12-15, before any R1 or R2 result).**
   - R1 runs now on synthB and official analytic train only. T1 on synthC is computed only after the single final synthC evaluation, so that no per-scan view of synthC can shape a candidate.
   - T1 false-alarm calibration uses a matched healthy twin for every scan: the same surface, confounders and line rate, the nominal tip held, and an independent noise draw. The T1 statistic for a degraded scan needs that scan's own alternative tip, which clean scans do not have. τ_T1 is the 95th percentile (5 %) or the maximum (strict) of the twin peaks.
+- **A2 (2026-12-15, before any external image was downloaded). R3 data rules, set from the provenance CSVs only.**
+  - **Excluded sources:**
+    - Pyne Lab / Sheffield (114; both challenge studies);
+    - Paderborn (58; DNA origami, high-speed AFM; mentions DNA);
+    - **Daniel E. Rollins – Heath Lab (48)**, because he co-authors the kinetoplast-DNA study the challenge uses (Whittle et al. 2024). Conservative.
+  - **Eligible sources:** University of Leeds AFM Facility (1106), Scheuring Lab (465), Varun Gupta – Heath Lab (210). Only the upstream *train* split is used; the upstream *test* split is never downloaded.
+  - **Held-out source group for R3 evaluation:** Varun Gupta – Heath Lab. **Training groups:** Leeds Facility and Scheuring Lab. No image of the held-out group is used in training or selection.
+  - **Screening sample:** a seeded random sample (seed 2026121640) of Levelled images, 120 Leeds + 60 Scheuring + 60 Gupta, downloaded to `data/raw/external/afmlevel_subset/` (git-ignored, never committed).
+  - **Licence:** the afMLevel-data dataset is CC-BY-4.0. Attribution is via the provenance CSV and the dataset DOI 10.57967/hf/11026.
+  - **Conversion from image to surface:** the challenge did not ship its own, so ours is documented as an assumption. Levelled image → resize to 1024 × 1024 → heights in nm (units checked against the official afMLevel train scans' height statistics) → used as S in the official twin with the standard tip, confounder and seed samplers. Its plausibility is checked against the 10 official real-derived train scans only; val is never used.
+
