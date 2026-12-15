@@ -1,0 +1,141 @@
+{
+ "mu0": -1.7691832685968876,
+ "s0": 1.6755856008268315,
+ "phi": 0.9572407396350036,
+ "vif": 45.773493809945286,
+ "mu1": 2.480066475116505,
+ "I_nom": 3.2155945131322983,
+ "I_eff": 0.07025014359803229,
+ "h": 9.820105943597078,
+ "predicted_delay": 139.7876992221855,
+ "curve": {
+  "1.0": {
+   "as_is": {
+    "mean": 161.96666666666667,
+    "valid": 90,
+    "premature": 13,
+    "missed": 17,
+    "clean_fa": 2
+   },
+   "premature_removed": {
+    "mean": 139.45833333333334,
+    "valid": 99,
+    "premature": 0,
+    "missed": 21,
+    "clean_fa": 2
+   }
+  },
+  "1.25": {
+   "as_is": {
+    "mean": 129.51666666666668,
+    "valid": 96,
+    "premature": 13,
+    "missed": 11,
+    "clean_fa": 2
+   },
+   "premature_removed": {
+    "mean": 105.58333333333333,
+    "valid": 106,
+    "premature": 0,
+    "missed": 14,
+    "clean_fa": 2
+   }
+  },
+  "1.5": {
+   "as_is": {
+    "mean": 108.90833333333333,
+    "valid": 100,
+    "premature": 13,
+    "missed": 7,
+    "clean_fa": 2
+   },
+   "premature_removed": {
+    "mean": 82.71666666666667,
+    "valid": 110,
+    "premature": 0,
+    "missed": 10,
+    "clean_fa": 2
+   }
+  },
+  "1.75": {
+   "as_is": {
+    "mean": 96.31666666666666,
+    "valid": 100,
+    "premature": 13,
+    "missed": 7,
+    "clean_fa": 2
+   },
+   "premature_removed": {
+    "mean": 69.25,
+    "valid": 111,
+    "premature": 0,
+    "missed": 9,
+    "clean_fa": 2
+   }
+  },
+  "2.0": {
+   "as_is": {
+    "mean": 86.14166666666667,
+    "valid": 102,
+    "premature": 13,
+    "missed": 5,
+    "clean_fa": 2
+   },
+   "premature_removed": {
+    "mean": 58.43333333333333,
+    "valid": 113,
+    "premature": 0,
+    "missed": 7,
+    "clean_fa": 2
+   }
+  },
+  "2.5": {
+   "as_is": {
+    "mean": 72.225,
+    "valid": 103,
+    "premature": 13,
+    "missed": 4,
+    "clean_fa": 2
+   },
+   "premature_removed": {
+    "mean": 43.333333333333336,
+    "valid": 114,
+    "premature": 0,
+    "missed": 6,
+    "clean_fa": 2
+   }
+  },
+  "3.0": {
+   "as_is": {
+    "mean": 66.36666666666666,
+    "valid": 103,
+    "premature": 13,
+    "missed": 4,
+    "clean_fa": 2
+   },
+   "premature_removed": {
+    "mean": 36.05,
+    "valid": 115,
+    "premature": 0,
+    "missed": 5,
+    "clean_fa": 2
+   }
+  },
+  "5.0": {
+   "as_is": {
+    "mean": 62.675,
+    "valid": 103,
+    "premature": 13,
+    "missed": 4,
+    "clean_fa": 2
+   },
+   "premature_removed": {
+    "mean": 30.25,
+    "valid": 115,
+    "premature": 0,
+    "missed": 5,
+    "clean_fa": 2
+   }
+  }
+ }
+}
