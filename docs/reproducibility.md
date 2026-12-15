@@ -521,6 +521,26 @@ Three log entries, in this execution order: 18a (gating on frozen exp10_hard), 1
 - **Runtime:** online detector 7.5 to 11.8 ms per line on the author's laptop (`run.log`, experiment log).
 - **Log:** [EXP-20261215-21](experiment_log.md#exp-20261215-21--freeze-the-final-detector-bagd-and-verify-the-online-implementation-pass)
 
+### exp22_integrate
+
+- **Purpose:** CV evaluation of the full frozen pipeline (bagD + LR type classifier + E5 reconstruction), and the final bundle `tipguard_full.pkl`.
+- **Prerequisites:** exp21 (`tipguard_bagD.pkl`), exp05 (`descriptors.npz`, cert cache), exp06 (`radius_truth_train.npz`, `e5_radius_cv.npz`, exp03 bounds cache), exp09 `train` features, S0.6 surface truth.
+- **Commands (build first: `run.py` reads its timing):**
+  ```bash
+  OMP_NUM_THREADS=2 PYTHONPATH=. .venv/bin/python experiments/exp22_integrate/build_full.py
+  OMP_NUM_THREADS=2 PYTHONPATH=. .venv/bin/python experiments/exp22_integrate/run.py
+  ```
+- **Outputs:** `data/processed/final/tipguard_full.pkl`, `results/metrics/exp22_{build_full,integrate}.json`, `exp22_surface_per_scan.csv`, leaderboard entry `exp22_tipguard_full`.
+- **Runtime:** `build_full.py` about 45 min on a loaded machine (many replayed audit runs); `run.py` a few minutes.
+- **Report:** `experiments/exp22_integrate/REPORT.md`.
+
+### exp23_final (prepared, not run)
+
+- **Purpose:** the single locked official-validation evaluation (`val_once.py`) and a wrapper for the official blind-test CLI (`blind_submit_tipguard.py`).
+- **Guard:** `val_once.py` refuses without `--i-am-sure` and if `results/metrics/exp23_val_once.json` or its `.lock` exists. It has NOT been run.
+- **Protocol:** official `score.py run` with `src.models.tipguard:make_detector`; tau from `calibrate_threshold` on pooled train+val clean peaks (5 %), plus a strict tau just above the maximum pooled clean peak; official `score_scans`.
+- **Blind helper:** `blind_submit_tipguard.py --tau TAU ...` forwards to the official `blind_submit.py` with the same detector factory (`--tau` mandatory).
+
 ## Final detector
 
 The frozen detector is `tipguard_bagD`: nine HistGradientBoosting members (variant D, seeds 0 to 8), mean of member log-likelihood ratios per line, CUSUM with k = 1, clip 5, s0 10. Online implementation: `src/models/tipguard.py::TipGuardDetector`.
@@ -534,6 +554,8 @@ Rebuild from a fresh clone (each step's commands are in the sections above):
 5. exp19 `run.py`. `train_D.py` reads `data/processed/exp19/llr_train_members.npz` and `exp19/run.py::evaluate_stream`.
 6. exp18 `train_D.py` produces `data/processed/exp18/modelD_seed0..8.pkl`. Member s trains on synthHard (400) + obsTrain (420) + the first 2180 scans of exp19's seed-s permutation of synthTrain + synthTrain2.
 7. exp21 `freeze.py` loads those nine pickles via `obs_eval.members("bagD")`, writes `data/processed/final/tipguard_bagD.pkl`, runs the online-versus-offline equivalence check and the official causality audit on four official-train scans (scan_train_010, 038, 005, 032), and times the online detector. It also needs the exp09 `train` feature cache and the decoded cache.
+
+`data/processed/final/tipguard_full.pkl` (exp22 `build_full.py`) adds the type classifier, the E5 radius model and `tau_internal` to the same bagD members; `TipGuardDetector` uses them only for the last-line class vector and `finalize()`, never for p_deg.
 
 The selected k = 1 comes from exp20 (`select_and_compare.py`, synthB). `freeze.py` hard-codes `k=1.0`; it does not read `exp20_selection.json`. Running exp20 first is therefore for provenance only, not a build dependency.
 
