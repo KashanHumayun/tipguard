@@ -214,3 +214,22 @@ bagD is replaced only if one finalist meets the synthC superiority criterion **a
   - **R12: seam (transition) statistic (GPT seam residual).**
     - Exploratory only: a noisy-image version needs a noise-robust opening. Report its separation on r4Dev pairs. No go decision this round.
 
+
+- **A8 (2026-12-15 ~20:45 CET, after R6/R9 results, before any R6×R7 training or R10/R11 result). Compute allocation by demonstrated value; R6×R7 factorial pilot.**
+  - **Headroom figures (verified from the bagD CV per-scan table):**
+    - official-train degraded DNA at 1 nm/px: 5 scans (4 afMLevel, 1 SimuScan), penalty 2,156 → optimistic ceiling 17.97 mean lines. Two of them are already valid at 112 and 41 lines, and the SimuScan one is premature, so the sensitivity headroom is 2 missed afMLevel scans (1,384 lines);
+    - analytic beads at 1 nm/px: 9 scans, penalty 2,725 → ceiling 22.7 lines.
+  - **Order:** R10/R11 pilots (cheap) first. Full 9-member retraining only if the factorial pilot below shows complementary gain.
+  - **R6 × R7 factorial pilot (single model, before any 9-member retraining):**
+    - one HGB with the bagD member hyperparameters, in 4 cells: (existing features, existing data), (+R6 features, existing data), (existing features, + DNA-like data), (+R6, + DNA-like);
+    - the number of training lines is matched across cells by subsampling to the smallest cell, seed 2026121690;
+    - DNA-like data = new R7 level-E scans (dnaTrain 160, dnaDev 80; new surfaces; seed 2026121691), at both pitches;
+    - each cell is scored with its own CUSUM (k = 1, h = 10) and τ from its own set's clean scans (5 %):
+      - on dnaDev: mean latency, valid/premature/missed, clean false alarms;
+      - on synthB: no-regression check.
+    - **Scale-up gate:** the combined cell improves dnaDev mean by ≥ 20 lines over the reference cell AND by ≥ 10 over the better single intervention, with synthB mean not worse by more than +5 lines.
+  - **R9 note (no change to its verdict):**
+    - V5 is not a reparameterisation of a group-specific threshold. With x′ = a_s x + b_s and fixed k, S′ = a_s · CUSUM(x; k_s), with k_s = (k − b_s)/a_s, so V5 is a group-specific CUSUM drift. Its alarm times are not a monotone function of the k = 1 path.
+    - On synthCal (λ = 20), k_s ranges from −3.3 (grating) to 1.27 (1 nm/px bacteria).
+    - The tiny clean variance of gratings (sd 0.09–0.15) gives scale factors of 2.7–3.4. This is the mechanism behind V5's healthy-alarm failure under domain shift.
+  - **R9 tail uncertainty:** with 50 clean scans per cell, the 95th percentile rests on 2–3 observations. 9 of 12 cells have bootstrap CI half-widths above 0.05. Any future stratified calibration keeps hierarchical shrinkage and reports these CIs.
