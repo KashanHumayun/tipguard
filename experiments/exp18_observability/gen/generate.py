@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "experiments/exp14_
 import generate as g14  # noqa: E402  (also brings exp12 common)
 from generate import *  # noqa: E402,F401,F403
 
-SETS = {"obsTest": (40, 2026121518), "obsTrain": (60, 2026121519), "obsDev": (40, 2026121701), "obsE": (40, 2026121711)}  # obsDev: A9
+SETS = {"obsTest": (40, 2026121518), "obsTrain": (60, 2026121519), "obsDev": (40, 2026121701), "obsE": (40, 2026121711), "obsF": (40, 2026121721)}  # obsDev: A9
 SCEN = ["S0", "S1", "S2", "S3", "S4", "S5", "S6"]
 
 

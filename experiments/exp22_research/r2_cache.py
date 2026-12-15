@@ -22,7 +22,7 @@ def main(sets):
     B = load_bundle(paths.DATA_PROCESSED / "final" / "tipguard_bagD.pkl")
     OUT.mkdir(parents=True, exist_ok=True)
     for name in sets:
-        assert name != "synthC" or "--final" in sys.argv, "synthC is final-evaluation only"
+        assert name not in ("synthC", "synthF", "obsF") or "--final" in sys.argv, "sealed set: final evaluation only"
         es, X = O.load(name)
         L = {s: np.mean([llr_from_proba(m.predict_proba(x)[:, 1], prior) for m, prior in B["members"]], axis=0) for s, x in X.items()}
         np.savez(OUT / f"llr_{name}.npz", **L)

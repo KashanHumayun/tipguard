@@ -362,3 +362,44 @@ bagD is replaced only if one finalist meets the synthC superiority criterion **a
     - **Engineering:** official `audit_causality` passes; online = offline ≤ 1e-9; median ≤ 50 ms/line; blind-input compatibility (no category/source); dependencies pinned.
     - Bootstrap: 2,000 resamples, seed 20261215. One finalist, so no Holm adjustment.
     - **Any failure → bagD ships.** synthC results are not used to change anything.
+
+- **A12 (2026-12-16 ~00:45 CET, before synthF/obsF exist). Optimisation phase against Fusion.**
+  - **Status.**
+    - A11 verdict unchanged: bagD is the protocol winner.
+    - For the competition, `tipguard_fusion_v1` (FUSION_FREEZE.json; audited, REPORT_post_A11_selection.md) is the current strongest candidate. bagD is the fallback.
+    - Both are frozen and unchanged. The submission is not finalised, and official validation stays sealed until final selection.
+  - **Reference to beat.** Every new candidate is compared with **Fusion**, not with bagD.
+  - **Workstreams (exploratory on development data):**
+    - (1) per-scan oracle headroom across bagD, GRU and Fusion;
+    - (2) fusion weights that depend on resolution (pixel size is public);
+    - (3) conservative or adaptive fusion driven by causal reliability indicators;
+    - (4) robust evidence aggregation against persistent clean-scan evidence;
+    - (5) hybrid official + synthetic GRU training with strict fold isolation (reopened by the team; the A11 closure applied to the A11 submission only);
+    - (6) simulator-supervised likelihood learning, only if headroom and compute feasibility are shown first.
+  - **Development data:**
+    - allowed: synthB, synthD, synthE, synthCal, obsTrain, obsDev, obsE and the r-sets; official train in 5-fold CV, descriptive and for fold-isolated training only;
+    - not allowed for any development or tuning: synthC (opened in A11), obsTest (used in A11), official validation (sealed).
+  - **Fresh confirmation data, generated now and sealed until the candidate freeze.** Same generators, new seeds, collision-checked.
+    - **synthF:** 2,000 scans, synthB generator and category weights, class × pitch balanced (200 per cell), master seed 2026121720.
+    - **obsF:** 40 observability surfaces (280 scans), seed 2026121721.
+    - Feature extraction may run on them. No detector evidence, p_deg or metric is computed on them before the freeze (the `r2_cache` guard requires `--final`).
+  - **Finalists.**
+    - At most **2**. Each is fully specified (rule, parameters, weights, preprocessing) and frozen with SHA-256 before synthF/obsF are opened.
+    - A finalist must first beat Fusion on development data: pooled synthB + synthD + synthE mean at 5 % τ ≤ Fusion − 5, with the same sign on at least 2 of the 3 sets.
+    - Candidates trained on official labels (workstream 5) are judged on development data by nested 5-fold official CV only, with each fold's model trained without that fold.
+  - **Confirmation gate.** Each finalist vs Fusion, paired over identical scans. Bootstrap 4,000 resamples, seed 2026121722. With 2 finalists, 97.5 % CIs (Bonferroni).
+    - **P1 (superiority):** synthF mean latency at the official 5 % τ (each detector's τ from the synthF clean peaks): Δ ≤ −5 lines and CI upper bound < 0.
+    - **N1:** synthF strict-τ Δ, CI upper bound < +10.
+    - **N2:** obsF healthy alarms (S1–S3, at each detector's synthF τ) ≤ Fusion + 3; S4–S6 valid detections show no McNemar-significant decrease.
+    - **N3:** official 5-fold CV (per-fold τ from training-fold clean scans; fold-isolated models where official labels are used):
+      - mean Δ CI upper bound < +15;
+      - clean FA ≤ Fusion + 1;
+      - premature ≤ Fusion + 2.
+    - **N4:** CV type macro-F1 (LR_aug at the detector's trigger) ≥ Fusion − 0.03 (point estimate).
+    - **E (engineering):** as in A11 (causality audit, online = offline ≤ 1e-9, median ≤ 50 ms/line, blind input, dependencies).
+    - **Decision:**
+      - If one or more finalists pass every item, the passer with the best P1 point estimate replaces Fusion as the competition candidate.
+      - Otherwise Fusion stays.
+      - bagD is reported on synthF/obsF descriptively.
+      - synthF/obsF are opened once and are not used to change anything afterwards.
+  - **Timeline:** candidate freeze by Thu 17 Dec 12:00 CET; confirmation right after; hard stop 18:00. Deliverable preparation continues in parallel.
