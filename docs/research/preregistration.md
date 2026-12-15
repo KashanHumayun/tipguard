@@ -403,3 +403,44 @@ bagD is replaced only if one finalist meets the synthC superiority criterion **a
       - bagD is reported on synthF/obsF descriptively.
       - synthF/obsF are opened once and are not used to change anything afterwards.
   - **Timeline:** candidate freeze by Thu 17 Dec 12:00 CET; confirmation right after; hard stop 18:00. Deliverable preparation continues in parallel.
+
+- **A12.1 (2026-12-16 ~00:55 CET, before any Phase 1–4 result below). Scan-adaptive robust fusion (CFAR-inspired).**
+  - Notation:
+    - B(t) and G(t) are the frozen bagD and GRU evidence;
+    - D(t) = G(t) − B(t);
+    - prefix = lines 0–102 (guaranteed healthy);
+    - m = median(D[prefix]);
+    - s = max(1.4826·MAD(D[prefix]), 0.5·s0), a floor at half the reference scale;
+    - s0 = median over the clean scans of the estimation sets of 1.4826·MAD(D[prefix]).
+    - s0 is cross-fitted on development data: estimated on two of synthB, synthD and synthE, applied to the third.
+  - **Phase 1 (audit, descriptive):**
+    - Statistics of D over the prefix and over the post-prefix region: median, MAD, OLS slope, lag-1 autocorrelation, fraction positive, longest positive run.
+    - Groups (synthB, synthD, synthE pooled):
+      - ordinary clean scans;
+      - extreme clean scans (Fusion peak ≥ that set's Fusion 5 % τ);
+      - double tips recovered only by Fusion (Fusion valid, bagD not valid).
+    - Prediction of clean-score inflation from the prefix: Spearman correlations and AUC for extreme vs ordinary. A prefix window of 20–102 is reported as a sensitivity check for the GRU warm-up.
+  - **Phase 2 (fixed grid, 16 cells, nothing else):** E(t) = B(t) + w·s0·clip((D(t) − λm)/σ, −c, c), with
+    - w ∈ {0.25, 0.5};
+    - λ ∈ {0, 1};
+    - σ ∈ {s0 (fixed), s (scan-adaptive)};
+    - c ∈ {∞, 2}.
+    - The cells (λ = 0, σ = s0, c = ∞) are the plain weighted fusions at w = 0.25 and 0.5 (controls; w = 0.5 is Fusion exactly).
+    - The same CUSUM is used throughout (clip ±5, k = 1, h = 10).
+  - **Phase 3, run only if Phase 1 shows that extreme clean scans differ from recovered double tips in slow-drift statistics (lag-1 autocorrelation or longest positive run):**
+    - D_slow = causal EMA of D with α = 1/32, started at m;
+    - D_fast = D − D_slow;
+    - E = B + w·s0·[clip(D_fast/s, −2, 2) + clip((D_slow − m)/s, −c_s, c_s)];
+    - w ∈ {0.25, 0.5}, c_s ∈ {0.5, 1} (4 cells).
+  - **Phase 4 (domain adaptation; official labels allowed in fold-isolated training):**
+    - (a) the hybrid GRU of A12 workstream 5, already running;
+    - (b) a per-fold logistic adaptation layer on official training-fold degraded scans only (labelled lines; pre-onset lines are negatives; clean scans never used). Inputs [B, G] and [B, G, D − m], each with a pixel-size interaction. The output logit − logit(prior) is the evidence for the same CUSUM.
+    - Judged by nested CV against Fusion.
+  - **Evaluation of every cell vs Fusion:**
+    - 5 % τ mean latency per set and pooled, with a paired bootstrap;
+    - strict τ; valid / premature / missed; per class;
+    - obs healthy alarms (obsDev, obsE, obsTrain; S1–S3) at the synthE τ;
+    - official CV (per-fold τ);
+    - calibration stability: 1,000 draws of 40 clean scans per synth set, with τ from the draw, giving the mean ± sd of latency and the held-out false-alarm rate.
+    - Classification F1 (CV) for the finalist only.
+  - **Selection:** at most one new finalist. It must pass the A12 development pre-gate against Fusion (pooled ≤ −5 with the same sign on at least 2 of 3 sets; for Phase 4(b), CV only). Among passers, the best pooled 5 % mean is chosen. Confirmation follows the A12 synthF/obsF gate. Frozen models are not modified.
