@@ -1,0 +1,12 @@
+{
+  "experiment": "exp01_features",
+  "split": "train",
+  "seed": 20261215,
+  "ref_end": 103,
+  "z_clip": 5.0,
+  "rolling": {"window": 200, "gap": 20},
+  "cusum": {"k_step": 1.0, "k_drift": 0.5, "drift_alpha": 0.05, "s0": 10.0},
+  "selection": {"n_features": 3, "criterion": "training-fold pooled line AUROC (post-onset degraded lines vs clean lines >= ref_end), excluding trace-retrace family"},
+  "cv": {"n_folds": 5, "stratify": "class x pitch", "target_far": 0.05},
+  "notes": "Hyperparameters pre-declared; no tuning on held-out folds. Val split never read."
+}

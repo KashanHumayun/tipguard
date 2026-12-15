@@ -1,0 +1,7 @@
+{"experiment_id":"EXP-20261215-16","N":3000,"seeds":[0,1,2],
+ "cells":{"base":{"S":3000,"H":0,"W":0},"hard":{"S":2600,"H":400,"W":0},"switch":{"S":2600,"H":0,"W":400},
+  "hard_switch":{"S":2200,"H":400,"W":400},"hard_w100":{"S":2500,"H":400,"W":100},"hard_w200":{"S":2400,"H":400,"W":200}},
+ "pool_S":["synthTrain","synthTrain2"],"hyperparameters":"exp10 HGB via exp10 fit()","cusum":"exp10 config (k in 0,1,2 chosen on synthA; clip 5; s0 10)",
+ "subsampling":"rng=np.random.default_rng(seed); perm of S pool first (prefix), then perm of W (prefix), so W doses are nested per seed",
+ "strict_tau":"nextafter(max peak of training-fold clean scans, +inf) per fold","bootstrap":{"n":2000,"seed":20261215},
+ "register_leaderboard":false}

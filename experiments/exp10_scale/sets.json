@@ -1,0 +1,20 @@
+{
+  "sets": {
+    "synthTrain2": {
+      "n_per_class_pitch": 200,
+      "master_seed": 2026121510,
+      "interleave": true,
+      "keep": ["height_trace", "height_retrace", "max_abs_D_per_line", "tip_radius_per_line"],
+      "purpose": "2nd training corpus, same balance as synthTrain (exp10)"
+    },
+    "synthHard": {
+      "n_scans": 400,
+      "pitch": 1.0,
+      "frac_clean": 0.5,
+      "categories": ["circular_fibers", "bacteria", "pores", "beads", "linear_fibers"],
+      "master_seed": 2026121511,
+      "keep": ["height_trace", "height_retrace", "max_abs_D_per_line", "tip_radius_per_line"],
+      "purpose": "hard negatives: 1 nm/px, 50% clean, rest balanced over 4 degraded classes, premature-alarm-prone scene types (exp10)"
+    }
+  }
+}

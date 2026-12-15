@@ -1,0 +1,31 @@
+{
+  "experiment_id": "EXP-20261215-04",
+  "title": "Synthetic scans from the official digital twin + exact train truth",
+  "generator": "src/preprocessing/synth.py (official simulator recipe, verified bit-exact on 132/132 analytic train scans)",
+  "sets": {
+    "synthA": {
+      "n_per_class_pitch": 10,
+      "master_seed": 2026121504,
+      "purpose": "generalisation test + training data"
+    },
+    "synthTrain": {
+      "n_per_class_pitch": 100,
+      "master_seed": 2026121506,
+      "interleave": true,
+      "keep": [
+        "height_trace",
+        "height_retrace",
+        "max_abs_D_per_line",
+        "tip_radius_per_line"
+      ],
+      "purpose": "training corpus for learned detectors/classifiers (exp09); true_surface regenerable via generate_surface(category, surface_seed)"
+    }
+  },
+  "surface_kind_weights": "train analytic category frequencies (computed at run time)",
+  "class_pitch_balance": "equal",
+  "tip_and_onset_sampling": "official tips.sample_tip_schedule(kind, seed=tip_seed, pixel_size_nm)",
+  "confounders_and_rate": "official twin.sample_confounders(seed), twin.sample_line_rate_hz(seed, pitch)",
+  "first_observable_definition": "first line >= onset with max_x |ideal_degraded - ideal_nominal| > 0.3 nm (noise-free); matches 132/132 train manifests",
+  "limitations": "Analytic surfaces only (SimuScan / afMLevel bases not shipped).",
+  "justification": "The official starter notebook (starter/quickstart_challenge_3_10.ipynb, section 1) says the simulator can be used 'to generate synthetic training data'."
+}

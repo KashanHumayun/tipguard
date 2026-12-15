@@ -1,0 +1,20 @@
+{
+  "experiment_id": "EXP-20261215-05",
+  "title": "Degradation-type classification (classes 1-4): oracle vs realistic change line",
+  "split": "train only (150 scans; 120 degraded). Val never read.",
+  "folds": "configs/cv_folds_train.json via src.evaluation.cv_eval.fold_of (shared protocol)",
+  "seed": 20261215,
+  "descriptors": "src/models/classifier.py DESCRIPTOR_NAMES (19) + pitch flag",
+  "models": {
+    "LR_oracle": "StandardScaler + LogisticRegression(C=1.0, max_iter=5000), trained on descriptors at c = y0",
+    "LR_aug": "same, trained on descriptors at c in {y0, y0+25, y0+50, y0+100} (lag-robust)",
+    "HGB_aug": "HistGradientBoostingClassifier(max_depth=3, learning_rate=0.05, max_iter=200, random_state=seed), augmented descriptors (secondary)"
+  },
+  "test_conditions": {
+    "oracle": "c = true onset y0",
+    "lag50": "c = y0 + 50",
+    "baseline_trigger": "c = official baseline trigger at the per-fold tau (cv_eval protocol); untriggered scans -> class 0"
+  },
+  "upto": 1023,
+  "notes": "All settings pre-declared before running; no tuning on held-out folds."
+}

@@ -1,0 +1,27 @@
+seed 0 trained/loaded (45s)
+seed 1 trained/loaded (83s)
+seed 2 trained/loaded (122s)
+seed 3 trained/loaded (160s)
+seed 4 trained/loaded (226s)
+seed 5 trained/loaded (264s)
+seed 6 trained/loaded (296s)
+seed 7 trained/loaded (327s)
+seed 8 trained/loaded (359s)
+m0         k=0.0 synthA 184.2 | LB FA 3 92/15/13 mean 155.1 dbl 15 | strict FA 3 92/13/15 mean 153.2 | top clean ['scan_train_038', 'scan_train_032']
+m1         k=0.0 synthA 181.7 | LB FA 3 91/16/13 mean 157.1 dbl 14 | strict FA 2 89/4/27 mean 210.8 | top clean ['scan_train_038', 'scan_train_032']
+m2         k=0.0 synthA 185.9 | LB FA 2 91/14/15 mean 153.8 dbl 15 | strict FA 1 88/8/24 mean 176.7 | top clean ['scan_train_066', 'scan_train_074']
+m3         k=0.0 synthA 194.8 | LB FA 2 89/18/13 mean 164.8 dbl 13 | strict FA 2 84/5/31 mean 236.8 | top clean ['scan_train_038', 'scan_train_032']
+m4         k=1.0 synthA 168.7 | LB FA 2 88/14/18 mean 166.0 dbl 13 | strict FA 1 89/11/20 mean 167.5 | top clean ['scan_train_074', 'scan_train_013']
+m5         k=0.0 synthA 178.3 | LB FA 2 91/15/14 mean 161.7 dbl 14 | strict FA 1 90/14/16 mean 170.6 | top clean ['scan_train_066', 'scan_train_038']
+m6         k=0.0 synthA 174.0 | LB FA 2 90/17/13 mean 162.1 dbl 14 | strict FA 2 89/14/17 mean 166.5 | top clean ['scan_train_032', 'scan_train_099']
+m7         k=0.0 synthA 171.0 | LB FA 3 91/15/14 mean 161.9 dbl 14 | strict FA 2 90/5/25 mean 208.0 | top clean ['scan_train_038', 'scan_train_032']
+m8         k=0.0 synthA 182.3 | LB FA 4 88/17/15 mean 160.0 dbl 12 | strict FA 1 88/9/23 mean 178.9 | top clean ['scan_train_038', 'scan_train_074']
+bag012     k=0.0 synthA 180.8 | LB FA 2 89/18/13 mean 165.4 dbl 14 | strict FA 1 90/15/15 mean 158.9 | top clean ['scan_train_066', 'scan_train_032']
+bag345     k=0.0 synthA 182.0 | LB FA 2 90/17/13 mean 164.6 dbl 14 | strict FA 1 90/8/22 mean 186.7 | top clean ['scan_train_038', 'scan_train_066']
+bag678     k=0.0 synthA 175.4 | LB FA 3 90/15/15 mean 156.4 dbl 13 | strict FA 2 90/13/17 mean 168.7 | top clean ['scan_train_038', 'scan_train_032']
+bag9       k=0.0 synthA 181.1 | LB FA 2 90/17/13 mean 161.4 dbl 14 | strict FA 2 90/13/17 mean 166.0 | top clean ['scan_train_038', 'scan_train_032']
+members_m1 {'mean': 160.27407407407406, 'sd': 4.188427435531862, 'values': [155.1, 157.1, 153.8, 164.8, 166.0, 161.7, 162.1, 161.9, 160.0]}
+members_strict {'mean': 185.42499999999998, 'sd': 27.032270452800173, 'values': [153.2, 210.8, 176.7, 236.8, 167.5, 170.6, 166.5, 208.0, 178.9]}
+bags3_m1 {'mean': 162.15833333333333, 'sd': 4.96496055707731, 'values': [165.4, 164.6, 156.4]}
+bags3_strict {'mean': 171.41666666666666, 'sd': 14.08469421432752, 'values': [158.9, 186.6, 168.7]}
+bag9 vs exp10_hard (LB tau): (6.958333333333333, [-2.116875, 19.25187499999999])  vs exp09: (-12.525, [-36.784166666666664, 10.17770833333332])

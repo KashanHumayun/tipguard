@@ -1,0 +1,27 @@
+{
+  "experiment_id": "EXP-20261215-06",
+  "title": "Post-onset tip radius reconstruction (radius RMSE, classes 1-2) on train, shared 5-fold CV",
+  "split": "train only; val never read",
+  "truth": "data/processed/exp06/radius_truth_train.npz (R_eff = max(R, r_plat) from tip_params; validated vs simulator.tips, max err 1.9e-6 nm)",
+  "per_line_bounds": "data/processed/exp03/bounds_train/<scan>.npz (cert = exp(official apparent_log_radius), flank bound) -- produced by exp03, read-only",
+  "folds": "configs/cv_folds_train.json via src.evaluation.cv_eval.fold_of (models fitted on training folds only)",
+  "baseline_triggers": "results/metrics/leaderboard/official_baseline_per_scan.csv (trig, pred_cls; tau per fold)",
+  "R0_nm": 2.0,
+  "estimators": {
+    "E0_do_nothing": "R0 everywhere",
+    "E1_official_baseline": "BaselineDetector.finalize tip_radius_per_line",
+    "E2_prior_curve": "R0 before t; after t the training-fold mean onset-aligned R_eff curve of the (oracle/predicted) class",
+    "E3_bound_calibrated": "R0 before t; after t: gain * exp(centered rolling q25 of log cert, window 101) -> isotonic non-decreasing (blunting/generic) or post-t median (fracture); gain = training-fold median of R/bound on post-onset lines",
+    "E4_bound_shrunk": "E3 averaged with E2 using weight w fitted on training folds (grid 0..1 step 0.1)",
+    "E5_learned_offline": "HistGradientBoostingRegressor(max_iter=300, learning_rate=0.05, random_state=0) on per-line offline window features of cert/flank, trained on training-fold class 1-2 scans (every 2nd line); prediction -> isotonic non-decreasing -> clip [2, 45]. Uses no trigger and no class.",
+    "E5b_learned_offline_logtarget": "E5 with log(R) regression target (pre-declared variant), exp back, isotonic, clip"
+  },
+  "scenarios": {
+    "a": "oracle onset t = y0 and oracle class",
+    "b": "t = baseline trigger (per-fold tau), oracle class; no trigger -> R0",
+    "c": "t = baseline trigger, class = baseline argmax (1 -> ramp, 2 -> step, else generic); no trigger -> R0",
+    "d": "fully offline (E5): no trigger, no class"
+  },
+  "seed": 0,
+  "threads": "OMP_NUM_THREADS=2"
+}

@@ -1,0 +1,15 @@
+{
+  "experiment_id": "EXP-20261215-00",
+  "title": "Reproduce official BaselineDetector on the train split",
+  "detector": "evaluation.baseline:BaselineDetector",
+  "split": "train (150 scans); val untouched",
+  "delivery": "prediction-gated .afmr via official score.py run",
+  "workers": 4,
+  "predictions_dir": "data/processed/pred_baseline_train",
+  "tau_protocols": {
+    "train_clean_calibrated": "metrics.calibrate_threshold on the 30 train clean scans, target FAR 0.05 (allowed = 1)",
+    "organizer_reported": 0.5000257179162494
+  },
+  "official_command": "sh setup_env.sh python code/evaluation/score.py run --detector evaluation.baseline:BaselineDetector --manifest data/gated/train/manifest.json --scans data/gated/train --out <OUT> --workers 4",
+  "seed": "n/a (deterministic detector)"
+}

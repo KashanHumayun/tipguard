@@ -1,0 +1,10 @@
+{
+  "experiment_id": "EXP-20261215-08",
+  "title": "Audit / red team: harness recomputation, causality, tau fragility, generalisation, label assumptions, power",
+  "split": "train only (val and hidden never read)",
+  "seed": 20261215,
+  "methods_audited": ["official_baseline", "exp02_ghost_corr_pos"],
+  "bootstrap": {"n_boot_tau": 1000, "target_far": 0.05},
+  "causality": {"n_scans_per_detector": 5, "cuts": [150, 400, 700], "decoy_seed": 20261215},
+  "power": {"alpha": 0.05, "power": 0.8, "test": "paired two-sided, normal approximation"}
+}

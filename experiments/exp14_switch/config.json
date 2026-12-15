@@ -1,0 +1,16 @@
+{
+  "experiment_id": "EXP-20261215-14",
+  "title": "Counterfactual negatives: train on scans whose surface changes mid-scan under a clean tip (simulation evidence only)",
+  "sets": {
+    "synthSwitch": {"n": 400, "master_seed": 2026121514, "frac_clean_tip": 0.7, "clean_mix": {"category_switch": 0.5, "same_category_reseed": 0.25, "height_step": 0.25},
+                    "switch_row_range": [150, 900], "onset_row_range": [150, 900], "min_onset_switch_gap": 50, "height_steps_nm": [-15, -5, 5, 15], "pitches": [1.0, 5.0]},
+    "switchTest": {"n_clean": 60, "clean_mix": {"category_switch": 30, "same_category_reseed": 15, "height_step": 15}, "n_switch_deg": 20, "master_seed": 2026121515}
+  },
+  "reuse": "experiments/exp12_counterfactual/common.py build_surface/build_schedule + official simulate_scan; synth.observability for first_observable_line",
+  "training": {"exp14_hard_switch": ["synthTrain", "synthTrain2", "synthHard", "synthSwitch"]},
+  "model": "HistGradientBoostingClassifier(max_iter=200, learning_rate=0.1, max_leaf_nodes=31, l2_regularization=1.0, random_state=0) as exp10",
+  "cusum": {"k_candidates": [0.0, 1.0, 2.0], "clip": 5.0, "s0": 10.0, "selection": "lowest mean latency on synthA at FAR<=5% (as exp10)"},
+  "tau_for_switchTest": "metrics.calibrate_threshold on synthA clean peaks, FAR 0.05, per model",
+  "bootstrap": {"n": 2000, "seed": 20261215},
+  "seed": 20261215
+}

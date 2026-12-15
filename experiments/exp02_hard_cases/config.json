@@ -1,0 +1,11 @@
+{
+ "max_offset_nm": 65.0,
+ "ref_lines": 103,
+ "ewma_lines": 16.0,
+ "peakdrop": {
+  "max_peaks": 8,
+  "min_prominence_nm": 0.5,
+  "noise_factor": 4.0,
+  "scale_floor_nm": 0.5
+ }
+}

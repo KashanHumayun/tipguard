@@ -1,0 +1,3 @@
+{"fusions":{"F1":"max of p/tau_fold over D3,ghost,baseline","F2":"max of p/tau_fold over D3,ghost","F3":"sum of z-scored logits (clean training-fold line stats) over D3,ghost,baseline","F4":"D3/tau3 unless ghost/tau_g>=1 for >=5 consecutive lines (gate open while run>=5) then max(D3/tau3, ghost/tau_g)"},
+"inputs":{"D3":"data/processed/exp03/pdeg_exp03_D3_hgb_k2.npz (+ d3_calib_llr.npz, cusum k=2, s0=5)","ghost":"data/processed/exp02/pdeg_exp02_ghost_corr_pos.npz","baseline":"data/processed/pred_baseline_train/<sid>.npz"},
+"ms_per_line":{"F1":37.69,"F2":35.10,"F3":37.69,"F4":35.10},"bootstrap":{"n":2000,"seed":20261215},"exp09":"not used (no pdeg files present)"}

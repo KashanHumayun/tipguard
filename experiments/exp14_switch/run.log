@@ -1,0 +1,8 @@
+exp14_hard_switch: 3800 scans / 3459978 lines, prior 0.391, 56s
+synthA k=0.0: FAR 0.05 {'valid': 63, 'premature': 2, 'missed': 15} lat 185.4
+synthA k=1.0: FAR 0.05 {'valid': 60, 'premature': 2, 'missed': 18} lat 194.4
+synthA k=2.0: FAR 0.05 {'valid': 59, 'premature': 1, 'missed': 20} lat 189.6
+exp14_hard_switch {"n_scans": 150, "FAR": 0.06666666666666667, "n_false_alarms": 2, "n_clean": 30, "valid": 88, "premature": 16, "missed": 16, "latency_mean": 169.625, "latency_median": 81.0, "valid_latency_median": 52.0} -151.625 [-196.37437500000001, -111.23062500000002]
+exp10_n3000_hard tau 0.9428175368650026 clean alarm {'alarms': 24, 'n': 60, 'rate': 0.4, 'wilson95': [0.28569303003765506, 0.5263417560579315]}
+exp14_hard_switch tau 0.9418605380651155 clean alarm {'alarms': 6, 'n': 60, 'rate': 0.1, 'wilson95': [0.04664219945723587, 0.20149694492511044]}
+done 61.69718895800179

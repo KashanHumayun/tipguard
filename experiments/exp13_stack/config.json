@@ -1,0 +1,12 @@
+{
+  "experiment_id": "EXP-20261215-13",
+  "title": "Feature-level stacking of ghost-tracker features into the exp09 learned detector",
+  "variants": {"exp13_stack_ghost": "exp09 features + 18 ghost columns, one model",
+               "exp13_stack_ghost_pitch": "same features, separate HGB per pitch (1, 5 nm/px)"},
+  "ghost_columns": "experiments/exp13_stack/ghost_stack.py (2 trackers (corr, pd; EnvelopeAsymmetryTracker DROPPED: ~300 ms/line at 1 nm/px = ~18 h extraction, and exp02 flagged it negative) x {s_max,s_top10,s_pos} x {raw, running max, EWMA16}); NaN before line 103",
+  "training": "synthTrain only (1000 scans); no official data used for fitting or selection",
+  "model": "HistGradientBoostingClassifier(max_iter=200, learning_rate=0.1, max_leaf_nodes=31, l2_regularization=1.0, random_state=0) as exp09",
+  "cusum": {"k_candidates": [0.0, 1.0, 2.0], "clip": 5.0, "s0": 10.0, "selection": "lowest mean latency on synthA at FAR<=5% (tau from synthA clean); ties -> fewer premature"},
+  "bootstrap": {"n": 2000, "seed": 20261215},
+  "seed": 20261215
+}

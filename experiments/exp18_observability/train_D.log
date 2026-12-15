@@ -1,0 +1,15 @@
+D seed 0 (20s)
+D seed 1 (36s)
+D seed 2 (53s)
+D seed 3 (69s)
+D seed 4 (86s)
+D seed 5 (105s)
+D seed 6 (125s)
+D seed 7 (145s)
+D seed 8 (165s)
+bagD       k=2.0 synthA 154.4 | LB FA 2 84/8/28 mean 185.0 dbl 10 | strict FA 1 82/7/31 mean 187.3 | top clean ['scan_train_099', 'scan_train_074']
+bagD012    k=2.0 synthA 159.7 | LB FA 2 83/6/31 mean 183.6 dbl 10 | strict FA 1 81/6/33 mean 186.6 | top clean ['scan_train_074', 'scan_train_099']
+bagD345    k=2.0 synthA 152.5 | LB FA 2 84/9/27 mean 182.1 dbl 11 | strict FA 1 82/9/29 mean 187.7 | top clean ['scan_train_013', 'scan_train_099']
+bagD678    k=0.0 synthA 178.8 | LB FA 3 92/13/15 mean 155.8 dbl 15 | strict FA 1 91/9/20 mean 170.8 | top clean ['scan_train_066', 'scan_train_032']
+bag9 recomputed: m1 161.4 strict 166.0
+bagD vs bag9  m1: (23.608333333333334, [-0.8008333333333333, 52.126458333333325])  strict: (21.3, [-3.2170833333333335, 49.702499999999986])

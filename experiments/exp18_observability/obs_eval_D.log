@@ -1,0 +1,10 @@
+exp10_hard   tau_synthA   tau 0.943 | S0:4/40 S1:4/40 S2:22/40 S3:8/40 S4:26/2/12 m235 obs26/40 S5:20/4/16 m338 obs20/36 S6:18/6/16 m299 obs18/33
+exp10_hard   tau_offtrain tau 0.903 | S0:6/40 S1:6/40 S2:24/40 S3:13/40 S4:26/5/9 m208 obs26/40 S5:21/6/13 m296 obs21/36 S6:21/8/11 m264 obs20/33
+bag9         tau_synthA   tau 0.937 | S0:4/40 S1:4/40 S2:21/40 S3:10/40 S4:26/2/12 m233 obs26/40 S5:20/5/15 m332 obs20/36 S6:18/6/16 m288 obs17/33
+bag9         tau_offtrain tau 0.904 | S0:4/40 S1:5/40 S2:24/40 S3:14/40 S4:26/7/7 m221 obs26/40 S5:18/7/15 m310 obs18/36 S6:20/9/11 m261 obs19/33
+bagD         tau_synthA   tau 0.336 | S0:2/40 S1:0/40 S2:10/40 S3:4/40 S4:27/1/12 m196 obs27/40 S5:14/1/25 m378 obs14/36 S6:18/1/21 m299 obs18/33
+bagD         tau_offtrain tau 0.457 | S0:0/40 S1:0/40 S2:8/40 S3:4/40 S4:26/1/13 m209 obs26/40 S5:13/1/26 m382 obs13/36 S6:17/1/22 m306 obs17/33
+bag9 tau_synthA {'healthy_S1_S3_alarm': {'only_b': 2, 'only_a': 1, 'p': 1.0}, 'degraded_valid': {'only_b': 2, 'only_a': 2, 'p': 1.0}}
+bag9 tau_offtrain {'healthy_S1_S3_alarm': {'only_b': 2, 'only_a': 2, 'p': 1.0}, 'degraded_valid': {'only_b': 2, 'only_a': 6, 'p': 0.2890625}}
+bagD tau_synthA {'healthy_S1_S3_alarm': {'only_b': 1, 'only_a': 21, 'p': 1.0967254638671875e-05}, 'degraded_valid': {'only_b': 9, 'only_a': 14, 'p': 0.4048728942871094}}
+bagD tau_offtrain {'healthy_S1_S3_alarm': {'only_b': 0, 'only_a': 31, 'p': 9.313225746154785e-10}, 'degraded_valid': {'only_b': 10, 'only_a': 22, 'p': 0.050102459732443094}}

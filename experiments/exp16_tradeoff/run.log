@@ -1,0 +1,140 @@
+base 0 k 2.0 lb 174.5 strict 188.6 swAlarm 14 23s
+base 1 k 2.0 lb 175.2 strict 182.3 swAlarm 11 24s
+base 2 k 1.0 lb 163.2 strict 167.9 swAlarm 25 22s
+hard 0 k 0.0 lb 155.1 strict 153.2 swAlarm 24 20s
+hard 1 k 0.0 lb 157.1 strict 210.8 swAlarm 24 23s
+hard 2 k 0.0 lb 153.8 strict 176.7 swAlarm 26 26s
+switch 0 k 2.0 lb 189.4 strict 200.7 swAlarm 4 27s
+switch 1 k 1.0 lb 177.2 strict 178.7 swAlarm 7 27s
+switch 2 k 1.0 lb 160.7 strict 177.4 swAlarm 5 26s
+hard_switch 0 k 0.0 lb 159.5 strict 162.5 swAlarm 4 25s
+hard_switch 1 k 0.0 lb 176.6 strict 244.1 swAlarm 9 69s
+hard_switch 2 k 1.0 lb 183.9 strict 187.7 swAlarm 6 61s
+hard_w100 0 k 0.0 lb 170.0 strict 284.8 swAlarm 13 65s
+hard_w100 1 k 2.0 lb 176.1 strict 181.6 swAlarm 11 93s
+hard_w100 2 k 2.0 lb 195.9 strict 203.4 swAlarm 12 60s
+hard_w200 0 k 0.0 lb 162.2 strict 211.0 swAlarm 13 65s
+hard_w200 1 k 2.0 lb 192.3 strict 208.1 swAlarm 11 66s
+hard_w200 2 k 0.0 lb 158.5 strict 165.2 swAlarm 10 51s
+{
+ "effects": {
+  "official_lb_latency": {
+   "hard": {
+    "est": -9.043055555555554,
+    "ci95": [
+     -24.124166666666685,
+     4.0941666666666405
+    ],
+    "excludes0": false
+   },
+   "switch": {
+    "est": 11.398611111111151,
+    "ci95": [
+     0.7032986111111239,
+     22.16017361111113
+    ],
+    "excludes0": true
+   },
+   "interaction": {
+    "est": 13.202777777777726,
+    "ci95": [
+     -1.0311111111111209,
+     28.247638888888854
+    ],
+    "excludes0": false
+   }
+  },
+  "official_strict_latency": {
+   "hard": {
+    "est": 6.555555555555586,
+    "ci95": [
+     -7.665729166666648,
+     18.80309027777782
+    ],
+    "excludes0": false
+   },
+   "switch": {
+    "est": 11.933333333333337,
+    "ci95": [
+     2.8982291666666367,
+     20.89305555555555
+    ],
+    "excludes0": true
+   },
+   "interaction": {
+    "est": 11.844444444444406,
+    "ci95": [
+     -0.4619444444443594,
+     26.202499999999976
+    ],
+    "excludes0": false
+   }
+  },
+  "switchTest_clean_alarm_rate": {
+   "hard": {
+    "est": 0.07499999999999997,
+    "ci95": [
+     0.027777777777777783,
+     0.11944444444444446
+    ],
+    "excludes0": true
+   },
+   "switch": {
+    "est": -0.24722222222222223,
+    "ci95": [
+     -0.35277777777777775,
+     -0.1472222222222222
+    ],
+    "excludes0": true
+   },
+   "interaction": {
+    "est": -0.11666666666666661,
+    "ci95": [
+     -0.20569444444444454,
+     -0.027777777777777846
+    ],
+    "excludes0": true
+   }
+  }
+ },
+ "dose": [
+  {
+   "cell": "hard",
+   "w": 0,
+   "sw_alarm": 0.41111111111111115,
+   "lb_mean": 155.32500000000002,
+   "strict_mean": 180.2388888888889,
+   "sw_catswitch": 0.7000000000000001
+  },
+  {
+   "cell": "hard_w100",
+   "w": 100,
+   "sw_alarm": 0.20000000000000004,
+   "lb_mean": 180.69444444444443,
+   "strict_mean": 223.25555555555556,
+   "sw_catswitch": 0.27777777777777773
+  },
+  {
+   "cell": "hard_w200",
+   "w": 200,
+   "sw_alarm": 0.18888888888888888,
+   "lb_mean": 170.96944444444443,
+   "strict_mean": 194.78055555555557,
+   "sw_catswitch": 0.25555555555555554
+  },
+  {
+   "cell": "hard_switch",
+   "w": 400,
+   "sw_alarm": 0.10555555555555556,
+   "lb_mean": 173.32500000000002,
+   "strict_mean": 198.09444444444443,
+   "sw_catswitch": 0.11111111111111112
+  },
+  {
+   "slope_lb_lines_per_100W": 2.901031746031764
+  },
+  {
+   "slope_strict_lines_per_100W": 1.3197619047619027
+  }
+ ]
+}

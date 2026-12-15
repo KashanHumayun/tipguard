@@ -1,0 +1,12 @@
+{
+  "experiment_id": "EXP-20261215-10",
+  "title": "Scale the synthetic corpus (3000 scans) and add hard negatives (synthHard); same learner/CUSUM as exp09",
+  "sets": "experiments/exp10_scale/sets.json (synthTrain2: 2000 scans, master seed 2026121510; synthHard: 400 scans 1 nm/px, master seed 2026121511)",
+  "features": "unchanged exp09 feature_matrix; cached under data/processed/exp09/feats/<set> (extract.py of exp09 reused as is)",
+  "training_sets": {"exp10_n3000": ["synthTrain", "synthTrain2"], "exp10_n3000_hard": ["synthTrain", "synthTrain2", "synthHard"]},
+  "model": "HistGradientBoostingClassifier(max_iter=200, learning_rate=0.1, max_leaf_nodes=31, l2_regularization=1.0, random_state=0) as exp09",
+  "cusum": {"k_candidates": [0.0, 1.0, 2.0], "clip": 5.0, "s0": 10.0, "selection": "lowest mean latency on synthA at FAR<=5% (tau from synthA clean); ties -> fewer premature (as exp09)"},
+  "learning_curve": {"pool": "synthTrain+synthTrain2", "n_scans": [1000, 2000, 3000], "subset_seeds": [0, 1, 2], "k": "k selected for exp10_n3000", "subsets": "balanced over class x pitch"},
+  "ms_per_line": "8.97 reused from exp09 (feature pipeline and model size unchanged)",
+  "seed": 20261215
+}

@@ -1,0 +1,13 @@
+{
+  "experiment_id": "EXP-20261215-09",
+  "title": "Learned per-line evidence model trained ONLY on simulator scans (synthTrain), evaluated on official train",
+  "training_data": "data/processed/synth/synthTrain (exp04, official twin recipe, seeds disjoint from official manifests and synthA)",
+  "selection_data": "data/processed/synth/synthA (held-out synthetic; used to choose k)",
+  "evaluation_data": "official train (150) via src/evaluation/cv_eval.py; the model never saw official scans; tau per fold from training-fold clean scans",
+  "features": "src/models/learned_detector.py FEATURE_COLUMNS (41): exp01 z-features vs lines 0..102, raw scene descriptors, certificate/flank/combined tip bounds (log, dev, 16-line low-quantile dev, informative fraction), 32-line means of key z, reference context, pitch flag",
+  "labels": "positive y >= first_observable_line (and >= 103); negative clean + pre-onset lines >= 103; excluded: y < 103, onset..first_observable-1, all post-onset lines of unobservable scans",
+  "model": "HistGradientBoostingClassifier(max_iter=200, learning_rate=0.1, max_leaf_nodes=31, l2_regularization=1.0, random_state=0) -- identical hyperparameters to exp03 D3 (fold-trained on official train) for a clean comparison of training data",
+  "cusum": {"k_candidates": [0.0, 1.0, 2.0], "clip": 5.0, "s0": 10.0, "selection": "lowest mean latency on synthA at FAR <= 5% (tau from synthA clean scans); ties -> fewer premature"},
+  "learning_curve": {"n_scans": [50, 100, 200, 400, "all"], "subset_seeds": [0, 1, 2], "subsets": "balanced over class x pitch"},
+  "seed": 20261215
+}

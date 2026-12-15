@@ -1,0 +1,4 @@
+{"experiment_id":"EXP-20261215-11","title":"exp05 type classifier on exp09 triggers","seed":20261215,
+"detector":"exp09_synth_hgb (p_deg from data/processed/exp09/pdeg_exp09_synth_hgb.npz, per-fold tau, trig from leaderboard per-scan csv)",
+"classifier":"exp05 LR_aug and HGB_aug, trained per fold on the other 4 folds' degraded scans at lags (0,25,50,100) after true onset; applied at exp09 trigger line",
+"bootstrap":{"n":2000,"seed":20261215,"unit":"scans"},"val_data":"never read"}

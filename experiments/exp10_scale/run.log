@@ -1,0 +1,22 @@
+{'synthTrain': 1000, 'synthTrain2': 2000, 'synthHard': 400}
+exp10_n3000: trained on 3000 scans / 2731074 lines, prior 0.439, 304s
+exp10_n3000 synthA k=0.0: FAR 0.05 {'valid': 65, 'premature': 1, 'missed': 14} lat 194.4
+exp10_n3000 synthA k=1.0: FAR 0.05 {'valid': 60, 'premature': 2, 'missed': 18} lat 196.8
+exp10_n3000 synthA k=2.0: FAR 0.05 {'valid': 61, 'premature': 1, 'missed': 18} lat 165.6
+exp10_n3000 {"n_scans": 150, "FAR": 0.06666666666666667, "n_false_alarms": 2, "n_clean": 30, "valid": 80, "premature": 9, "missed": 31, "latency_mean": 186.38333333333333, "latency_median": 67.5, "valid_latency_median": 25.0} -134.86666666666667 [-178.53895833333334, -95.59583333333335]
+by_pitch {'1nm': (248.48333333333332, 1, 32, 6, 22), '5nm': (124.28333333333333, 1, 48, 3, 9)}
+by_class {'blunting': (144.4, 24, 2, 4), 'fracture': (169.53333333333333, 20, 3, 7), 'double_tip': (357.0, 9, 2, 19), 'debris': (74.6, 27, 2, 1)}
+exp10_n3000_hard: trained on 3400 scans / 3092726 lines, prior 0.418, 87s
+exp10_n3000_hard synthA k=0.0: FAR 0.05 {'valid': 63, 'premature': 3, 'missed': 14} lat 182.4
+exp10_n3000_hard synthA k=1.0: FAR 0.05 {'valid': 60, 'premature': 1, 'missed': 19} lat 208.4
+exp10_n3000_hard synthA k=2.0: FAR 0.05 {'valid': 59, 'premature': 2, 'missed': 19} lat 194.9
+exp10_n3000_hard {"n_scans": 150, "FAR": 0.1, "n_false_alarms": 3, "n_clean": 30, "valid": 93, "premature": 15, "missed": 12, "latency_mean": 154.45833333333334, "latency_median": 60.5, "valid_latency_median": 42.0} -166.79166666666666 [-211.36520833333333, -126.49104166666672]
+by_pitch {'1nm': (208.15, 1, 42, 11, 7), '5nm': (100.76666666666667, 2, 51, 4, 5)}
+by_class {'blunting': (131.56666666666666, 26, 4, 0), 'fracture': (140.5, 24, 4, 2), 'double_tip': (287.1, 16, 4, 10), 'debris': (58.666666666666664, 27, 3, 0)}
+curve {'n': 1000, 'seed': 0, 'official_mean': 210.65833333333333, 'official_far': 0.06666666666666667, 'official_vpm': [76, 9, 35], 'official_delta': -110.59166666666667}
+curve {'n': 1000, 'seed': 1, 'official_mean': 178.10833333333332, 'official_far': 0.06666666666666667, 'official_vpm': [84, 11, 25], 'official_delta': -143.14166666666668}
+curve {'n': 1000, 'seed': 2, 'official_mean': 191.375, 'official_far': 0.06666666666666667, 'official_vpm': [81, 13, 26], 'official_delta': -129.875}
+curve {'n': 2000, 'seed': 0, 'official_mean': 183.4, 'official_far': 0.06666666666666667, 'official_vpm': [80, 10, 30], 'official_delta': -137.85}
+curve {'n': 2000, 'seed': 1, 'official_mean': 185.00833333333333, 'official_far': 0.06666666666666667, 'official_vpm': [82, 9, 29], 'official_delta': -136.24166666666667}
+curve {'n': 2000, 'seed': 2, 'official_mean': 187.81666666666666, 'official_far': 0.06666666666666667, 'official_vpm': [81, 8, 31], 'official_delta': -133.43333333333334}
+curve {'n': 3000, 'seed': 0, 'official_mean': 186.38333333333333, 'official_far': 0.06666666666666667, 'official_vpm': [80, 9, 31], 'official_delta': -134.86666666666667}

@@ -1,0 +1,87 @@
+{
+  "experiment": "exp03_tipbound",
+  "split": "train only (val never read)",
+  "seed": 20261215,
+  "cv": {
+    "n_folds": 5,
+    "stratify": "class x pitch",
+    "shuffle": true,
+    "random_state": 20261215,
+    "target_far": 0.05,
+    "note": "identical folds and tau protocol to exp01 (tau = metrics.calibrate_threshold on training-fold clean scans)"
+  },
+  "bounds": {
+    "cert": "exp(evaluation.baseline.apparent_log_radius) per line, official CONFIG",
+    "flank": "src/features/tip_bounds.FlankBoundStream defaults (1 nm/px: delay 2, half_window 2, smooth 3; 5 nm/px: delay 1, half_window 1, smooth 1; 6 sigma margin, COUNT 2) -- chosen on simulator scans only",
+    "combined": "min(cert, flank) per line (nan-aware)"
+  },
+  "D1_D2_settings": {
+    "A_perline": {
+      "window": 1,
+      "q": 0.25,
+      "ref_q": 0.5,
+      "margin_log": 0.405465,
+      "clip": 1.0
+    },
+    "B_win16": {
+      "window": 16,
+      "q": 0.25,
+      "ref_q": 0.25,
+      "margin_log": 0.262364,
+      "clip": 1.0
+    },
+    "C_win32": {
+      "window": 32,
+      "q": 0.25,
+      "ref_q": 0.25,
+      "margin_log": 0.405465,
+      "clip": 1.0
+    },
+    "common": {
+      "ref_end": 103,
+      "k_min": 10,
+      "s0": 5.0
+    }
+  },
+  "D3": {
+    "model": "sklearn HistGradientBoostingClassifier(max_iter=200, learning_rate=0.1, max_leaf_nodes=31, l2_regularization=1.0, random_state=0)",
+    "inputs": "exp01 static z (17) + log cert, log flank, their deviation from the scan's own ref (lines<103 median), 16-line past low-quantile of each minus ref, informative flags",
+    "labels": "positive: degraded lines y >= first_observable_line (unobservable scans' post-onset lines excluded; lines y0..first_obs-1 excluded); negative: clean lines and pre-onset lines; only lines >= 103",
+    "cusum_k": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "llr_clip": 6.0,
+    "tau_calibration": "nested: inner 4-fold OOF llr for outer-training clean scans"
+  },
+  "D4": "OR-ensemble: x = max(p_best / tau_best, p_baseline / tau_baseline) per line, fold taus from training clean scans; recalibrated tau on x",
+  "notes": "All settings pre-declared before looking at CV results. Any extra variant is logged as post-hoc in REPORT.md.",
+  "veto_variants": {
+    "added": "2026-12-15 after D1/D2/D3 results (coordinator suggestion) -> logged as an added, not post-hoc-tuned, variant",
+    "rule": "if the line's combined bound <= R_veto(pitch) the tip is certified sharp: S <- S * shrink (reset when shrink = 0)",
+    "R_veto_nm": {
+      "1": 3.5,
+      "5": 3.5
+    },
+    "R_veto_rationale": "same rule as pre-declared (about the bound's reading for the nominal R0=2 tip), re-derived after the bug fix: simulator ridge/step bound for R0=2 reads 3.3 nm at both pitches",
+    "variants": {
+      "D2c_A_veto_reset": {
+        "base": "A_perline",
+        "shrink": 0.0
+      },
+      "D2c_A_veto_half": {
+        "base": "A_perline",
+        "shrink": 0.5
+      },
+      "D3_k3_veto_half": {
+        "base": "D3 k=3 llr CUSUM",
+        "shrink": 0.5
+      }
+    }
+  },
+  "D4_variants": {
+    "D4_D3k3_or_baseline": "x = max(p_D3k3/tau_D3, p_base/tau_base) per fold; p = x/(1+x); tau re-calibrated on nested OOF for D3 part, training scans for baseline part"
+  },
+  "bug_fix_log": "2026-12-15: radius_upper_bound picked a spurious sphere root for cone-regime drops (bounds too blunt; 5 nm/px floor read 6-7 nm for R0=2). Fixed (cap-depth check), unit test added; ALL exp03 results regenerated."
+}
