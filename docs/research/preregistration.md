@@ -1,0 +1,94 @@
+# Research phase pre-registration (R1–R3)
+
+Written on 2026-12-15, **before** the final test set (synthC) was generated and before any R2 or R3 candidate was scored.
+The commit that adds this file timestamps it. Changes after that commit go to the amendment log at the bottom, with reasons. Earlier text is never rewritten.
+
+## 0. Reference and fallback
+
+- **Reference:** the frozen bagD (`data/processed/final/tipguard_bagD.pkl`, commit 7c2139f). It averages the per-line LLRs of its 9 HGB members, then runs a one-sided CUSUM (k = 1, clip ±5, s0 = 10). bagD stays the submission unless section 4 is met in full.
+- **Research cutoff:** Thu 17 Dec 18:00 CET is the latest possible cutoff, not a target. Each research line stops as soon as its own stopping rule fires.
+
+## 1. Data roles (fixed)
+
+| Set | Size | Role | May be used for |
+|---|---|---|---|
+| synthTrain, synthTrain2, synthHard, obsTrain | existing | training | fitting models only |
+| **synthB** (master seed 2026121520) | 500 (100 clean) | **development** | all R2/R3 hyperparameter choices, calibration fits, picking the finalist |
+| obsTrain | 420 | development (observability scenarios) | development checks of healthy-tip alarms |
+| official train (150, 5 folds) | 150 (30 clean) | **confirmatory, non-inferiority** | evaluating one finalist per line; never used for choosing |
+| obsTest | 280 | confirmatory (observability scenarios) | evaluating the finalist only |
+| **synthC** (master seed **2026121630**) | **1000** (200 clean), class × pitch balanced, 100 per cell, standard analytic generator and category weights as in synthB | **final test** | evaluated **once**, for at most 2 finalists in total plus bagD; never used for choosing |
+| official val | 50 | locked | not touched in research; scored once on the final submission only |
+
+synthC seeds come from `SeedSequence(2026121630)` via `src.preprocessing.synth.plan_set`, with the same collision checks as synthB (official train/val seeds and every existing synthetic manifest).
+
+## 2. Endpoints and decision margins
+
+All latencies follow the official definition (valid: ŷ0 − y0; premature or missed: 1024 − y0). τ always comes from the clean scans of the set being scored, using official `calibrate_threshold(·, 0.05)`. Comparisons are therefore made at **matched scan-level false-alarm operating points**. A strict τ (0 clean alarms) is always reported alongside.
+
+Paired statistics: bootstrap over scans, 2000 resamples, seed 20261215, 95 % percentile CI of the mean difference (candidate − bagD). Binary outcomes: exact McNemar.
+
+**Superiority (synthC, primary):**
+- Mean latency difference at 5 % τ: 95 % CI upper bound < 0 **and** point estimate ≤ −10 lines (the minimum meaningful effect).
+- With 2 finalists, Holm correction at α = 0.05 (one-sided equivalent: the CI level is raised to 97.5 % for the first finalist).
+
+**Non-inferiority (all required):**
+
+| Endpoint | Margin |
+|---|---|
+| synthC, strict τ, mean latency | CI upper bound < +10 lines |
+| Official CV (5-fold, leaderboard τ), mean latency | CI upper bound < +20 lines (the CI half-width there is about ±21, so this means "not worse") |
+| Official CV, clean false alarms at leaderboard τ | ≤ bagD + 1 (bagD: 2/30) |
+| Official CV, premature alarms | ≤ bagD + 2 (bagD: 13) |
+| Official CV, strict τ, mean latency | CI upper bound < +25 lines |
+| obsTest, healthy-tip alarms S1–S3 | ≤ bagD + 3 **and** no McNemar-significant increase (p < 0.05) |
+| obsTest, valid detections S4–S6 | no McNemar-significant decrease |
+| Real-derived official train scans (afMLevel + SimuScan, 15) | mean latency not worse by more than 50 lines (descriptive; n is small) |
+
+**Engineering (all required):** official `audit_causality` passes; online equals offline to ≤ 1e-9; median time ≤ 50 ms per line; the whole pipeline regenerates from committed scripts and seeds.
+
+## 3. Pre-declared candidates per line
+
+### R1: Detection limits (analysis only, nothing to select)
+
+Three tiers, computed on synthB and synthC degraded scans plus official analytic train scans:
+
+- **T0, onset-and-observability oracle.** Knows y0 and the first observable line (max |ideal_deg − ideal_nominal| > 0.3 nm). Delay = first_observable − y0. This is a privileged floor, not an achievable detector.
+- **T1, known-model sequential detector.** Knows the true surface, the nominal and actual tip geometry, the confounder family and the noise variance. It knows **neither the onset nor the noise realisation**. Per-line Gaussian LLR on the detrended residual, then CUSUM, with τ calibrated on the clean scans of the same set at 5 % and at strict. This is the optimal-detector reference **under that explicitly stated observation model**. It is not a universal limit: it uses privileged surface and tip knowledge, and its optimality (Lorden / Moustakides) holds only for the stated model.
+- **T2, practical causal detector.** bagD as frozen.
+
+Outputs: per-scan T0/T1/T2 delays. Headroom T2 − T1 is reported separately for (i) double tips missed by bagD, (ii) other missed events, (iii) delayed valid detections, and (iv) premature alarms. Recoverable is defined as "T1 detects validly while T2 misses or is late". It is **not** read as a promise that a practical detector can reach T1.
+
+**Stopping rule:** R4 (double tips) opens only if T1 detects validly at least 6 of the 10 observable bagD-missed double tips in official train, with T1 delay < 300 lines.
+
+### R2: Sequential statistic on the cached bagD per-line evidence (no retraining)
+
+Input: the bagD mean-member LLR stream x_y (unchanged). Candidates (grid fixed here):
+
+| ID | Statistic | Grid |
+|---|---|---|
+| C0 | reference CUSUM (bagD) | k = 1, clip 5 |
+| C1 | multi-chart CUSUM (max over k), standardised per chart by its clean-dev 95th-percentile peak | k ∈ {0, 0.5, 1, 2, 3} |
+| C2 | window-limited Gaussian GLR on x with pre-change mean μ0 and variance σ0² estimated on synthB clean streams, dependence handled by the AR(1) variance-inflation factor (1+φ)/(1−φ) | W ∈ {64, 128, 256}, μ1 − μ0 ≥ δmin ∈ {0.5, 1} |
+| C3 | mixture (Shiryaev–Roberts-type) log-sum-exp over CUSUM charts with uniform weights | k ∈ {0, 0.5, 1, 2, 3} |
+| C4 | C0 on calibrated evidence: isotonic map of x to line-level log-odds, fitted on synthB lines with lines thinned to every 8th to limit dependence | k ∈ {0, 0.5, 1, 2} |
+
+Selection on synthB only: lowest mean latency at 5 % τ, ties broken by strict-τ mean. **Stopping rule:** if no candidate beats C0 on synthB by ≥ 10 lines at 5 % τ **and** by ≥ 0 at strict τ, R2 ends with no finalist.
+
+### R3: Real-AFM-derived surfaces for training (conditional)
+
+Proceeds only if all of these hold: (a) the licence permits it (CC-BY-4.0 dataset, attribution kept); (b) **every Pyne Lab / University of Sheffield DNA image is excluded** (all rows whose Source or Data Reference mentions Pyne, Sheffield, Whittle or DNA), plus any image that is a near-duplicate (normalised cross-correlation > 0.9 after levelling and resizing) of an excluded image; (c) a morphology screen finds at least 100 images with sparse, high-aspect features on a flat background (DNA-like: foreground fraction and skeleton-length statistics within the range of the 8 official afMLevel train scans' estimated base surfaces).
+
+- **Evaluation of R3 uses held-out source groups:** train on images from some labs and test the degradation-on-surface scans built from the other labs. Related images (same lab and study) are never split.
+- Plus the 15 real-derived official train scans as an external check.
+- R3 results always read **"simulated degradation applied to experimentally acquired surfaces"**. This is not validation of real-instrument degradation.
+
+Candidate: bagD recipe retrained with real-surface scans added to each member's training budget (budget held fixed by replacement). One candidate only, with its k re-selected on synthB.
+
+## 4. Replacement rule
+
+bagD is replaced only if one finalist meets the synthC superiority criterion **and** every non-inferiority and engineering criterion in section 2, **and** can be frozen, documented and committed before the cutoff. Otherwise bagD ships, and the research results are reported as analysis. At most 2 finalists reach synthC.
+
+## Amendment log
+
+(none)
