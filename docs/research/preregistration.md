@@ -148,4 +148,25 @@ bagD is replaced only if one finalist meets the synthC superiority criterion **a
     6. **Engineering:** causality audit passes, online equals offline, ≤ 50 ms/line, fully reproducible.
   - **Selection:** one challenger chosen on dnaDev + synthB before dnaC/dnaOOD/synthC are touched.
   - **Disclaimer (binding for the write-up):** generator-based evaluation, however realistic, does not establish generalisation to real instruments.
+- **A6 (2026-12-15, before any R4 code touched data). R4 blind double-apex evidence pilot.**
+  - **Identifiability (stated before testing):**
+    - A double tip is the nominal tip dilated by the two-point element K = {0, (d, −dz)}. So I = (S ⊕ K) ⊕ T: one image alone cannot distinguish a double tip from a single tip on a "doubled" surface.
+    - Any blind method relies on a surface prior.
+    - Because dilations are open with respect to their own element, a double-tip image satisfies I = (I ⊖ K) ⊕ K, up to noise and up to the second-apex radius differing from the main one (simulator: main 2 nm, second 2–6 nm).
+  - **Statistic Z_W(y):**
+    - Over the causal window of rows y−W+1…y (per-line median-levelled trace), compute the opening residual by K(d, dz) on informative pixels.
+    - Grid: integer-pixel offsets with |d| ≤ 40 nm, both signs, |dy| < W; dz ∈ {0.25, 0.5, …, 3} nm, coarse then refined.
+    - Z = log(median_grid residual / min_grid residual).
+    - No training; nothing about the true surface or tip is used.
+    - This is Villarrubia-type blind tip consistency restricted to the two-apex family (standard mathematical morphology, not new).
+  - **Development data r4Dev (seed 2026121660, independent of every other set):**
+    - 60 analytic base surfaces with standard category weights, pitch alternating 1/5 nm/px. For each: one double-tip scan and a matched clean twin (same surface, confounders and noise seed; nominal tip).
+    - Plus 30 repetitive hard negatives: clean grating scans and clean dense-bead scans.
+  - **Endpoints, per W ∈ {16, 32, 64, 128}:**
+    - (a) AUC of Z at line first_observable + W, double tip vs its twin at the same line.
+    - (b) Line-level complementarity, out-of-fold by surface (GroupKFold 5), surface bootstrap 2000, seed 20261215: logistic on bagD evidence x vs x + Z, and x + exp13 ghost features vs x + ghost + Z.
+    - (c) Hard negatives: the 95th percentile of Z on repetitive clean scans vs the median of Z on post-onset double-tip windows.
+  - **Go:** for some W, ΔAUC(x+Z vs x) ≥ 0.03 with CI > 0, **and** ΔAUC(x+ghost+Z vs x+ghost) ≥ 0.02 with CI > 0, **and** (c) the hard-negative 95th percentile is below the double-tip median.
+  - **Stop otherwise.** Profile cost; above 50 ms/line at the deployed cadence, only the reduced variant may continue.
+  - The 8 missed official double tips are scored **descriptively, after** the go/stop decision. They are never used to choose W, the grid or thresholds.
 
