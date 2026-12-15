@@ -233,3 +233,15 @@ bagD is replaced only if one finalist meets the synthC superiority criterion **a
     - On synthCal (λ = 20), k_s ranges from −3.3 (grating) to 1.27 (1 nm/px bacteria).
     - The tiny clean variance of gratings (sd 0.09–0.15) gives scale factors of 2.7–3.4. This is the mechanism behind V5's healthy-alarm failure under domain shift.
   - **R9 tail uncertainty:** with 50 clean scans per cell, the 95th percentile rests on 2–3 observations. 9 of 12 cells have bootstrap CI half-widths above 0.05. Any future stratified calibration keeps hierarchical shrinkage and reports these CIs.
+- **A8.1 (2026-12-15 ~20:50 CET). R10 estimator bug fix, one iteration only.**
+  - **Why:** the v1 R10 run is no-go (ΔAUC 0.0002), but the estimator failed a physical sanity check. On matched clean/blunted bead pairs the late R̂ change was −0.12 nm (median), and its correlation with the true final radius (13–30 nm) was 0.06. Cause:
+    - a ±3 px fit window, where the cap drop is about 0.15 nm, below the noise;
+    - a 1 nm prominence threshold, which admitted about 50 noise maxima per 16 lines.
+  - **v2:**
+    - apices with prominence ≥ 6 nm (beads have height = radius, 12–45 nm);
+    - an algebraic sphere fit on the cap z > apex − 0.5 h within rows r ± F, F = ceil(h / pitch);
+    - R̂ = ρ_sphere − h (the formula already registered: bead r = h);
+    - each apex is assigned to line r + F, so it is causal;
+    - the window is 64 lines.
+  - **Gate:** v2 is accepted as a valid estimator only if, on r10Dev blunting pairs, the late R̂ difference (blunted − clean) correlates with the true final radius at ρ ≥ 0.5 and is positive in ≥ 70 % of pairs. This check uses development ground truth only, never the go metric.
+  - If the gate passes, the A7 ΔAUC go rule is run once. If it fails, R10 is closed as "no valid estimator in the time available", and it is not reported as physics evidence.
