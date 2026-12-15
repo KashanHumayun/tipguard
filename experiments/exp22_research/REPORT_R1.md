@@ -42,3 +42,33 @@ With T1b the totals are 119.1 (synthB) and 105.2 (train); groups (i)-(iv) contri
 - T1b's alternative uses the true peak-damage tip (still privileged knowledge of class and magnitude) and a flat-prior offset nuisance; the 1/f offset correlation across lines is not exploited.
 - Twin peaks use one twin per degraded scan (400/105), not the clean scans, per A1. Train T1 taus come from the 105 analytic twins only. bagD's train outcomes use per-fold taus from the 30 clean train scans (official protocol), so T1 and T2 thresholds are calibrated differently.
 - Train non-analytic degraded scans (15) are N/A for T1/T1b but included in the T2 official numbers (162.0); the T2 columns above restrict to the 105 analytic ones.
+
+## R1b knowledge decomposition
+Code: `experiments/exp22_research/r1b_decomp.py`; outputs `results/metrics/exp22_r1b_per_scan.csv`, `exp22_r1b_summary.json`. All tiers are model-based references with privileged knowledge (known true surface), not theoretical limits.
+
+**Tiers.** T1 and T1b as above. **T1c (unknown tip geometry, known surface):** one fixed, class-agnostic family for every scan: cones R in {4,8,16,32} nm (nominal 15 deg half-angle) plus second-apex hypotheses (R2 = 4 nm, offsets on a 17x17 grid with step 5 nm and |d| <= 40 nm, (0,0) excluded, dz in {0.5,1,2} nm), 868 hypotheses. Each hypothesis has its own Gaussian-LLR Page CUSUM (true sigma, offset projected out, trace+retrace); the statistic is the max over charts at each line. Double-tip images use max(I_nominal, shifted I_R4 - dz) (exact for dilation up to edge pixels whose shifted source is outside the field of view). No debris hypotheses: debris scans are scored against the same family. The scan's true tip is never exactly in the family (continuous pixel-snapped offsets and radii differ from the grid). **T1d:** T1c with sigma estimated from the scan's own lines 0-102 (known-surface nominal prediction, line offset projected out); the CUSUM is homogeneous so S_d = S_c (sigma/sigma_hat)^2. Calibration: matched healthy twins (A1) on the evaluated subset; strict = above the maximum twin peak. bagD is the frozen T2 (synthB tau from the 100 clean peaks; train fold taus).
+
+**Subsample (about 2 min per scan per worker for 868 hypotheses, machine heavily shared).** synthB: the first 6 degraded scans of each class (24 scans plus their 24 twins). Official train: every 5th analytic degraded scan (21 scans). T1 and T1b are recomputed on the same subsets with taus from the subset twins, so columns are comparable, but the numbers differ from the full-set R1 table and n is small. With 24 and 21 twins, the 5 % tau allows 1 alarm (floor(0.05 n)).
+
+**Mean latency at 5 % tau (lines; valid/premature/missed).**
+| set | T1 | T1b | T1c | T1d | bagD |
+|---|---|---|---|---|---|
+| synthB (24) | 7.8 (23/0/1) | 20.7 (22/1/1) | 8.5 (23/0/1) | 8.5 (23/0/1) | 156.9 (16/0/8) |
+| train analytic (21) | 2.6 (21/0/0) | 23.1 (20/1/0) | 16.2 (20/1/0) | 16.2 (20/1/0) | 87.9 (18/1/2) |
+
+Per class (T1 / T1b / T1c / T1d / bagD), synthB: blunting 4.3 / 56.2 / 6.8 / 6.8 / 60.2; fracture 0.5 / 0.5 / 0.5 / 0.5 / 187.8; double tip 6.5 / 6.5 / 7.0 / 7.0 / 346.8; debris 19.7 / 19.7 / 19.7 / 19.7 / 32.8.
+Train: blunting 11.0 / 40.8 / 12.0 / 12.0 / 37.8; fracture 0 / 0 / 0 / 0 / 63.1; double tip 0.0 / 46.8 / 46.8 / 46.8 / 197.8; debris 0 / 0 / 0 / 0 / 9.3. Strict tau (T1c = T1d): synthB 8.5 (bagD 198.3), train 3.3.
+
+**Decomposition of the bagD gap (mean latency difference, 5 % tau).**
+| step | synthB | train |
+|---|---|---|
+| T1 -> T1b, onset knowledge | +13.0 | +20.5 |
+| T1b -> T1c, tip-geometry knowledge | -12.2 | -6.9 |
+| T1c -> T1d, noise knowledge | 0.0 | 0.0 |
+| T1d -> bagD, unknown surface + practical-detector limits | +148.4 | +71.7 |
+
+**Reading.**
+- The decomposition is not monotone in knowledge: T1b (one alternative, the peak-damage tip) is a weaker reference than a max over 868 charts, so T1b -> T1c is negative. T1c is the more sensible onset-agnostic reference. Searching a modest fixed family recovers almost all of T1: on synthB T1c is within 0.7 lines of T1 (blunting +2.5, double tip +0.5); on train blunting +1.0 and double tip +46.8 (one premature trigger at the 5 % tau; at the strict tau the double-tip mean is 0.3).
+- Noise knowledge is worth nothing here: sigma_hat/sigma has median 0.9996 (range 0.998-1.003 synthB, 0.996-1.002 train), since 103 lines x 1023 pixels x 2 channels pin it down.
+- Nearly all of the gap (148 of 156 lines on synthB, 72 of 88 on train) sits in the last step, which bundles the unknown surface with everything practical (learned features, classifier, k and clip, the reference-block estimate). This analysis cannot separate them. It does show the gap is not explained by unknown tip geometry or unknown noise level.
+- Caveats: n = 24 and 21 scans (class cells of 3-7), one twin per scan, per-class differences of a few lines are not meaningful; debris is not in the family; grid offsets are not the simulator's snapped values; the surface is known in every tier.
