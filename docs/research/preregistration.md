@@ -278,3 +278,50 @@ bagD is replaced only if one finalist meets the synthC superiority criterion **a
     - **Go:** mean RMSE reduction ≥ 20 % with paired-bootstrap CI excluding 0.
     - **Confirmation** on synthB beads-1nm classes 1–2. Official-CV analytic beads-1nm classes 1–2 (n = 5) are descriptive only.
     - This endpoint is independent of the detection verdict.
+
+- **A9 (2026-12-15 ~22:20 CET, before any R13/R14 code, data or result). Final challenger investigation: R13 competition-aligned learning, R14 raw-window learning.**
+  - **Status of the sealed sets:** synthC and official validation are **unopened**. The blind-test package strips `sample_source` and `sample_category`, so **no R13/R14 model may use them**. Allowed public inputs: pixel_size_nm, fov_nm, nominal tip fields.
+  - **New development data** (selection only; never used for training):
+    - **synthD:** 500 scans, the synthB generator and class × pitch balance, seed 2026121700;
+    - **obsDev:** 40 surfaces of the exp18 observability generator, seed 2026121701, used for healthy-scan robustness.
+    - synthB is used only as a secondary report.
+    - Training pool = bagD's permitted scans: synthTrain, synthTrain2, synthHard, obsTrain (3,820). A 10 % scan-level hold-out is used for early stopping.
+  - **R13: competition-aligned evidence learning.**
+    - **Derivation (checked against `metrics.latency`: an alarm at y ≥ t costs y − t; an alarm before t, or none, costs N − t):** with hazard h_y and survival S_y = Π_{j<y}(1 − h_j),
+      - E[L] = (N − t) − Σ_{y≥t} (N − y)·h_y·S_y for degraded scans;
+      - P_FA = 1 − S_N for clean scans.
+      - Computed in log space: log S via cumulative log-sigmoid(−z).
+      - h_y = 0 for y < 103.
+    - **Deployment statistic:** p_y = 1 − S_{y+1}. It is monotone, so the official threshold rule is a deterministic first passage.
+    - **Architecture (fixed, no search):**
+      - inputs: per line, the 41 cached features standardised on the training pool; NaN → 0 plus 41 NaN indicators; log pixel size;
+      - Linear(83 → 64) → GELU → GRU(64), causal and unidirectional over all lines → Linear(64 → 1) = hazard logit z_y.
+      - Adam, lr 1e-3, batch 64 scans, at most 60 epochs, early stopping on hold-out loss, 3 seeds (0, 1, 2). The candidate averages the 3 seeds' log-survival.
+    - **Two arms, identical architecture, data, budget and seeds:**
+      - (a) **standard:** per-line BCE on bagD's line labels; deployed bagD-style: LLR from the line probability → CUSUM (k = 1, h = 10);
+      - (b) **aligned:** mean E[L]/N over degraded scans + λ·mean P_FA over clean scans. λ is updated by dual ascent each epoch toward a mean clean P_FA of 0.05 (λ₀ = 1, step 2.0). Deployed with p_y = 1 − S_{y+1}.
+      - Cross-deployments are reported descriptively.
+    - **Evaluation:** official deterministic evaluator only (5 % τ from the set's clean peaks), plus strict τ.
+  - **R14: reference-conditioned raw-window learning** (principles from Gordon, Junqueira & Moriarty, *MLST* 1, 015001 (2020): windowed CNN + recurrent model; per-line normalisation. Their STM performance is not assumed to transfer).
+    - **Input at line y (causal):**
+      - the last W = 16 lines of trace, retrace and (trace − retrace), each line median-levelled;
+      - plus the same three channels for the fixed reference block, lines 87–102 (guaranteed healthy).
+      - Native lateral resolution. Training uses random 256-column crops; inference is fully convolutional over the full width.
+    - **Encoder:** 3 blocks of [conv 3 × 3 → GELU ×2, pool 1 × 2] (32/64/128 channels) → global mean + max over columns. Then concatenated with the R13 per-line inputs → the R13 GRU head. The embedding is computed every 4 lines and held in between (causal).
+    - Objective = the R13 arm that wins on synthD (aligned if it beats standard by ≥ 5 lines; otherwise standard).
+    - **Feasibility first:**
+      - throughput benchmark;
+      - pilot on double tips: line-level AUC of the R14 score vs bagD evidence on the r4Dev matched double/twin pairs at lines ≥ first-observable, plus the repetitive hard negatives.
+      - **Pilot go:** ΔAUC ≥ 0.03 with CI > 0, and the repetitive-negative 95th percentile < the double-tip median.
+    - An auxiliary tip-geometry head is out of scope for the pilot.
+    - Ground-truth surfaces, tip states and future lines are never inputs.
+  - **Candidate gate (both R13 and R14), on synthD at the official 5 % calibration:**
+    - mean ≥ 10 lines better than bagD, paired-bootstrap CI upper bound < 0;
+    - strict-τ mean not worse than bagD;
+    - obsDev healthy alarms ≤ bagD + 3 (at the synthD τ).
+    - At most 2 finalists go to the single synthC evaluation under the §2 margins.
+  - **Time-boxes (CET):**
+    - R13 decision Wed 16 Dec 20:00;
+    - R14 pilot decision Thu 17 Dec 12:00;
+    - hard stop Thu 17 Dec 18:00.
+    - bagD submission preparation continues in parallel; bagD stays the fallback.
