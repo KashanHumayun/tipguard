@@ -413,3 +413,29 @@ Rules for every entry:
   3. Remaining cost: some early alarms become misses in uninformative scenes (S5/S6). That is the identifiability limit again; the model now abstains rather than guesses.
   4. obsTest is in-distribution for D (same generator family as obsTrain), so the scenario gains are optimistic. The official CV (independent of obsTrain) shows neutrality, not improvement.
 - **Next action:** EXP20, a larger pre-declared selection set synthB (500 scans, 100 clean, seed 2026121520) to re-select k for bag9 and bagD without using official data. Then the final comparison.
+
+### EXP-20261215-20 — Pre-declared k selection on a larger synthetic set (synthB) + final candidate comparison (DECISION)
+
+- **Date:** 2026-12-15 · **Author:** Claude · **Commit:** see git log
+- **Why:** synthA (100 scans, 20 clean) gave non-monotone, unreliable k selection (exp18c). synthB was declared before any result was seen: 500 standard analytic scans, class × pitch balanced, 100 clean, master seed 2026121520, seeds asserted disjoint from all manifests (`experiments/exp20_selection/generate_synthB.py`). Same selection rule as before (τ = official rule on synthB clean, 5 of 100 may alarm; lowest mean latency; ties → fewer premature).
+- **Run:** `experiments/exp20_selection/select_and_compare.py`, log `run.log`, results `results/metrics/exp20_selection.json`; leaderboard `exp20_bagD_k1`, `exp20_bag9_k0`.
+- **Selection (synthB mean latency at k = 0 / 1 / 2 → chosen):** exp10_hard 150.2 / 146.3 / 161.2 → k = 1; bag9 148.3 / 152.4 / 162.6 → k = 0; bagD 159.3 / 150.0 / 157.2 → k = 1; exp14_switch 164.5 / 154.9 / 159.3 → k = 1.
+- **Official train at the selected k:**
+  | | FA | v/p/m | mean / median | strict | Δ vs baseline [95 % CI] |
+  |---|---|---|---|---|---|
+  | exp10_hard (k = 1) | 2/30 | 90/13/17 | 167.1 | 165.4 | – |
+  | bag9 (k = 0) | 2/30 | 90/17/13 | 161.4 / 63.0 | 166.0 | −159.8 [−206, −119] |
+  | **bagD (k = 1)** | 2/30 | 90/13/17 | **162.0 / 50.5** | 166.1 | **−159.3 [−202, −121]** |
+  | exp14_switch (k = 1) | 2/30 | 90/12/18 | 168.4 | 175.9 | – |
+- **Paired comparisons** (official: bootstrap over scans; obsTest: exact McNemar, τ from official-train clean):
+  - **bagD vs bag9:** official +0.6 [−18, +25], strict +0.1 [−18, +23] (no difference). obsTest healthy-tip alarms (S1–S3) **27 fewer** (27 vs 0 discordant, **p = 1.5e-8**). Degraded valid detections unchanged (13 vs 11, p = 0.84). **Premature alarms on degraded scenes 16 fewer** (16 vs 1, **p = 2.7e-4**).
+  - bagD vs exp10_hard: official −5.1 [−18, +9]; healthy alarms 17 fewer (p = 7e-4); degraded valid p = 0.48.
+  - bag9 vs exp10_hard: official −5.7 [−24, +11]; strict +0.6 [−15, +15].
+  - exp14_switch vs bag9: official +7.0 [−9, +24], strict +9.9 [−8, +30]; healthy alarms 24 fewer (p = 1e-7), but 14 vs 8 degraded valid lost.
+- **obsTest healthy-tip alarms, S0 / S1 / S2 / S3:** exp10_hard 5/1/20/10; bag9 4/5/24/14; **bagD 2/0/11/5**; exp14 2/1/15/3.
+- **Conclusions:**
+  1. Under the pre-declared protocol, **all four candidates are statistically indistinguishable on official train (161–168 lines)**. The earlier 154.5 of exp10_hard came from the synthA-selected k = 0; with the more reliable synthB selection it is 167.1. Report the protocol-consistent numbers.
+  2. **bagD is the recommended final detector.** It matches the others on official latency and false alarms, is significantly more robust to observability changes with a healthy tip, has fewer premature alarms on degraded scenes, and loses no detections. As a bag, it also has lower training-draw variance (exp19).
+  3. Fallback: bag9 (same architecture without obsTrain); then the frozen exp10_hard.
+- **Caveats:** obsTest is in-distribution for bagD (same generator family as obsTrain); robustness evidence is simulation-only; ms/line for the bags is estimated (~30), not yet measured; official val is still untouched.
+- **Next action:** freeze bagD (k = 1) → measure per-line latency and run the causality audit on the online implementation → set the final τ on the pooled 40 clean scans with a margin → one locked val evaluation → integrate classifier and reconstruction → rerun exp12 physics tests and an ablation on the frozen model.
