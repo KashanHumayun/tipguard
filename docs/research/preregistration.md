@@ -112,4 +112,40 @@ bagD is replaced only if one finalist meets the synthC superiority criterion **a
   - A montage showed that the A2/A3 envelope (p99, fg, elong) admits mostly blobs, membrane patches and particle fields, not thin DNA-like fibres. The screen failed its stated purpose.
   - Added criterion: **thinness** = 1 − |erode(fg, disk 4 px)| / |fg| at 1024 px. Its envelope is again the [min, max] over the 10 official afMLevel train scans, and it is applied on top of the existing three.
   - Stopping rule unchanged: R3 continues with DNA-like surfaces only if ≥ 100 training-group images pass. Otherwise R3 stops; a non-DNA "diverse real texture" variant is **not** silently substituted.
+- **A5 (2026-12-15, before any R6/R7 surface, feature or candidate exists). R6/R7 protocol and amended replacement endpoints.**
+  - **R7 gap diagnosis (no training).** The frozen bagD is run on matched scans built from five cumulative surface levels:
+    - A: official linear/circular fibres;
+    - B: thin (≈2 nm) curved worm-like-chain fibres;
+    - C: B + substrate roughness;
+    - D: C + broadening by an original-instrument tip;
+    - E: D + fixed base-image texture noise.
+    - Plus leave-one-out levels E−roughness, E−broadening and E−texture.
+    - All levels share the same chain centrelines, tip schedules, confounders and twin noise seeds (seed 2026121650).
+    - Parameter ranges come from the literature (verified, cited in REPORT_R7).
+    - Targets come from the 10 official afMLevel train scans only: evidence separation (≈ 0.7 there, ≈ 3.7–3.9 on analytic fibres), plus height distribution, radially averaged power spectrum, apparent fibre width and the detector failure pattern.
+    - **A level counts as reproducing the gap only if** its separation falls inside the range spanned by the 8 afMLevel degraded scans **and** its morphology descriptors fall inside the official envelope. Weak evidence produced by noise alone does not count.
+    - Simulated latent surfaces (A–C) are kept distinct from emulated *measured* base images (D–E), which carry instrument artefacts.
+  - **R7 go/no-go:** training proceeds only if some level reproduces the gap by that definition.
+  - **R6 pilot (no training-set re-extraction).** Causal per-line cross-sectional geometry relative to the scan's own reference lines (orientation-corrected width, height, width–height relation, asymmetry), with explicit "uninformative" handling. 1 nm/px only.
+    - Measured on R7 level-E development surfaces and synthB 1 nm/px fibre scenes as the incremental AUC of healthy vs degraded lines beyond the existing 41 features: logistic stacking on held-out surfaces.
+    - **Go if** the incremental line-level AUC is ≥ 0.02 on DNA-like surfaces with a surface-grouped CI excluding 0.
+  - **Data roles for DNA-like sets** (all split by base surface; no surface is shared across sets):
+    - dnaTrain (training);
+    - dnaDev (development/selection, ≥ 100 surfaces);
+    - **dnaC** (final DNA stress test, ≥ 100 independent surfaces, generated once, used once);
+    - **dnaOOD** (out-of-distribution test from a different chain mechanism: a smoothed random-walk spline with different length and persistence ranges; used once).
+  - **Amended replacement rule (supersedes §4 for R6/R7 candidates; §2 still applies otherwise).** All of these are required:
+    1. **Analytic non-inferiority:**
+       - synthC 5 % τ mean latency, CI upper bound < +10 lines;
+       - synthC strict τ, CI upper bound < +15;
+       - official CV mean latency, CI upper bound < +20;
+       - official CV clean false alarms ≤ bagD + 1;
+       - official CV premature alarms ≤ bagD + 2.
+    2. **DNA superiority:** dnaC mean latency at matched 5 % τ (τ from dnaC clean scans), CI upper bound < 0 **and** point estimate ≤ −20 lines.
+    3. **dnaOOD:** CI upper bound < +10 (not worse); point estimate reported.
+    4. **Clean false-alarm control on DNA-like clean scans,** at the τ the deployed detector would use (official-train clean calibration): alarm rate ≤ bagD's + 5 percentage points.
+    5. **Official real-derived subset (15 degraded + 3 clean train scans):** descriptive paired results only, never used to select. Reported whatever the direction.
+    6. **Engineering:** causality audit passes, online equals offline, ≤ 50 ms/line, fully reproducible.
+  - **Selection:** one challenger chosen on dnaDev + synthB before dnaC/dnaOOD/synthC are touched.
+  - **Disclaimer (binding for the write-up):** generator-based evaluation, however realistic, does not establish generalisation to real instruments.
 
