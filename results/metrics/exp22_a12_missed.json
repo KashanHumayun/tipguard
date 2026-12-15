@@ -1,0 +1,77 @@
+{
+ "synthB": {
+  "tau": 0.53,
+  "n_missed_observable": 60,
+  "by_class": {
+   "2": 14,
+   "3": 36,
+   "4": 4,
+   "1": 6
+  },
+  "by_pitch": {
+   "1.0": 46,
+   "5.0": 14
+  },
+  "peak_quantiles": [
+   0.0,
+   0.0,
+   0.059,
+   0.255,
+   0.464
+  ],
+  "frac_peak_ge_half_tau": 0.25,
+  "frac_peak_lt_0p1": 0.55,
+  "observable_lines_median": 425.0,
+  "maxD_over_threshold_median": 76.51
+ },
+ "synthD": {
+  "tau": 0.769,
+  "n_missed_observable": 67,
+  "by_class": {
+   "3": 40,
+   "2": 17,
+   "4": 4,
+   "1": 6
+  },
+  "by_pitch": {
+   "1.0": 51,
+   "5.0": 16
+  },
+  "peak_quantiles": [
+   0.0,
+   0.0,
+   0.013,
+   0.405,
+   0.688
+  ],
+  "frac_peak_ge_half_tau": 0.284,
+  "frac_peak_lt_0p1": 0.582,
+  "observable_lines_median": 386.0,
+  "maxD_over_threshold_median": 50.99
+ },
+ "synthE": {
+  "tau": 0.666,
+  "n_missed_observable": 118,
+  "by_class": {
+   "2": 27,
+   "3": 67,
+   "1": 21,
+   "4": 3
+  },
+  "by_pitch": {
+   "1.0": 85,
+   "5.0": 33
+  },
+  "peak_quantiles": [
+   0.0,
+   0.0,
+   0.029,
+   0.281,
+   0.509
+  ],
+  "frac_peak_ge_half_tau": 0.212,
+  "frac_peak_lt_0p1": 0.585,
+  "observable_lines_median": 419.5,
+  "maxD_over_threshold_median": 58.67
+ }
+}

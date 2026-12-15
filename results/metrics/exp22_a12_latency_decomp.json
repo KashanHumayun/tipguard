@@ -1,0 +1,80 @@
+{
+ "synthB/bagD": {
+  "mean": 150.0,
+  "n": 400,
+  "contrib_valid_invisible": 4.6,
+  "contrib_valid_post_observable": 44.2,
+  "contrib_missed_observable": 85.7,
+  "n_missed_observable": 74,
+  "contrib_missed_unobservable": 6.1,
+  "n_missed_unobservable": 6,
+  "contrib_premature": 9.3,
+  "n_premature": 9,
+  "median_post_observable_delay": 26.0
+ },
+ "synthB/Fusion": {
+  "mean": 135.1,
+  "n": 400,
+  "contrib_valid_invisible": 3.5,
+  "contrib_valid_post_observable": 55.9,
+  "contrib_missed_observable": 67.7,
+  "n_missed_observable": 60,
+  "contrib_missed_unobservable": 6.1,
+  "n_missed_unobservable": 6,
+  "contrib_premature": 1.9,
+  "n_premature": 2,
+  "median_post_observable_delay": 25.5
+ },
+ "synthD/bagD": {
+  "mean": 166.7,
+  "n": 400,
+  "contrib_valid_invisible": 4.0,
+  "contrib_valid_post_observable": 53.4,
+  "contrib_missed_observable": 92.0,
+  "n_missed_observable": 78,
+  "contrib_missed_unobservable": 9.8,
+  "n_missed_unobservable": 9,
+  "contrib_premature": 7.5,
+  "n_premature": 8,
+  "median_post_observable_delay": 34.0
+ },
+ "synthD/Fusion": {
+  "mean": 162.8,
+  "n": 400,
+  "contrib_valid_invisible": 4.7,
+  "contrib_valid_post_observable": 65.0,
+  "contrib_missed_observable": 77.2,
+  "n_missed_observable": 67,
+  "contrib_missed_unobservable": 9.8,
+  "n_missed_unobservable": 9,
+  "contrib_premature": 6.1,
+  "n_premature": 6,
+  "median_post_observable_delay": 36.5
+ },
+ "synthE/bagD": {
+  "mean": 163.8,
+  "n": 800,
+  "contrib_valid_invisible": 3.6,
+  "contrib_valid_post_observable": 46.5,
+  "contrib_missed_observable": 102.7,
+  "n_missed_observable": 172,
+  "contrib_missed_unobservable": 5.5,
+  "n_missed_unobservable": 13,
+  "contrib_premature": 5.5,
+  "n_premature": 15,
+  "median_post_observable_delay": 28.0
+ },
+ "synthE/Fusion": {
+  "mean": 144.8,
+  "n": 800,
+  "contrib_valid_invisible": 4.7,
+  "contrib_valid_post_observable": 64.4,
+  "contrib_missed_observable": 68.2,
+  "n_missed_observable": 118,
+  "contrib_missed_unobservable": 4.0,
+  "n_missed_unobservable": 11,
+  "contrib_premature": 3.5,
+  "n_premature": 12,
+  "median_post_observable_delay": 29.0
+ }
+}
