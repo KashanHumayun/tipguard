@@ -245,3 +245,36 @@ bagD is replaced only if one finalist meets the synthC superiority criterion **a
     - the window is 64 lines.
   - **Gate:** v2 is accepted as a valid estimator only if, on r10Dev blunting pairs, the late R̂ difference (blunted − clean) correlates with the true final radius at ρ ≥ 0.5 and is positive in ≥ 70 % of pairs. This check uses development ground truth only, never the go metric.
   - If the gate passes, the A7 ΔAUC go rule is run once. If it fails, R10 is closed as "no valid estimator in the time available", and it is not reported as physics evidence.
+- **A8.2 (2026-12-15 ~21:05 CET, after the R10 v2 ΔAUC go and before any R10 latency or radius evaluation). R10 v2 detection and reconstruction endpoints. The estimator is frozen as in A8.1, with no further changes.**
+  - **Recorded result:** R10 v2 passes the A7 go rule on r10Dev: ΔAUC +0.036 [0.022, 0.052]; fracture +0.059; blunting +0.017.
+  - **Integration (fitted on NEW data only):**
+    - **r10Train:** 60 new bead surfaces at 1 nm/px × {clean, blunting, fracture, double tip, debris}, 300 scans, seed 2026121681.
+    - **Model:**
+      - one logistic model on lines ≥ 103 of r10Train, with features [x, dR, uninf, log n];
+      - the bead evidence is x′ = x + (logit_full − logit_base), where logit_base comes from a logistic on x alone fitted on the same lines;
+      - x′ is applied only when sample_category = beads and pitch = 1 nm/px (public fields); every other scan keeps x unchanged;
+      - then the unchanged CUSUM (k = 1, h = 10).
+  - **Development latency (synthB, plus r10Dev and obsTrain):**
+    - official global calibration (5 % τ from all clean peaks of the evaluation set), and strict τ;
+    - reported for bagD and R10:
+      - overall mean and valid/premature/missed;
+      - clean false-alarm scans;
+      - a split into (beads, 1 nm/px) vs everything else, to show any τ-induced change outside the target category;
+      - obsTrain healthy alarms per scenario.
+  - **Finalist rule:**
+    - synthB beads-1nm subset: improvement ≥ 30 lines, paired-bootstrap CI upper bound < 0;
+    - synthB non-bead subset: not worse by more than +2 lines;
+    - synthB strict not worse;
+    - obsTrain healthy alarms ≤ bagD + 3.
+  - **Final test (category-restricted, mirroring A5 for DNA), single synthC use:**
+    - synthC beads-1nm subset: superiority, point ≤ −20 lines and CI upper bound < 0;
+    - synthC overall: non-inferiority, mean not worse by more than +2 lines;
+    - plus the existing official-CV / FA / premature / obsTest non-inferiority margins.
+    - Replacing bagD needs all of these. The overall-superiority margin of §2 is not claimed for R10.
+  - **Separate reconstruction endpoint (official radius_rmse, lines onset..end):**
+    - prediction for 1 nm/px bead scans: R(y) = nominal_R0 (2 nm) + max(0, dR(y)) where R10 is informative;
+    - the existing finalize() radius where R10 is uninformative, and for every other scan;
+    - development on r10Dev blunting + fracture (truth regenerated from the recorded seeds), compared with the current finalize() radius.
+    - **Go:** mean RMSE reduction ≥ 20 % with paired-bootstrap CI excluding 0.
+    - **Confirmation** on synthB beads-1nm classes 1–2. Official-CV analytic beads-1nm classes 1–2 (n = 5) are descriptive only.
+    - This endpoint is independent of the detection verdict.
