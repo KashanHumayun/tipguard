@@ -1,0 +1,243 @@
+{
+ "train": {
+  "standard_0": {
+   "epochs": 28,
+   "best_holdout": 0.2684994339942932,
+   "final_lambda": 1.0
+  },
+  "standard_1": {
+   "epochs": 35,
+   "best_holdout": 0.25519320368766785,
+   "final_lambda": 1.0
+  },
+  "standard_2": {
+   "epochs": 38,
+   "best_holdout": 0.2512710690498352,
+   "final_lambda": 1.0
+  },
+  "aligned_0": {
+   "epochs": 13,
+   "best_holdout": 0.32400524616241455,
+   "final_lambda": 4.069706605522272
+  },
+  "aligned_1": {
+   "epochs": 23,
+   "best_holdout": 0.29212966561317444,
+   "final_lambda": 4.484409267643275
+  },
+  "aligned_2": {
+   "epochs": 39,
+   "best_holdout": 0.2554415762424469,
+   "final_lambda": 5.9509949266132285
+  }
+ },
+ "synthD": {
+  "bagD": {
+   "m5": {
+    "tau": 0.8272207531877916,
+    "mean": 166.73,
+    "clean_fa": 5,
+    "valid": 305,
+    "premature": 8,
+    "missed": 87
+   },
+   "strict": {
+    "tau": 0.919805452391204,
+    "mean": 207.81,
+    "clean_fa": 0,
+    "valid": 284,
+    "premature": 3,
+    "missed": 113
+   },
+   "obsDev_healthy": 16
+  },
+  "standard": {
+   "m5": {
+    "tau": 0.8958907220104808,
+    "mean": 180.86,
+    "clean_fa": 5,
+    "valid": 319,
+    "premature": 5,
+    "missed": 76
+   },
+   "strict": {
+    "tau": 0.9832040937103196,
+    "mean": 283.33,
+    "clean_fa": 0,
+    "valid": 270,
+    "premature": 0,
+    "missed": 130
+   },
+   "vs_bagD": {
+    "delta": 14.13,
+    "ci": [
+     1.89,
+     26.44
+    ]
+   },
+   "strict_vs_bagD": {
+    "delta": 75.52,
+    "ci": [
+     63.0,
+     87.67
+    ]
+   },
+   "obsDev_healthy": 13
+  },
+  "aligned": {
+   "m5": {
+    "tau": 0.9999998661943025,
+    "mean": 211.35,
+    "clean_fa": 5,
+    "valid": 267,
+    "premature": 17,
+    "missed": 116
+   },
+   "strict": {
+    "tau": 1.0000000000000002,
+    "mean": 526.83,
+    "clean_fa": 0,
+    "valid": 0,
+    "premature": 0,
+    "missed": 400
+   },
+   "vs_bagD": {
+    "delta": 44.62,
+    "ci": [
+     26.7,
+     63.18
+    ]
+   },
+   "strict_vs_bagD": {
+    "delta": 319.01,
+    "ci": [
+     291.41,
+     346.88
+    ]
+   },
+   "obsDev_healthy": 21
+  },
+  "aligned_vs_standard": {
+   "delta": 30.5,
+   "ci": [
+    16.16,
+    45.69
+   ]
+  },
+  "standard_as_aligned": {
+   "tau": 1.0000000000000002,
+   "mean": 526.83,
+   "clean_fa": 0,
+   "valid": 0,
+   "premature": 0,
+   "missed": 400
+  },
+  "aligned_as_standard": {
+   "tau": 5e-324,
+   "mean": 262.9,
+   "clean_fa": 3,
+   "valid": 225,
+   "premature": 4,
+   "missed": 171
+  }
+ },
+ "synthB": {
+  "bagD": {
+   "m5": {
+    "tau": 0.7423538645841633,
+    "mean": 149.97,
+    "clean_fa": 5,
+    "valid": 311,
+    "premature": 9,
+    "missed": 80
+   },
+   "strict": {
+    "tau": 0.906334946051789,
+    "mean": 191.71,
+    "clean_fa": 0,
+    "valid": 288,
+    "premature": 1,
+    "missed": 111
+   }
+  },
+  "standard": {
+   "m5": {
+    "tau": 0.7453866191945422,
+    "mean": 143.57,
+    "clean_fa": 5,
+    "valid": 344,
+    "premature": 4,
+    "missed": 52
+   },
+   "strict": {
+    "tau": 0.9536538506125405,
+    "mean": 198.76,
+    "clean_fa": 0,
+    "valid": 314,
+    "premature": 1,
+    "missed": 85
+   },
+   "vs_bagD": {
+    "delta": -6.39,
+    "ci": [
+     -20.82,
+     8.29
+    ]
+   },
+   "strict_vs_bagD": {
+    "delta": 7.06,
+    "ci": [
+     -5.8,
+     19.61
+    ]
+   }
+  },
+  "aligned": {
+   "m5": {
+    "tau": 0.9999999999922623,
+    "mean": 212.34,
+    "clean_fa": 5,
+    "valid": 259,
+    "premature": 10,
+    "missed": 131
+   },
+   "strict": {
+    "tau": 1.0000000000000002,
+    "mean": 512.66,
+    "clean_fa": 0,
+    "valid": 0,
+    "premature": 0,
+    "missed": 400
+   },
+   "vs_bagD": {
+    "delta": 62.37,
+    "ci": [
+     44.55,
+     80.2
+    ]
+   },
+   "strict_vs_bagD": {
+    "delta": 320.96,
+    "ci": [
+     293.25,
+     348.92
+    ]
+   }
+  }
+ },
+ "gate": {
+  "standard": {
+   "improve_10": false,
+   "strict_ok": false,
+   "healthy_ok": true,
+   "candidate": false
+  },
+  "aligned": {
+   "improve_10": false,
+   "strict_ok": false,
+   "healthy_ok": false,
+   "candidate": false
+  }
+ },
+ "r14_objective": "standard"
+}
