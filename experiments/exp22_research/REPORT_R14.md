@@ -23,6 +23,7 @@ Code: `r14_pilot.py` (committed before results, 4253b3a). Result: `results/metri
 **Interpretation**
 - The CNN learns a real signal from raw windows: AUC 0.81 alone. But it is largely the same information bagD's features already carry.
 - Like R4, it scores repetitive clean surfaces higher than real double tips.
-- This is the M1 identifiability limit in practice: a double tip makes the image equal to a dilated surface S ⊕ K, which a periodic or repetitive surface imitates.
-- Separating the two needs information about *when* the duplication started, not *what* the window looks like. Neither this window model nor the earlier handcrafted ghost / opening / onset statistics captured that change discriminatively.
+- This is **consistent with**, but not implied by, the M1 stationary-image ambiguity: under M1's assumptions a double tip makes the image equal to a dilated surface S ⊕ K, which a periodic or repetitive surface can imitate.
+- M1 does **not** establish that every learned surface prior or temporal model must fail. It shows that a stationary image alone cannot resolve the ambiguity without prior information.
+- This pilot, and the earlier ghost / opening / onset statistics, did not capture the onset change discriminatively enough. Other architectures or priors remain untested.
 - The model was still improving at the epoch cap. A longer run is not part of the pre-registered pilot. It would not address the repetitive-negative failure, which is the physical confound.
