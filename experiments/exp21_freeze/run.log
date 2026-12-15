@@ -1,0 +1,4 @@
+scan_train_010 {'pitch': 1.0, 'seconds': 7.668392207997385, 'ms_per_line': 7.488664265622447, 'max_abs_diff_online_vs_offline': 2.200930410145574e-17, 'audit_cuts': [300, 600], 'audit': 'passed'}
+scan_train_038 {'pitch': 5.0, 'seconds': 12.040223875024822, 'ms_per_line': 11.758031127953927, 'max_abs_diff_online_vs_offline': 0.0, 'audit_cuts': [300, 600], 'audit': 'passed'}
+scan_train_005 {'pitch': 1.0, 'seconds': 9.199189083010424, 'ms_per_line': 8.983583088877367, 'max_abs_diff_online_vs_offline': 1.1102230246251565e-16, 'audit_cuts': [300, 600], 'audit': 'passed'}
+scan_train_032 {'pitch': 1.0, 'seconds': 9.756863499991596, 'ms_per_line': 9.528187011710543, 'max_abs_diff_online_vs_offline': 1.1102230246251565e-16, 'audit_cuts': [300, 600], 'audit': 'passed'}

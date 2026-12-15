@@ -439,3 +439,14 @@ Rules for every entry:
   3. Fallback: bag9 (same architecture without obsTrain); then the frozen exp10_hard.
 - **Caveats:** obsTest is in-distribution for bagD (same generator family as obsTrain); robustness evidence is simulation-only; ms/line for the bags is estimated (~30), not yet measured; official val is still untouched.
 - **Next action:** freeze bagD (k = 1) → measure per-line latency and run the causality audit on the online implementation → set the final τ on the pooled 40 clean scans with a margin → one locked val evaluation → integrate classifier and reconstruction → rerun exp12 physics tests and an ablation on the frozen model.
+
+### EXP-20261215-21 — Freeze the final detector (bagD) and verify the online implementation (PASS)
+
+- **Date:** 2026-12-15 · **Author:** Claude · **Commit:** see git log
+- **Method:** `experiments/exp21_freeze/freeze.py` bundles the 9 variant-D members with k = 1 (synthB-selected), clip 5, s0 10 into `data/processed/final/tipguard_bagD.pkl` (git-ignored; rebuilt by the script). The online detector is `src/models/tipguard.py::TipGuardDetector`, the official `step()` contract, subclassing the tested `LearnedDetector` and averaging member LLRs per line. It is run line by line through the official harness on 4 official-train scans (1 and 5 nm/px). Results `results/metrics/exp21_freeze.json`, log `experiments/exp21_freeze/run.log`.
+- **Results:**
+  - online `p_deg` equals the offline cached-feature computation (max |diff| ≤ 1.1e-16);
+  - **official `audit_causality` passed** on all 4 scans (cuts at lines 300 and 600, decoy future lines);
+  - **wall time 7.5–11.8 ms per line** (mean 9.4; 1 nm 7.5–9.5, 5 nm 11.8) on an M5 MacBook Air, vs a line period of 400–1000 ms at 1–2.5 Hz.
+  - The leaderboard entry `exp20_bagD_k1` was corrected from an estimated ~30 ms to the measured 9.44 ms/line.
+- **Status:** the final detector is frozen. Next: final τ on the pooled 40 clean scans with a margin → one locked val evaluation; attach classifier and reconstruction.

@@ -48,3 +48,6 @@ __pycache__/
 .vscode/*
 !.vscode/settings.json
 .idea/
+
+# --- Private drafts (not published) ---
+docs/organizer_email.md

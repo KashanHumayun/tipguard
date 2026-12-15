@@ -4,7 +4,7 @@ _Updated 2026-12-15._
 
 ## Completed (Phase 1–2)
 
-- [x] Repository scaffold, git initialised (local only, nothing pushed), `.gitignore` covering data, secrets and outputs, `.env.example`
+- [x] Repository scaffold, git initialised, `.gitignore` covering data, secrets and outputs, `.env.example`
 - [x] Official dataset downloaded; SHA-256 verified; ZIP audited (no unsafe paths or symlinks); extracted read-only
 - [x] Official environment (`setup_env.sh`, CPython 3.12.16) built on macOS arm64; **94/94 official tests pass**; causality-break negative control fails as designed
 - [x] Gated streaming smoke test with the official baseline (2 val scans, ≈ 4 ms/line)
@@ -12,17 +12,14 @@ _Updated 2026-12-15._
 - [x] Project venv (`.venv`, Python 3.12.13) with core versions matching the official env; `tests/test_environment.py` (3 tests pass)
 - [x] Docs: challenge, dataset analysis, literature review, research plan, experiment-log template
 
-## Pending
+## Pending (updated 2026-12-15 evening)
 
-- [ ] **Review Azza's methodology and preliminary results** (blocking architecture decisions)
-- [ ] Email the organizer the open questions (docs/challenge.md §9), especially blind-test release, reconstruction grading in the CSV, synthetic-data use and perpendicular scans
-- [ ] Reproduce the official baseline numbers on train/val (≈ 15 min with 4 workers)
-- [ ] Causal per-line feature extraction + caching for all 200 scans
-- [ ] Test H3 (trace/retrace information content) on all scans
-- [ ] Grouped-CV evaluation wrapper around the official scorer
-- [ ] Local radius-RMSE truth from `tip_params` (validate against `simulator.tips`)
-- [ ] Decide whether to install Homebrew + libomp for XGBoost (only if HistGradientBoosting proves insufficient)
-- [ ] Sanity-check the Miro card by eye for later edits
+- [ ] Final τ on the pooled 40 clean scans (train + val) with a safety margin, then **one** locked evaluation on official val
+- [ ] Attach the classifier (EXP11) and offline reconstruction (EXP06) to the frozen detector
+- [ ] Rerun the EXP12 physics tests and an explanatory ablation on the frozen detector
+- [ ] Blind-test submission when the organizers release the package
+- [ ] Demo (line-by-line replay), 2-page summary, 2-minute video
+- [ ] Organizer questions (docs/challenge.md §9); draft not sent
 
 ## Integration points for Azza's work
 
@@ -72,5 +69,6 @@ All methods are compared with **one** protocol: `src/evaluation/cv_eval.py` (tra
 | exp18b/c | Observability scenarios + variant D | Fresh scenarios S0–S6; train on density-varying scenes (obsTrain) | ✅ healthy tip + falling feature density alarms ~60 % in all old models (causal confirmation); variant D (bag) halves these at no official cost |
 | exp19 | Seed-bagging (one averaged evidence stream) | Does averaging LLRs of 9 subset-trained models stabilise the strict-τ clean tail? | ✅ strict-τ spread halved (SD 27 → 14; bag9 166.0 vs member mean 185.4), leaderboard τ unchanged (161.4); clean tail set mainly by the real-AFM DNA scan 038 (sim-to-real gap) |
 | exp20 | Final selection (synthB, 500 scans, pre-declared) | Re-select k reliably; compare final candidates | ✅ **decision: bagD (k = 1)**: official 162.0 (Δ −159 [−202, −121] vs baseline), indistinguishable from bag9/exp10_hard on official, but healthy-tip alarms −27 (p = 1.5e-8) and premature −16 (p = 3e-4) on fresh scenarios |
+| exp21 | Freeze + online verification | Bundle bagD; official step() implementation; causality audit; timing | ✅ online = offline (≤ 1e-16); official causality audit passed; 7.5–11.8 ms/line |
 | lit | Prior art for observability-aware detection | Certainty maps, censored/missing-data CUSUM, online tip monitoring | ✅ every ingredient has precedent (Villarrubia certainty maps certify the surface, not the tip; missing-data CUSUM); no AFM work with bound evidence in a delay/FA-evaluated sequential detector found; safe wording in literature_review §6 |
 | exp07 | Ensemble | Specialised detectors + adaptive fusion vs a universal detector | ❌ no fusion rule beats D3 (+26…+35 lines): alarm-level fusion inherits union of clean tails → stack specialists as features instead |
