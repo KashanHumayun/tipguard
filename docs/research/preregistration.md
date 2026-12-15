@@ -91,4 +91,6 @@ bagD is replaced only if one finalist meets the synthC superiority criterion **a
 
 ## Amendment log
 
-(none)
+- **A1 (2026-12-15, before any R1 or R2 result).**
+  - R1 runs now on synthB and official analytic train only. T1 on synthC is computed only after the single final synthC evaluation, so that no per-scan view of synthC can shape a candidate.
+  - T1 false-alarm calibration uses a matched healthy twin for every scan: the same surface, confounders and line rate, the nominal tip held, and an independent noise draw. The T1 statistic for a degraded scan needs that scan's own alternative tip, which clean scans do not have. τ_T1 is the 95th percentile (5 %) or the maximum (strict) of the twin peaks.
