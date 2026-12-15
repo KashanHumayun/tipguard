@@ -190,3 +190,23 @@ What-if: post-observable evidence deviations are multiplied by c (information ×
 - **75:** needs about 3× the information **and** premature alarms solved. That is only conceivable through prior-based inference (M7.2), which cannot be validated before the deadline.
 
 **Comparison protocol for the two tracks:** for each claim, record the statement, its derivation, whether it was verified numerically, and the testable prediction. Claims from either track enter the pipeline only through a pre-registration amendment, with development data, the replacement rule, and synthC used once.
+
+---
+
+## Comparison with the independent (GPT) track — 2026-12-15
+
+GPT's script `tipguard_independent_analysis.py` was rerun by us on the same bundle. **Every number reproduced exactly** (total 19,436; class contributions 11.76 / 26.10 / 49.06 / 5.09; double-tip counterfactual 84.89; the four-pair pilot table).
+
+| Topic | GPT track | Claude track | Assessment |
+|---|---|---|---|
+| Stationary identifiability | max-plus radius addition of sphere-capped cones; damaged images are nominal-open (RMS 0–0.028 nm) | M1 lemma T′ = T ⊕ K: double tip exact (0.0000 nm), blunting via ball (mean 0.017 nm) | **Independent agreement.** Both tracks found the same theorem by different routes. |
+| Transient (seam) information | the onset transition is *not* nominal-open (seam RMS 0.0097 nm and 1.85 nm on the two 1 nm/px pairs; 0 at 5 nm/px) | M1 stated only for a single *stationary* image | **GPT refines M1.** The kernel spans neighbouring rows, so lines just before and after onset image overlapping surface rows under different tips. No single surface explains both, so the change itself carries surface-independent information. Its size is tiny except for large damage (0.0097 nm against σ 0.12 nm per pixel; aggregated over a seam window it could still matter). **[hypothesis, worth a pilot]** |
+| Headroom to 75 | 75 ⇒ recover 94.5 % of the analytic T1b gap (T1b everywhere: 69.96) | 75 ⇒ about 3× the information plus premature alarms solved, or about 6× without | **Agreement:** 75 is roughly oracle level, not a realistic near-term target. |
+| Double-tip share | 47.6 % of penalty; perfect double-tip detection → 84.89 | — | Arithmetic correct. "Perfect" means **zero** latency (T1b itself needs 52–65 lines for double tips), so the realistic ceiling of a double-tip fix is above 85. |
+| Prior-based inversion | R9: beads have height = radius, so R_tip = 1/κ − height; bead 1 nm/px headroom 21.72 lines | M7.2: same idea (bead apparent radius r + R) | **Independent agreement.** Correction: GPT says the surface family must not come from "privileged metadata", but `sample_category` and `sample_source` are **public** detector inputs (`PUBLIC_FIELDS`), so the family is known at inference. Caveats: beads have radius 12–45 nm (2.4–9 px at 5 nm/px, too coarse); overlapping beads; the cone flank takes over away from the apex; per-line 1/f offsets need a 2D fit. |
+| Onset-innovation features q1/q2 | separates the two 1 nm/px pairs, fails at 5 nm/px | — | **Very weak evidence:** n = 4, all double tips (the claim is about fracture, but no fracture case was tested), and q1 is not separating. Pilot only. |
+| Premature alarms | not covered | M5: 13 observed against 3.8 expected (p = 1.7e-4); per-stratum clean alarm rate 0–29 % at one τ | **Claude-only finding.** |
+| Information-rate model | not covered | M3: I_eff = 0.070 nats/line predicts 140 against observed 136; proves R2's negative result | **Claude-only.** |
+
+Naming: the GPT "R9" becomes **R10** here, because R9 is the stratified false-alarm calibration (M5). The onset-innovation features are **R11** and the seam statistic is **R12**.
+

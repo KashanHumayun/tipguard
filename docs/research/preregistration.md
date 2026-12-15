@@ -169,4 +169,20 @@ bagD is replaced only if one finalist meets the synthC superiority criterion **a
   - **Go:** for some W, ΔAUC(x+Z vs x) ≥ 0.03 with CI > 0, **and** ΔAUC(x+ghost+Z vs x+ghost) ≥ 0.02 with CI > 0, **and** (c) the hard-negative 95th percentile is below the double-tip median.
   - **Stop otherwise.** Profile cost; above 50 ms/line at the deployed cadence, only the reduced variant may continue.
   - The 8 missed official double tips are scored **descriptively, after** the go/stop decision. They are never used to choose W, the grid or thresholds.
+- **A7 (2026-12-15, before any R9–R12 code exists). New candidates from the two mathematical tracks.** The same data roles and replacement rules apply: synthC used once, official CV confirmatory only, val sealed.
+  - **R9: stratified false-alarm calibration (Claude M5).**
+    - p = F_s(S): F_s is the empirical CDF of clean-scan CUSUM peaks in stratum s = (pitch, sample_category). Both are public inputs; unseen strata fall back to the pooled CDF.
+    - Fitted on a NEW clean calibration set **synthCal**: seed 2026121670, 50 clean analytic scans per (pitch × category) cell, 600 scans.
+    - Variants (fixed now): (a) equal per-stratum rates; (b) shrinkage F = (n_s F_s + 20 F_pool) / (n_s + 20).
+    - Development scoring on synthB (overall 5 % τ from synthB clean scans) and obsTrain healthy alarms.
+    - **Go** if synthB mean improves ≥ 10 lines, strict not worse, and obsTrain healthy alarms not worse.
+    - The finalist then goes through official CV and synthC under §2.
+  - **R10: bead-prior apex inversion (GPT R9).**
+    - At 1 nm/px, beads only first. Per isolated bead apex, fit z ≈ h − ρ²/(2(r + R)) in 2D over the last lines with a per-line offset, and set R̂ = 1/κ − h. The evidence is the change of R̂ against the scan's reference lines.
+    - Pilot on new independent bead scans **r10Dev** (seed 2026121680: 40 surfaces × {clean, blunting, fracture}, matched seeds).
+    - **Go** if line-level ΔAUC (bagD x + R̂ vs x, by surface) ≥ 0.02 with CI > 0.
+  - **R11: onset-innovation features q1/q2 (GPT script, verbatim definitions).**
+    - Pilot on r10Dev and r4Dev, with fracture included. Same ΔAUC go rule.
+  - **R12: seam (transition) statistic (GPT seam residual).**
+    - Exploratory only: a noisy-image version needs a noise-robust opening. Report its separation on r4Dev pairs. No go decision this round.
 
