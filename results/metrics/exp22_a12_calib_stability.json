@@ -1,0 +1,130 @@
+{
+ "bagD": {
+  "synthB": {
+   "lat_mean": 148.9,
+   "lat_sd": 7.0,
+   "lat_p10_p90": [
+    138.3,
+    154.5
+   ],
+   "far_mean": 0.074,
+   "far_p90": 0.15
+  },
+  "synthD": {
+   "lat_mean": 162.8,
+   "lat_sd": 8.3,
+   "lat_p10_p90": [
+    148.4,
+    168.5
+   ],
+   "far_mean": 0.071,
+   "far_p90": 0.133
+  },
+  "synthE": {
+   "lat_mean": 160.2,
+   "lat_sd": 12.3,
+   "lat_p10_p90": [
+    147.4,
+    175.0
+   ],
+   "far_mean": 0.075,
+   "far_p90": 0.138
+  }
+ },
+ "Fusion": {
+  "synthB": {
+   "lat_mean": 128.5,
+   "lat_sd": 7.8,
+   "lat_p10_p90": [
+    116.7,
+    137.2
+   ],
+   "far_mean": 0.074,
+   "far_p90": 0.15
+  },
+  "synthD": {
+   "lat_mean": 162.8,
+   "lat_sd": 15.4,
+   "lat_p10_p90": [
+    140.6,
+    187.3
+   ],
+   "far_mean": 0.072,
+   "far_p90": 0.15
+  },
+  "synthE": {
+   "lat_mean": 146.0,
+   "lat_sd": 11.5,
+   "lat_p10_p90": [
+    134.5,
+    168.4
+   ],
+   "far_mean": 0.073,
+   "far_p90": 0.131
+  }
+ },
+ "w0.25": {
+  "synthB": {
+   "lat_mean": 132.4,
+   "lat_sd": 8.3,
+   "lat_p10_p90": [
+    119.8,
+    141.6
+   ],
+   "far_mean": 0.073,
+   "far_p90": 0.15
+  },
+  "synthD": {
+   "lat_mean": 159.9,
+   "lat_sd": 12.7,
+   "lat_p10_p90": [
+    146.7,
+    180.2
+   ],
+   "far_mean": 0.071,
+   "far_p90": 0.133
+  },
+  "synthE": {
+   "lat_mean": 148.5,
+   "lat_sd": 12.1,
+   "lat_p10_p90": [
+    132.6,
+    166.8
+   ],
+   "far_mean": 0.073,
+   "far_p90": 0.132
+  }
+ },
+ "maxqq": {
+  "synthB": {
+   "lat_mean": 131.0,
+   "lat_sd": 6.3,
+   "lat_p10_p90": [
+    120.9,
+    141.2
+   ],
+   "far_mean": 0.075,
+   "far_p90": 0.15
+  },
+  "synthD": {
+   "lat_mean": 153.1,
+   "lat_sd": 13.3,
+   "lat_p10_p90": [
+    141.8,
+    174.7
+   ],
+   "far_mean": 0.071,
+   "far_p90": 0.133
+  },
+  "synthE": {
+   "lat_mean": 143.0,
+   "lat_sd": 13.1,
+   "lat_p10_p90": [
+    131.6,
+    164.5
+   ],
+   "far_mean": 0.075,
+   "far_p90": 0.138
+  }
+ }
+}
