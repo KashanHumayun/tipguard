@@ -177,6 +177,34 @@ bagD is replaced only if one finalist meets the synthC superiority criterion **a
     - Development scoring on synthB (overall 5 % τ from synthB clean scans) and obsTrain healthy alarms.
     - **Go** if synthB mean improves ≥ 10 lines, strict not worse, and obsTrain healthy alarms not worse.
     - The finalist then goes through official CV and synthC under §2.
+  - **A7.1 (2026-12-15 20:20 CET, before synthCal exists and before any R9 code). R9 refinement per team-lead direction.**
+    - The 600 synthCal scans form 12 cells: 2 pitches × 6 analytic categories (pores, grating, beads, circular_fibers, linear_fibers, bacteria), 50 clean scans each. This replaces the category-weighted draw. Seeds are checked against all existing sets for collisions.
+    - **Four calibration variants compared (replaces (a)/(b) above):**
+      1. global: pooled clean CDF from synthCal;
+      2. resolution only: F_pitch;
+      3. category only: F_category;
+      4. hierarchical category × pitch: F_s = (n_s F_s + λ F_parent)/(n_s + λ). The parent is the pitch-level CDF, which is itself shrunk toward global with the same λ.
+    - **λ selection:** λ ∈ {0, 5, 10, 20, 50, 100, ∞}, selected on **synthB development data only** by mean penalty, ties broken by smaller strict penalty. A7's former (a) is λ = 0 and (b) is λ = 20.
+    - **Group-aware evidence normalisation (variant 5, inside the detector; contract permits because pitch and category are public inputs):**
+      - standardise x per stratum with clean mean and sd from synthCal lines ≥ 103;
+      - then the unchanged CUSUM;
+      - then global calibration.
+      - The same hierarchical shrinkage applies to (μ_s, σ_s), with the same λ grid.
+    - **Quantile uncertainty:**
+      - per-stratum 95th-percentile thresholds get a scan-level bootstrap CI over synthCal (1000 resamples, seed 2026121671);
+      - a stratum whose CI half-width exceeds 0.05 in p is flagged in the report.
+    - **Domain shift:**
+      - synthCal is analytic-only, so non-analytic strata fall back to global;
+      - obsTrain healthy alarms are reported per source;
+      - the official analytic clean scans are NOT used for fitting.
+    - **Report for every variant on synthB:**
+      - premature alarms recovered;
+      - new misses;
+      - added delay on events that were valid in both;
+      - clean false-alarm count;
+      - mean and strict penalty.
+    - **Selection:** at most ONE R9 finalist (best synthB mean among variants 1–5 that pass the existing R9 go rule). Then the usual path: official CV (confirmatory) and the synthC single use.
+    - **Censoring check:** the expected-premature figure uses clean-trajectory exposure up to each scan's onset (M5, exposure-matched). It is recomputed per variant.
   - **R10: bead-prior apex inversion (GPT R9).**
     - At 1 nm/px, beads only first. Per isolated bead apex, fit z ≈ h − ρ²/(2(r + R)) in 2D over the last lines with a per-line offset, and set R̂ = 1/κ − h. The evidence is the change of R̂ against the scan's reference lines.
     - Pilot on new independent bead scans **r10Dev** (seed 2026121680: 40 surfaces × {clean, blunting, fracture}, matched seeds).
