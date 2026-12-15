@@ -1,0 +1,15 @@
+train windows 40368 (pos 10272) from 1682 scans [47s]
+epoch 0: holdout loss 0.4508 auc 0.6928 (80s)
+epoch 1: holdout loss 0.4320 auc 0.7085 (76s)
+epoch 2: holdout loss 0.4418 auc 0.7135 (82s)
+epoch 3: holdout loss 0.4275 auc 0.7185 (80s)
+epoch 4: holdout loss 0.4426 auc 0.7336 (80s)
+epoch 5: holdout loss 0.4282 auc 0.7272 (84s)
+epoch 6: holdout loss 0.4212 auc 0.7345 (86s)
+epoch 7: holdout loss 0.4159 auc 0.7552 (92s)
+epoch 8: holdout loss 0.4565 auc 0.7365 (90s)
+epoch 9: holdout loss 0.4041 auc 0.7797 (84s)
+epoch 10: holdout loss 0.4143 auc 0.7613 (79s)
+epoch 11: holdout loss 0.4284 auc 0.7732 (79s)
+scored r4Dev [1138s]
+R14 pilot {'n_lines': 137722, 'auc_bagD': 0.8696, 'auc_plus_r14': 0.8758, 'delta': 0.0063, 'ci': [np.float64(-0.0044), np.float64(0.0181)], 'auc_r14_alone': 0.8145, 'rep_p95': -0.167, 'double_median': -0.307, 'runtime_s': 1267, 'go': False}

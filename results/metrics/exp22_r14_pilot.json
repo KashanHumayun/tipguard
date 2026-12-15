@@ -1,0 +1,15 @@
+{
+ "n_lines": 137722,
+ "auc_bagD": 0.8696,
+ "auc_plus_r14": 0.8758,
+ "delta": 0.0063,
+ "ci": [
+  -0.0044,
+  0.0181
+ ],
+ "auc_r14_alone": 0.8145,
+ "rep_p95": -0.167,
+ "double_median": -0.307,
+ "runtime_s": 1267,
+ "go": false
+}
