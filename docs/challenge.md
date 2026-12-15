@@ -96,6 +96,8 @@ Known baseline failure modes (organizer note): double tips almost never detected
 - Deadline **Thu 17 Dec 2026, 11:59 PM EST** (= Fri 18 Dec 05:59 CET).
 - ~2-minute video; 1–2 page summary (Google Docs preferred); code (GitHub link or shared drive).
 - "Submission procedure will be updated soon" — **still unknown**.
+- **Judging** (Organizer Q&A page, verified 2026-12-15): "Submissions are judged by a multi-person panel using a non-disclosed rubric focused on **domain understanding, physical significance, and solution robustness**." Some sponsors choose their award winners independently.
+- FAQ: "All submitted data, code, and results must be fully open." No rule found on pre-launch work; the FAQ says challenges and datasets open one day before the event.
 - Hidden test: the package README refers to a separate **blind-test package** (`challenge_3_10_participants_blind_test.zip`, ~420 MB, with `BLIND_TEST_README.md` and `starter/quickstart_blind_test.ipynb`), which is **not** in our ZIP. Participants run `blind_submit.py --tau τ` locally and return `predictions.csv` (onset, class, probabilities only).
 
 ## 9. Open questions for the organizer (Mohtadin Hashemi)

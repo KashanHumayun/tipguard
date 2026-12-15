@@ -1,0 +1,54 @@
+Q: all:tip AND all:"scanning probe" AND (all:"real-time" OR all:online) | hits 6
+   2014 1410.0577v1 A versatile LabVIEW and FPGA-based scanned probe microscope for in-operando electronic device characterization
+   2019 1907.13401v1 Embedding Human Heuristics in Machine-Learning-Enabled Probe Microscopy
+   2004 cond-mat/0409608v1 A user-friendly approach to local anodic oxidation
+   2006 cond-mat/0611359v1 Imaging and controlling electron transport inside a quantum ring
+   2014 1412.5640v2 Probe-assisted spin manipulation in one-dimensional quantum dots
+   2025 2512.18252v2 Feedforward Compensation of Piezo Nonlinearity for High-Precision High-Speed Atomic Force Microscopy
+Q: all:"tip state" AND (all:STM OR all:AFM OR all:"scanning probe") | hits 6
+   2019 1903.09101v1 Scanning Probe State Recognition With Multi-Class Neural Network Ensembles
+   2026 2609.10638v1 Physics-Informed Sequential Reconstruction of Scanning Probe Microscopy Images with Calibrated Uncertainty
+   2021 2104.07418v1 Surface orbital order and chemical potential inhomogeneity of the iron-based superconductor FeTe0.55Se0.45 investigated with special STM tips
+   2019 1907.13401v1 Embedding Human Heuristics in Machine-Learning-Enabled Probe Microscopy
+   2019 1909.10934v1 Charge carrier injection electroluminescence with CO functionalized tips on single molecular emitters
+   2003 cond-mat/0308103v1 Simple model for scanning tunneling spectroscopy of noble metal surfaces with adsorbed Kondo impurities
+Q: all:"tip wear" | hits 4
+   2015 1506.03961v1 Mono-stability of sharp tips interacting with surface hydration layers
+   2020 2011.13050v2 Autonomous Experiments in Scanning Probe Microscopy and Spectroscopy: Choosing Where to Explore Polarization Dynamics in Ferroelectrics
+   2022 2207.00243v1 Bridging Fidelities to Predict Nanoindentation Tip Radii Using Interpretable Deep Learning Models
+   2024 2410.20138v1 Functional Mixture Regression Control Chart
+Q: all:"double tip" AND (all:AFM OR all:STM OR all:microscopy) | hits 7
+   1994 cond-mat/9405036v2 Double-tip STM for Surface Analysis
+   2024 2408.11534v1 Double tips for in-plane polarized near-field microscopy and spectroscopy
+   2010 1011.6155v2 Quantum interference effects in a system of two tunnel point-contacts in the presence of single scatterer: simulation of a double-tip STM experiment
+   2020 2011.00769v1 Fabrication of on-chip probes for double-tip scanning tunneling microscopy
+   2025 2507.17532v2 Coincidence double-tip scanning tunneling spectroscopy
+   2013 1309.2809v1 Theory of the STM detection of Wigner molecules in spin incoherent CNTs
+   2020 2005.00362v1 Modeling Green's functions measurements with two-tip scanning tunneling microscopy
+Q: all:"tip artifact" OR all:"tip artefact" OR all:"tip artifacts" OR all:"tip artefacts" | hits 1
+   2007 cond-mat/0702354v1 Tip artifact in atomic force microscopy observations of InAs quantum dots grown in Stranski-Krastanow mode
+Q: all:"tip degradation" | hits 2
+   2018 1901.00757v1 Phase-Field Models for Fatigue Crack Growth
+   2025 2510.25921v1 Generative Image Restoration and Super-Resolution using Physics-Informed Synthetic Data for Scanning Tunneling Microscopy
+Q: all:"tip change" AND all:microscopy | hits 1
+   2025 2510.01305v1 Reply to "Limitations of detecting structural changes and time-reversal symmetry breaking in scanning tunneling microscopy experiments"
+Q: all:"change point" AND all:microscopy | hits 2
+   2026 2602.17503v2 An extension to reversible jump Markov chain Monte Carlo for change point problems with heterogeneous temporal dynamics
+   2024 2404.08166v1 Ligand Equilibrium Influences Photoluminescence Blinking in CsPbBr3: A Change Point Analysis of Widefield Imaging Data
+Q: all:CUSUM AND all:microscopy | hits 1
+   2017 1710.11297v1 Sequential Adaptive Detection for In-Situ Transmission Electron Microscopy (TEM)
+Q: all:"anomaly detection" AND (all:"atomic force" OR all:"scanning probe" OR all:"scanning tunneling") | hits 4
+   2023 2307.00484v2 Quantum Force Sensing by Digital Twinning of Atomic Bose-Einstein Condensates
+   2013 1308.4524v1 Temperature and magnetic field dependence of a Kondo system in the weak coupling regime
+   2020 2003.01746v2 A new view on the origin of zero-bias anomalies of Co atoms atop noble metal surfaces
+   2026 2606.13900v1 Multi-modal machine learning analysis of GaSe molecular beam epitaxy growth conditions
+Q: all:"tip contamination" | hits 0
+Q: all:"tip condition" AND all:microscopy | hits 5
+   2018 1803.07059v2 Autonomous Scanning Probe Microscopy in-situ Tip Conditioning through Machine Learning
+   2026 2609.27302v2 Unmodeled states and uncertain action outcomes in agentic scanning tunneling microscopy
+   2019 1907.13401v1 Embedding Human Heuristics in Machine-Learning-Enabled Probe Microscopy
+   2025 2510.25921v1 Generative Image Restoration and Super-Resolution using Physics-Informed Synthetic Data for Scanning Tunneling Microscopy
+   2025 2507.02123v2 Engineering Quantum Wire States for Atom Scale Circuitry
+Q: all:"tip quality" AND all:microscopy | hits 0
+Q: all:"probe degradation" AND all:microscopy | hits 0
+Q: all:"scan line" AND all:tip AND all:detection | hits 0
