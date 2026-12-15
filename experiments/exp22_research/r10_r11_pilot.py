@@ -34,6 +34,7 @@ from src.preprocessing import synth  # noqa: E402
 
 DP = paths.DATA_PROCESSED
 MASTER, SET = 2026121680, "r10Dev"
+V2 = "v2" in sys.argv
 A, FIT, WIN = 4, 3, 16          # apex neighbourhood, fit half-size (rows/cols), lines pooled per R-hat estimate
 MIN_PROM_NM = 1.0
 
@@ -132,9 +133,48 @@ def apex_R(trace, pitch):
     return np.column_stack([np.clip(d, -50, 50), uninf.astype(float), np.log1p(out_n)])
 
 
+def apex_R2(trace, pitch, win=64, min_prom=6.0):
+    """R10 v2 (A8.1): sphere fit on bead caps; apex at row r with half-size F is assigned to line r + F (causal)."""
+    Z = np.asarray(trace, float)
+    Z = Z - np.median(Z, axis=1, keepdims=True)
+    n, w = Z.shape
+    mx = maximum_filter(Z, size=15, mode="nearest")
+    rows, cols = np.nonzero((Z == mx) & (Z > min_prom))
+    acc = [[] for _ in range(n)]
+    for r0, c0 in zip(rows, cols):
+        h = Z[r0, c0]
+        F = int(np.ceil(h / pitch))
+        if r0 - F < 0 or r0 + F >= n or c0 - F < 0 or c0 + F >= w:
+            continue
+        blk = Z[r0 - F:r0 + F + 1, c0 - F:c0 + F + 1]
+        yy, xx = np.mgrid[-F:F + 1, -F:F + 1]
+        m = (blk > h - 0.5 * h) & (yy ** 2 + xx ** 2 <= F ** 2)
+        if m.sum() < 12:
+            continue
+        x, y, z = xx[m] * pitch, yy[m] * pitch, blk[m]
+        M = np.column_stack([2 * x, 2 * y, 2 * z, np.ones_like(x)])
+        sol, *_ = np.linalg.lstsq(M, x * x + y * y + z * z, rcond=None)
+        rho2 = sol[3] + sol[0] ** 2 + sol[1] ** 2 + sol[2] ** 2
+        if rho2 <= 0:
+            continue
+        R = np.sqrt(rho2) - h
+        if -20 < R < 100:
+            acc[r0 + F].append(R)
+    med = np.full(n, np.nan); cnt = np.zeros(n)
+    for yv in range(n):
+        vals = [v for k in range(max(0, yv - win + 1), yv + 1) for v in acc[k]]
+        if vals:
+            med[yv] = np.median(vals); cnt[yv] = len(vals)
+    ref_vals = [v for k in range(REF_END) for v in acc[k]]
+    ref = np.median(ref_vals) if ref_vals else np.nan
+    d = med - ref
+    uninf = ~np.isfinite(d)
+    return np.column_stack([np.clip(np.where(uninf, 0.0, d), -50, 50), uninf.astype(float), np.log1p(cnt)]), acc
+
+
 def feats(args):
     set_name, e = args
-    out = DP / "exp22" / "r10r11" / set_name / f"{e['scan_id']}.npz"
+    out = DP / "exp22" / ("r10r11v2" if V2 else "r10r11") / set_name / f"{e['scan_id']}.npz"
     if out.exists():
         return
     with np.load(DP / "synth" / set_name / f"{e['scan_id']}.npz") as a:
@@ -142,8 +182,9 @@ def feats(args):
     p = float(e["pixel_size_nm"])
     q1, q2 = onset_scores(t, r, p)
     R10 = apex_R(t, p) if (e["sample_category"] == "beads" and p == 1.0) else np.zeros((len(t), 3))
+    R10b = apex_R2(t, p)[0] if (e["sample_category"] == "beads" and p == 1.0) else np.zeros((len(t), 3))
     out.parent.mkdir(parents=True, exist_ok=True)
-    np.savez(out, q=np.column_stack([q1, q2]).astype(np.float32), R=R10.astype(np.float32))
+    np.savez(out, q=np.column_stack([q1, q2]).astype(np.float32), R=R10.astype(np.float32), R2=R10b.astype(np.float32))
 
 
 # ------------------------------------------------------------------------------------------------ evaluation
@@ -159,8 +200,9 @@ def load(set_name, filt=lambda e: True):
         if e["degradation_class"] == 0:
             lab = np.where(np.arange(1024) >= REF_END, 0, -1)
         k = lab >= 0
-        with np.load(DP / "exp22" / "r10r11" / set_name / f"{e['scan_id']}.npz") as a:
+        with np.load(DP / "exp22" / ("r10r11v2" if V2 else "r10r11") / set_name / f"{e['scan_id']}.npz") as a:
             q, R = a["q"], a["R"]
+            R = a["R2"] if V2 else R
         fo = e.get("first_observable_line", -1)
         near = np.zeros(1024, bool)
         if e["degradation_class"] > 0 and fo is not None and fo >= 0:
@@ -215,5 +257,30 @@ def evaluate():
     (paths.RESULTS / "metrics" / "exp22_r10_r11_pilot.json").write_text(json.dumps(res, indent=1))
 
 
+def sanity():
+    """A8.1 validity gate: late R-hat (blunted - clean) on matched pairs vs true final radius."""
+    es = json.loads((DP / "exp09" / "feats" / SET / "_entries.json").read_text())
+    by = {}
+    for e in es:
+        by.setdefault(e["surface"], {})[e["degradation_class"]] = e
+    diffs, truth = [], []
+    for s_, d in sorted(by.items()):
+        late = {}
+        for k in (0, 1):
+            with np.load(DP / "synth" / SET / f"{d[k]['scan_id']}.npz") as a:
+                _, acc = apex_R2(a["height_trace"], 1.0)
+            lo = min(d[1]["onset_line"] + 200, 900)
+            late[k] = [v for y in range(lo, 1024) for v in acc[y]]
+        if late[0] and late[1]:
+            diffs.append(np.median(late[1]) - np.median(late[0])); truth.append(d[1]["tip_params"]["max_radius_nm"])
+    diffs, truth = np.array(diffs), np.array(truth)
+    from scipy.stats import spearmanr
+    rho = float(spearmanr(diffs, truth)[0]); pos = float(np.mean(diffs > 0))
+    r = dict(n_pairs=len(diffs), spearman=round(rho, 3), frac_pos=round(pos, 3), median_diff=round(float(np.median(diffs)), 2),
+             median_true_R=round(float(np.median(truth)), 1), valid=bool(rho >= 0.5 and pos >= 0.7))
+    print("A8.1 sanity", r, flush=True)
+    (paths.RESULTS / "metrics" / "exp22_r10_v2_sanity.json").write_text(json.dumps(r, indent=1))
+
+
 if __name__ == "__main__":
-    {"gen": gen, "eval": evaluate}[sys.argv[1]]()
+    {"gen": gen, "eval": evaluate, "sanity": sanity}[sys.argv[1]]()

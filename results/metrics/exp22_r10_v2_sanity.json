@@ -1,0 +1,8 @@
+{
+ "n_pairs": 40,
+ "spearman": 0.963,
+ "frac_pos": 1.0,
+ "median_diff": 16.27,
+ "median_true_R": 19.2,
+ "valid": true
+}
