@@ -15,7 +15,9 @@ TipGuard watches an AFM scan **one line at a time** and raises an alarm as soon 
 | Δ mean latency vs baseline [95 % CI] | – | **−159 [−202, −121]** |
 | False alarms on clean scans | 2 / 30 | 2 / 30 |
 | Degraded scans: valid / premature / missed | 50 / 13 / 57 | 90 / 13 / 17 |
-| Type classification, macro-F1 (detector + classifier, EXP11) | 0.289 | 0.459 [0.385, 0.527] |
+| Type classification, macro-F1 (bagD detections + LR classifier, EXP22) | 0.289 | 0.519 [0.442, 0.588] |
+| Radius RMSE, classes 1-2 (nm, E5, EXP22) | 11.17 | 8.40 |
+| Surface RMSE, degraded analytic scans (nm, E5, EXP22) | 3.22 | 2.92 |
 
 Latency follows the official definition. Premature and missed detections cost `1024 − onset` lines. The official validation split has **not** been used yet; it is reserved for one locked evaluation of the frozen model. Numbers are from training-set cross-validation with a per-fold threshold. Differences below ~65 lines are within noise on 150 scans. All experiments, including negative ones, are in [docs/experiment_log.md](docs/experiment_log.md).
 
@@ -47,7 +49,7 @@ mkdir tip_degradation_dataset && unzip -q tip_degradation_dataset.zip -d tip_deg
 ```bash
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -r requirements-lock.txt   # exact versions; requirements.txt = loose
-PYTHONPATH=. .venv/bin/python -m pytest -q tests                      # 46 passed, 4 xfailed (documented negatives)
+PYTHONPATH=. .venv/bin/python -m pytest -q tests                      # 49 passed, 4 xfailed (documented negatives)
 ```
 
 **Official environment** (scoring parity; optional). It creates `.afm-runtime/` inside the package and does not touch the system Python:
@@ -74,6 +76,8 @@ for y in range(n_lines):
     p_deg, class_probs = det.step(y, trace[y], retrace[y])   # uses lines 0..y only
 ```
 
+The full bundle `data/processed/final/tipguard_full.pkl` (built by `experiments/exp22_integrate/build_full.py`) adds the LR type classifier (class vector at the last line) and E5 `finalize()` reconstruction (`tip_radius_per_line`, `surface`); p_deg is unchanged. Official CLIs can use `--detector src.models.tipguard:make_detector`. The single locked validation run (`experiments/exp23_final/val_once.py`) and the blind-test wrapper are prepared but have not been run.
+
 ## Repository layout
 
 ```
@@ -83,7 +87,7 @@ for y in range(n_lines):
 │   ├── features/                 causal per-line features, reference stats, tip bounds, ghost trackers
 │   ├── models/                   tipguard.py (final), learned_detector.py, D3, classifier, reconstruction
 │   └── evaluation/cv_eval.py     shared CV harness, paired bootstrap, leaderboard
-├── experiments/exp00…exp21/      one folder per experiment: scripts, config, REPORT.md, run logs
+├── experiments/exp00…exp23/      one folder per experiment: scripts, config, REPORT.md, run logs
 ├── configs/cv_folds_train.json   frozen CV folds (stratified by class × pitch)
 ├── tests/                        causality and unit tests
 ├── docs/                         documentation (start at docs/README.md)
