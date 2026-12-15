@@ -1,0 +1,163 @@
+{
+ "ref": {
+  "n_train_scans": 3000,
+  "n_train_lines": 2726915,
+  "dnaDev": {
+   "tau": 0.9403726141428954,
+   "mean": 402.53,
+   "clean_fa": 1,
+   "by_pitch": {
+    "1.0": 337.07,
+    "5.0": 468.0
+   },
+   "valid": 11,
+   "premature": 2,
+   "missed": 47
+  },
+  "synthB": {
+   "tau": 0.6819682662297731,
+   "mean": 141.59,
+   "clean_fa": 5,
+   "by_pitch": {
+    "1.0": 181.41,
+    "5.0": 101.77
+   },
+   "valid": 314,
+   "premature": 16,
+   "missed": 70
+  }
+ },
+ "r7": {
+  "n_train_scans": 3000,
+  "n_train_lines": 2709029,
+  "dnaDev": {
+   "tau": 0.6189879242777047,
+   "mean": 351.3,
+   "clean_fa": 1,
+   "by_pitch": {
+    "1.0": 234.6,
+    "5.0": 468.0
+   },
+   "valid": 18,
+   "premature": 1,
+   "missed": 41
+  },
+  "synthB": {
+   "tau": 0.7666704056596227,
+   "mean": 151.86,
+   "clean_fa": 5,
+   "by_pitch": {
+    "1.0": 193.53,
+    "5.0": 110.2
+   },
+   "valid": 307,
+   "premature": 13,
+   "missed": 80
+  },
+  "vs_ref_dnaDev": {
+   "delta": -51.23,
+   "ci": [
+    -85.42,
+    -21.0
+   ]
+  },
+  "vs_ref_synthB": {
+   "delta": 10.28,
+   "ci": [
+    2.25,
+    18.26
+   ]
+  }
+ },
+ "r6": {
+  "n_train_scans": 3000,
+  "n_train_lines": 2726915,
+  "dnaDev": {
+   "tau": 0.8533814600080442,
+   "mean": 370.3,
+   "clean_fa": 1,
+   "by_pitch": {
+    "1.0": 272.6,
+    "5.0": 468.0
+   },
+   "valid": 15,
+   "premature": 1,
+   "missed": 44
+  },
+  "synthB": {
+   "tau": 0.7085827232899178,
+   "mean": 142.7,
+   "clean_fa": 5,
+   "by_pitch": {
+    "1.0": 188.34,
+    "5.0": 97.06
+   },
+   "valid": 318,
+   "premature": 16,
+   "missed": 66
+  },
+  "vs_ref_dnaDev": {
+   "delta": -32.23,
+   "ci": [
+    -54.47,
+    -13.83
+   ]
+  },
+  "vs_ref_synthB": {
+   "delta": 1.11,
+   "ci": [
+    -7.67,
+    9.86
+   ]
+  }
+ },
+ "r6r7": {
+  "n_train_scans": 3000,
+  "n_train_lines": 2709029,
+  "dnaDev": {
+   "tau": 0.6292846114582754,
+   "mean": 344.02,
+   "clean_fa": 1,
+   "by_pitch": {
+    "1.0": 251.77,
+    "5.0": 436.27
+   },
+   "valid": 20,
+   "premature": 1,
+   "missed": 39
+  },
+  "synthB": {
+   "tau": 0.7559720968606286,
+   "mean": 146.28,
+   "clean_fa": 5,
+   "by_pitch": {
+    "1.0": 188.96,
+    "5.0": 103.61
+   },
+   "valid": 312,
+   "premature": 12,
+   "missed": 76
+  },
+  "vs_ref_dnaDev": {
+   "delta": -58.52,
+   "ci": [
+    -102.17,
+    -17.22
+   ]
+  },
+  "vs_ref_synthB": {
+   "delta": 4.7,
+   "ci": [
+    -5.28,
+    14.14
+   ]
+  }
+ },
+ "gate": {
+  "vs_ref": 58.51,
+  "vs_best_single": 7.28,
+  "best_single": "r7",
+  "synthB_change": 4.69,
+  "scale_up": false
+ }
+}

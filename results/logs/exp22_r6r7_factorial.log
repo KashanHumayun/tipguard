@@ -1,0 +1,10 @@
+generated dnaTrain/dnaDev in 56s
+dnaTrain: 160 scans, newly extracted 160, mean 4.84 s/scan
+dnaDev: 80 scans, newly extracted 80, mean 4.69 s/scan
+data ready [172s]
+ref   lines 2726915  dnaDev {'tau': 0.9403726141428954, 'mean': 402.53, 'clean_fa': 1, 'by_pitch': {'1.0': 337.07, '5.0': 468.0}, 'valid': 11, 'premature': 2, 'missed': 47}  synthB 141.59 (314/16/70, FA 5)  [197s]
+r7    lines 2709029  dnaDev {'tau': 0.6189879242777047, 'mean': 351.3, 'clean_fa': 1, 'by_pitch': {'1.0': 234.6, '5.0': 468.0}, 'valid': 18, 'premature': 1, 'missed': 41}  synthB 151.86 (307/13/80, FA 5)  [221s]
+r6    lines 2726915  dnaDev {'tau': 0.8533814600080442, 'mean': 370.3, 'clean_fa': 1, 'by_pitch': {'1.0': 272.6, '5.0': 468.0}, 'valid': 15, 'premature': 1, 'missed': 44}  synthB 142.7 (318/16/66, FA 5)  [248s]
+r6r7  lines 2709029  dnaDev {'tau': 0.6292846114582754, 'mean': 344.02, 'clean_fa': 1, 'by_pitch': {'1.0': 251.77, '5.0': 436.27}, 'valid': 20, 'premature': 1, 'missed': 39}  synthB 146.28 (312/12/76, FA 5)  [274s]
+gate {'vs_ref': 58.51, 'vs_best_single': 7.28, 'best_single': 'r7', 'synthB_change': 4.69, 'scale_up': False}
+FACT_DONE

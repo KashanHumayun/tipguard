@@ -154,6 +154,20 @@ def evaluate():
         print(f"{cell:5s} lines {nlines}  dnaDev {sd}  synthB {sb['mean']} ({sb['valid']}/{sb['premature']}/{sb['missed']}, FA {sb['clean_fa']})"
               f"  [{time.perf_counter() - t0:.0f}s]", flush=True)
     L = {c: res[c].pop("_lat") for c in res}
+    # 2x2 effects with paired scan bootstrap (reporting only; the A8 gate below is unchanged)
+    eff = {}
+    for ev in ("dev", "b"):
+        ids = sorted(L["ref"][ev]); A = {c: np.array([L[c][ev][i] for i in ids]) for c in L}
+        terms = dict(feature=(A["r6"] - A["ref"] + A["r6r7"] - A["r7"]) / 2, data=(A["r7"] - A["ref"] + A["r6r7"] - A["r6"]) / 2,
+                     interaction=(A["r6r7"] - A["r7"]) - (A["r6"] - A["ref"]))
+        rng = np.random.default_rng(2026121693); out = {}
+        for k, d in terms.items():
+            bs = [d[idx].mean() for idx in (rng.integers(0, len(d), len(d)) for _ in range(4000))]
+            out[k] = dict(est=round(float(d.mean()), 2), ci=[round(float(np.percentile(bs, 2.5)), 2), round(float(np.percentile(bs, 97.5)), 2)])
+        eff["dnaDev" if ev == "dev" else "synthB"] = out
+    res["effects_2x2"] = eff
+    print("effects", json.dumps(eff), flush=True)
+    np.savez(DP / "exp22" / "r6r7_lat.npz", **{f"{c}__{ev}__{i}": v for c in L for ev in L[c] for i, v in L[c][ev].items()})
     for c in ("r6", "r7", "r6r7"):
         res[c]["vs_ref_dnaDev"] = paired(L["ref"]["dev"], L[c]["dev"])
         res[c]["vs_ref_synthB"] = paired(L["ref"]["b"], L[c]["b"])
