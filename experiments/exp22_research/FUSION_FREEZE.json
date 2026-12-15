@@ -1,0 +1,19 @@
+{
+ "name": "tipguard_fusion_v1",
+ "frozen": "2026-12-16 ~00:10 CET, after A10 pass, before synthC/val",
+ "rule": "x = 0.5*x_bagD + 0.5*x_GRU; CUSUM clip 5, k 1, h 10, start REF_END=103; p = S/(S+10)",
+ "x_bagD": "mean over 9 bagD members of llr_from_proba(member proba, member prior) (frozen tipguard_bagD.pkl)",
+ "x_GRU": "mean over 3 GRU nets (seeds 0-2) of llr_from_proba(sigmoid(z), prior=0.396); inputs = 41 exp09 features standardised with fusion_prep (mu, sd), clip +-10, NaN->0 plus 41 NaN indicators, log pixel size",
+ "gru_arch": "Linear(83,64)-GELU-GRU(64,64,unidirectional)-Linear(64,1)",
+ "prior": 0.396,
+ "public_inputs": [
+  "pixel_size_nm"
+ ],
+ "sha256": {
+  "r13_standard_0.pt": "4021a171e4a0e4a5245a6c4cf9d4bacc4cb51dff177fdb323b8355fd01419b38",
+  "r13_standard_1.pt": "094dc0f96cec0f4ed3ccdd5a34d4cc6b29a6dd1aaad4d5c1cdad4fcbec5b68ed",
+  "r13_standard_2.pt": "e5c0e1fe884fa256c738cb9eaadc0ad25ee6a2efc4f4b86e0d2550dcea4d3665",
+  "fusion_prep.npz": "cbc0f75ab32b336d78594ba2f8dc49880181660901290935d29c3f5a96cfc9e6",
+  "tipguard_bagD.pkl": "9ed6f0055199377f3879d75f8763de8541bedabddcc72e9a365e3b5f8d432229"
+ }
+}

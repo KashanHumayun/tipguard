@@ -343,3 +343,22 @@ bagD is replaced only if one finalist meets the synthC superiority criterion **a
     - obsE healthy alarms (at each detector's synthE τ) ≤ bagD + 3.
   - **Also reported:** per-class means; valid/premature/missed; recovered/new misses and premature alarms; clean false-alarm overlap.
   - **If the gate passes**, the fusion is the only finalist: one synthC evaluation (bagD + fusion) under the §2 margins, then official CV as a confirmatory check. **If it fails**, bagD is final. No other changes.
+
+- **A11 (2026-12-16 ~00:15 CET, after the A10 pass, before synthC is opened). Freeze, closures and final evaluation.**
+  - **Frozen finalist:** `tipguard_fusion_v1`, exactly as in `experiments/exp22_research/FUSION_FREEZE.json`: rule, architecture, prior 0.396, and SHA-256 of the 3 GRU weight files, the preprocessing statistics and the bagD bundle. No change after this point. bagD stays the fallback, unchanged.
+  - **Hybrid synthetic + official-label training is formally closed for this submission (not run).** It was never launched; the feasibility audit (`AUDIT_root_cause.md`) found:
+    - a genuinely different mechanism, but an effect not demonstrable with 15 real-derived scans (SE ≈ 9 lines on the overall mean);
+    - running it now would also make official CV a selection set.
+    - It is reported as future work. No other candidate is open: R2, R4, R6/R7, R9, R10, R11, R13, R14 are closed by their gates; category conditioning, R15 and R16 were not launched.
+  - **Single finalist → §2 evaluation, exactly as written:**
+    - **synthC** (opened once, now): superiority at 5 % τ, point ≤ −10 and CI upper bound < 0; strict-τ non-inferiority, CI upper bound < +10.
+    - **Official CV** (5-fold, per-fold τ from training-fold clean scans, `cv_eval._rows`):
+      - mean, CI upper bound < +20;
+      - clean FA ≤ bagD + 1;
+      - premature ≤ bagD + 2;
+      - strict τ CI upper bound < +25;
+      - real-derived subset not worse by more than 50 (descriptive).
+    - **obsTest** (τ from official-train clean peaks): S1–S3 healthy alarms ≤ bagD + 3 and no McNemar-significant increase; S4–S6 valid detections show no McNemar-significant decrease.
+    - **Engineering:** official `audit_causality` passes; online = offline ≤ 1e-9; median ≤ 50 ms/line; blind-input compatibility (no category/source); dependencies pinned.
+    - Bootstrap: 2,000 resamples, seed 20261215. One finalist, so no Holm adjustment.
+    - **Any failure → bagD ships.** synthC results are not used to change anything.
