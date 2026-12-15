@@ -38,7 +38,9 @@ FINAL.mkdir(parents=True, exist_ok=True)
 def main():
     mem, _ = O.members("bagD")
     assert len(mem) == 9
-    bundle = dict(members=mem, k=1.0, clip=5.0, s0=10.0, name="tipguard_bagD",
+    k = float(json.loads((paths.RESULTS / "metrics" / "exp20_selection.json").read_text())["candidates"]["bagD"]["selected_k"])
+    assert k == 1.0, k  # value selected on synthB in EXP20
+    bundle = dict(members=mem, k=k, clip=5.0, s0=10.0, name="tipguard_bagD",
                   provenance="EXP18 variant D members (seeds 0-8), k selected on synthB (EXP20)")
     (FINAL / "tipguard_bagD.pkl").write_bytes(pickle.dumps(bundle))
     factory = TipGuardDetector.factory(bundle)

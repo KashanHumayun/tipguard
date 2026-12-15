@@ -27,6 +27,7 @@ ROOT = paths.PROJECT_ROOT
 CFG = json.loads((ROOT / "experiments/exp05_classify/config.json").read_text())
 OUT = paths.DATA_PROCESSED / "exp05"
 CERT = OUT / "cert"
+CERT.mkdir(parents=True, exist_ok=True)
 FEAT = paths.DATA_PROCESSED / "features" / "train"
 MET, FIG = paths.RESULTS / "metrics", paths.RESULTS / "figures"
 SEED = CFG["seed"]

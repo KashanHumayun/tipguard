@@ -21,6 +21,7 @@ from evaluation import metrics  # noqa: E402
 
 OUT = paths.DATA_PROCESSED / "exp12"
 SCORES = OUT / "scores"
+SCORES.mkdir(parents=True, exist_ok=True)
 CFG = json.loads((Path(__file__).parent / "config.json").read_text())
 N = 1024
 _M = None

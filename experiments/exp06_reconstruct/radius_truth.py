@@ -37,6 +37,7 @@ if __name__ == "__main__":
         out[e["scan_id"]] = s.astype(np.float32)
         if e["degradation_class"] == 2:
             assert abs(e.get("plateau_radius_nm", 0.0) - e["tip_params"].get("plateau_radius_nm", 0.0)) < 1e-9
+    (paths.DATA_PROCESSED / "exp06").mkdir(parents=True, exist_ok=True)
     np.savez_compressed(paths.DATA_PROCESSED / "exp06" / "radius_truth_train.npz", **out)
     print(f"{len(out)} scans; max |analytic - simulator| = {worst:.2e} nm")
     fr = [e for e in labels("train") if e["degradation_class"] == 2]
