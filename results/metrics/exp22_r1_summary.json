@@ -1,0 +1,1152 @@
+{
+ "taus": {
+  "synthB_T1b": {
+   "tau_T1b_5": 0.04043812525070984,
+   "tau_T1b_strict": 0.39910593744567124,
+   "twin_peak_p_quantiles": [
+    0.0,
+    0.0,
+    0.0,
+    0.040445845155080255,
+    0.3991059374456712
+   ]
+  },
+  "synthB": {
+   "tau_T1_5": 0.03227972549581143,
+   "tau_T1_strict": 0.39910593744567124,
+   "tau_T2": {
+    "t5": 0.7423538645841633,
+    "strict": 0.906334946051789
+   },
+   "n_twins": 400,
+   "twin_peak_p_quantiles": [
+    0.0,
+    0.0,
+    0.0,
+    0.032695365387926396,
+    0.3991059374456712
+   ]
+  },
+  "train_T1b": {
+   "tau_T1b_5": 0.1034563433622235,
+   "tau_T1b_strict": 0.17569354154315167,
+   "twin_peak_p_quantiles": [
+    0.0,
+    0.0,
+    0.0,
+    0.08971776171867221,
+    0.17569354154315164
+   ]
+  },
+  "train": {
+   "tau_T1_5": 5e-324,
+   "tau_T1_strict": 0.17569354154315167,
+   "tau_T2": {
+    "t5": "per-fold leaderboard tau"
+   },
+   "n_twins": 105,
+   "twin_peak_p_quantiles": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.17569354154315164
+   ]
+  }
+ },
+ "whiteness_check": [
+  {
+   "set": "synthB",
+   "scan_id": "scan_synthB_0002",
+   "ch": "height_trace",
+   "sigma": 0.09720850968546914,
+   "resid_std": 0.09722765328096085,
+   "expected_std": 0.09716103299903017,
+   "ratio": 1.0006856687282375,
+   "lag1_x": -0.0006503167001136418,
+   "lag1_y": -0.0011578704373922915,
+   "max_abs_diff_vs_replica": 2.4371856815336157e-07,
+   "ks_p": 0.22395024747496162
+  },
+  {
+   "set": "synthB",
+   "scan_id": "scan_synthB_0002",
+   "ch": "height_retrace",
+   "sigma": 0.09720850968546914,
+   "resid_std": 0.09726884323305156,
+   "expected_std": 0.09716103299903017,
+   "ratio": 1.0011096036208513,
+   "lag1_x": -0.0011840742726738074,
+   "lag1_y": 0.0016428689040474543,
+   "max_abs_diff_vs_replica": 2.44389609382889e-07,
+   "ks_p": 0.45194791518503896
+  },
+  {
+   "set": "synthB",
+   "scan_id": "scan_synthB_0188",
+   "ch": "height_trace",
+   "sigma": 0.11047115480323577,
+   "resid_std": 0.11056116563562442,
+   "expected_std": 0.11041720063405744,
+   "ratio": 1.001303827671235,
+   "lag1_x": -0.00035380167460673847,
+   "lag1_y": 0.0005283270428673983,
+   "max_abs_diff_vs_replica": 1.009745369484616e-06,
+   "ks_p": 0.936651804774601
+  },
+  {
+   "set": "synthB",
+   "scan_id": "scan_synthB_0188",
+   "ch": "height_retrace",
+   "sigma": 0.11047115480323577,
+   "resid_std": 0.11027724162452646,
+   "expected_std": 0.11041720063405744,
+   "ratio": 0.9987324528359053,
+   "lag1_x": -0.0009105059976001233,
+   "lag1_y": 0.0006725394317164388,
+   "max_abs_diff_vs_replica": 1.004548375781178e-06,
+   "ks_p": 0.22927471520763942
+  },
+  {
+   "set": "synthB",
+   "scan_id": "scan_synthB_0499",
+   "ch": "height_trace",
+   "sigma": 0.027967726724905252,
+   "resid_std": 0.027950701197642595,
+   "expected_std": 0.027954067272698595,
+   "ratio": 0.999879585499199,
+   "lag1_x": -0.002430339623239383,
+   "lag1_y": 0.0006229988532036419,
+   "max_abs_diff_vs_replica": 9.560016844267771e-07,
+   "ks_p": 0.7182366685683192
+  },
+  {
+   "set": "synthB",
+   "scan_id": "scan_synthB_0499",
+   "ch": "height_retrace",
+   "sigma": 0.027967726724905252,
+   "resid_std": 0.027948683383354704,
+   "expected_std": 0.027954067272698595,
+   "ratio": 0.999807402289929,
+   "lag1_x": -0.00274312215167158,
+   "lag1_y": 0.0006179616187305708,
+   "max_abs_diff_vs_replica": 9.568969954604212e-07,
+   "ks_p": 0.7690776029523138
+  },
+  {
+   "set": "train",
+   "scan_id": "scan_train_015",
+   "ch": "height_trace",
+   "sigma": 0.061185100060577174,
+   "resid_std": 0.061176110343909317,
+   "expected_std": 0.061155217226042294,
+   "ratio": 1.0003416408086623,
+   "lag1_x": -0.002759712747076711,
+   "lag1_y": -0.00034777261029671615,
+   "max_abs_diff_vs_replica": 9.567730609449931e-07,
+   "ks_p": 0.8603004210132651
+  },
+  {
+   "set": "train",
+   "scan_id": "scan_train_015",
+   "ch": "height_retrace",
+   "sigma": 0.061185100060577174,
+   "resid_std": 0.06119623565078777,
+   "expected_std": 0.061155217226042294,
+   "ratio": 1.0006707264989978,
+   "lag1_x": 0.00071567371298806,
+   "lag1_y": 0.0007093701561435129,
+   "max_abs_diff_vs_replica": 9.562156215170425e-07,
+   "ks_p": 0.059552413395504544
+  },
+  {
+   "set": "train",
+   "scan_id": "scan_train_079",
+   "ch": "height_trace",
+   "sigma": 0.04210960258667715,
+   "resid_std": 0.04208678927842797,
+   "expected_std": 0.04208903623498072,
+   "ratio": 0.9999466142075526,
+   "lag1_x": -0.0005739282633221604,
+   "lag1_y": -0.00040272922453453094,
+   "max_abs_diff_vs_replica": 2.407959839578755e-07,
+   "ks_p": 0.6942451802356089
+  },
+  {
+   "set": "train",
+   "scan_id": "scan_train_079",
+   "ch": "height_retrace",
+   "sigma": 0.04210960258667715,
+   "resid_std": 0.042105121419872694,
+   "expected_std": 0.04208903623498072,
+   "ratio": 1.0003821704256228,
+   "lag1_x": -0.0011411353600039292,
+   "lag1_y": -1.3965398731399351e-05,
+   "max_abs_diff_vs_replica": 2.3915586216949336e-07,
+   "ks_p": 0.6632592570586744
+  },
+  {
+   "set": "train",
+   "scan_id": "scan_train_145",
+   "ch": "height_trace",
+   "sigma": 0.02392565589883352,
+   "resid_std": 0.02390805864074873,
+   "expected_std": 0.023913970596110216,
+   "ratio": 0.9997527823605149,
+   "lag1_x": -0.0005683897234622485,
+   "lag1_y": -0.0009059220069063445,
+   "max_abs_diff_vs_replica": 2.4306092334669405e-07,
+   "ks_p": 0.13857920233273147
+  },
+  {
+   "set": "train",
+   "scan_id": "scan_train_145",
+   "ch": "height_retrace",
+   "sigma": 0.02392565589883352,
+   "resid_std": 0.023921524821190553,
+   "expected_std": 0.023913970596110216,
+   "ratio": 1.0003158917106625,
+   "lag1_x": -0.0014008638707263016,
+   "lag1_y": -0.0018006355316252482,
+   "max_abs_diff_vs_replica": 2.439414835764611e-07,
+   "ks_p": 0.7363117196344804
+  }
+ ],
+ "synthB": {
+  "all": {
+   "n": 400,
+   "n_observable": 394,
+   "T0_mean_delay_observable": 7.073604060913706,
+   "T0_mean_delay_all_unobs_as_missed": 13.0975,
+   "T1_5": {
+    "mean": 9.23,
+    "valid": 397,
+    "premature": 0,
+    "missed": 3,
+    "n": 400,
+    "valid_observable": 394,
+    "n_observable": 394
+   },
+   "T1_strict": {
+    "mean": 9.3275,
+    "valid": 397,
+    "premature": 0,
+    "missed": 3,
+    "n": 400,
+    "valid_observable": 394,
+    "n_observable": 394
+   },
+   "T1b_5": {
+    "mean": 30.88,
+    "valid": 384,
+    "premature": 13,
+    "missed": 3,
+    "n": 400,
+    "valid_observable": 383,
+    "n_observable": 394
+   },
+   "T1b_strict": {
+    "mean": 19.9925,
+    "valid": 397,
+    "premature": 0,
+    "missed": 3,
+    "n": 400,
+    "valid_observable": 394,
+    "n_observable": 394
+   },
+   "T2_5": {
+    "mean": 149.9675,
+    "valid": 311,
+    "premature": 9,
+    "missed": 80,
+    "n": 400,
+    "valid_observable": 311,
+    "n_observable": 394
+   },
+   "T2_strict": {
+    "mean": 191.705,
+    "valid": 288,
+    "premature": 1,
+    "missed": 111,
+    "n": 400,
+    "valid_observable": 288,
+    "n_observable": 394
+   }
+  },
+  "abrupt_fracture": {
+   "n": 100,
+   "n_observable": 100,
+   "T0_mean_delay_observable": 0.04,
+   "T0_mean_delay_all_unobs_as_missed": 0.04,
+   "T1_5": {
+    "mean": 0.03,
+    "valid": 100,
+    "premature": 0,
+    "missed": 0,
+    "n": 100,
+    "valid_observable": 100,
+    "n_observable": 100
+   },
+   "T1_strict": {
+    "mean": 0.03,
+    "valid": 100,
+    "premature": 0,
+    "missed": 0,
+    "n": 100,
+    "valid_observable": 100,
+    "n_observable": 100
+   },
+   "T1b_5": {
+    "mean": 3.72,
+    "valid": 99,
+    "premature": 1,
+    "missed": 0,
+    "n": 100,
+    "valid_observable": 99,
+    "n_observable": 100
+   },
+   "T1b_strict": {
+    "mean": 0.03,
+    "valid": 100,
+    "premature": 0,
+    "missed": 0,
+    "n": 100,
+    "valid_observable": 100,
+    "n_observable": 100
+   },
+   "T2_5": {
+    "mean": 117.02,
+    "valid": 82,
+    "premature": 3,
+    "missed": 15,
+    "n": 100,
+    "valid_observable": 82,
+    "n_observable": 100
+   },
+   "T2_strict": {
+    "mean": 149.04,
+    "valid": 80,
+    "premature": 0,
+    "missed": 20,
+    "n": 100,
+    "valid_observable": 80,
+    "n_observable": 100
+   }
+  },
+  "debris_pickup": {
+   "n": 100,
+   "n_observable": 99,
+   "T0_mean_delay_observable": 9.929292929292929,
+   "T0_mean_delay_all_unobs_as_missed": 11.01,
+   "T1_5": {
+    "mean": 11.0,
+    "valid": 99,
+    "premature": 0,
+    "missed": 1,
+    "n": 100,
+    "valid_observable": 99,
+    "n_observable": 99
+   },
+   "T1_strict": {
+    "mean": 11.0,
+    "valid": 99,
+    "premature": 0,
+    "missed": 1,
+    "n": 100,
+    "valid_observable": 99,
+    "n_observable": 99
+   },
+   "T1b_5": {
+    "mean": 11.0,
+    "valid": 99,
+    "premature": 0,
+    "missed": 1,
+    "n": 100,
+    "valid_observable": 99,
+    "n_observable": 99
+   },
+   "T1b_strict": {
+    "mean": 11.0,
+    "valid": 99,
+    "premature": 0,
+    "missed": 1,
+    "n": 100,
+    "valid_observable": 99,
+    "n_observable": 99
+   },
+   "T2_5": {
+    "mean": 47.42,
+    "valid": 97,
+    "premature": 0,
+    "missed": 3,
+    "n": 100,
+    "valid_observable": 97,
+    "n_observable": 99
+   },
+   "T2_strict": {
+    "mean": 82.03,
+    "valid": 94,
+    "premature": 0,
+    "missed": 6,
+    "n": 100,
+    "valid_observable": 94,
+    "n_observable": 99
+   }
+  },
+  "double_tip": {
+   "n": 100,
+   "n_observable": 95,
+   "T0_mean_delay_observable": 9.873684210526315,
+   "T0_mean_delay_all_unobs_as_missed": 32.72,
+   "T1_5": {
+    "mean": 19.66,
+    "valid": 98,
+    "premature": 0,
+    "missed": 2,
+    "n": 100,
+    "valid_observable": 95,
+    "n_observable": 95
+   },
+   "T1_strict": {
+    "mean": 19.72,
+    "valid": 98,
+    "premature": 0,
+    "missed": 2,
+    "n": 100,
+    "valid_observable": 95,
+    "n_observable": 95
+   },
+   "T1b_5": {
+    "mean": 51.62,
+    "valid": 88,
+    "premature": 10,
+    "missed": 2,
+    "n": 100,
+    "valid_observable": 87,
+    "n_observable": 95
+   },
+   "T1b_strict": {
+    "mean": 19.7,
+    "valid": 98,
+    "premature": 0,
+    "missed": 2,
+    "n": 100,
+    "valid_observable": 95,
+    "n_observable": 95
+   },
+   "T2_5": {
+    "mean": 322.06,
+    "valid": 45,
+    "premature": 2,
+    "missed": 53,
+    "n": 100,
+    "valid_observable": 45,
+    "n_observable": 95
+   },
+   "T2_strict": {
+    "mean": 394.27,
+    "valid": 30,
+    "premature": 0,
+    "missed": 70,
+    "n": 100,
+    "valid_observable": 30,
+    "n_observable": 95
+   }
+  },
+  "gradual_blunting": {
+   "n": 100,
+   "n_observable": 100,
+   "T0_mean_delay_observable": 8.62,
+   "T0_mean_delay_all_unobs_as_missed": 8.62,
+   "T1_5": {
+    "mean": 6.23,
+    "valid": 100,
+    "premature": 0,
+    "missed": 0,
+    "n": 100,
+    "valid_observable": 100,
+    "n_observable": 100
+   },
+   "T1_strict": {
+    "mean": 6.56,
+    "valid": 100,
+    "premature": 0,
+    "missed": 0,
+    "n": 100,
+    "valid_observable": 100,
+    "n_observable": 100
+   },
+   "T1b_5": {
+    "mean": 57.18,
+    "valid": 98,
+    "premature": 2,
+    "missed": 0,
+    "n": 100,
+    "valid_observable": 98,
+    "n_observable": 100
+   },
+   "T1b_strict": {
+    "mean": 49.24,
+    "valid": 100,
+    "premature": 0,
+    "missed": 0,
+    "n": 100,
+    "valid_observable": 100,
+    "n_observable": 100
+   },
+   "T2_5": {
+    "mean": 113.37,
+    "valid": 87,
+    "premature": 4,
+    "missed": 9,
+    "n": 100,
+    "valid_observable": 87,
+    "n_observable": 100
+   },
+   "T2_strict": {
+    "mean": 141.48,
+    "valid": 84,
+    "premature": 1,
+    "missed": 15,
+    "n": 100,
+    "valid_observable": 84,
+    "n_observable": 100
+   }
+  },
+  "headroom_T2_minus_T1_at_5pct": {
+   "i_double_missed_by_T2": {
+    "n": 53,
+    "T1_valid": 51,
+    "T1_triggers_premature": 0,
+    "mean_T2_minus_T1_in_group": 465.7358490566038,
+    "contribution_to_set_mean": 61.71
+   },
+   "ii_other_missed_by_T2": {
+    "n": 27,
+    "T1_valid": 26,
+    "T1_triggers_premature": 0,
+    "mean_T2_minus_T1_in_group": 373.14814814814815,
+    "contribution_to_set_mean": 25.1875
+   },
+   "iii_delayed_valid": {
+    "n": 311,
+    "T1_valid": 311,
+    "T1_triggers_premature": 0,
+    "mean_T2_minus_T1_in_group": 57.344051446945336,
+    "contribution_to_set_mean": 44.585
+   },
+   "iv_T2_premature": {
+    "n": 9,
+    "T1_valid": 9,
+    "T1_triggers_premature": 0,
+    "mean_T2_minus_T1_in_group": 411.3333333333333,
+    "contribution_to_set_mean": 9.255
+   },
+   "other": {
+    "n": 0,
+    "T1_valid": 0,
+    "T1_triggers_premature": 0,
+    "mean_T2_minus_T1_in_group": null,
+    "contribution_to_set_mean": 0.0
+   },
+   "total_T2_minus_T1_mean": 140.7375
+  },
+  "sanity_observable_valid_T1": {
+   "T1_5": 394,
+   "T2_5": 311,
+   "n_observable": 394,
+   "T2_valid_only": 0
+  },
+  "headroom_T2_minus_T1b_at_5pct": {
+   "i_double_missed_by_T2": {
+    "n": 53,
+    "T1_valid": 43,
+    "T1_triggers_premature": 8,
+    "mean_T2_minus_T1_in_group": 420.07547169811323,
+    "contribution_to_set_mean": 55.66
+   },
+   "ii_other_missed_by_T2": {
+    "n": 27,
+    "T1_valid": 26,
+    "T1_triggers_premature": 0,
+    "mean_T2_minus_T1_in_group": 353.7037037037037,
+    "contribution_to_set_mean": 23.875
+   },
+   "iii_delayed_valid": {
+    "n": 285,
+    "T1_valid": 285,
+    "T1_triggers_premature": 0,
+    "mean_T2_minus_T1_in_group": 50.94736842105263,
+    "contribution_to_set_mean": 36.3
+   },
+   "iv_T2_premature": {
+    "n": 9,
+    "T1_valid": 7,
+    "T1_triggers_premature": 2,
+    "mean_T2_minus_T1_in_group": 296.77777777777777,
+    "contribution_to_set_mean": 6.6775
+   },
+   "other": {
+    "n": 26,
+    "T1_valid": 23,
+    "T1_triggers_premature": 3,
+    "mean_T2_minus_T1_in_group": -52.69230769230769,
+    "contribution_to_set_mean": -3.425
+   },
+   "total_T2_minus_T1_mean": 119.0875
+  },
+  "sanity_observable_valid_T1b": {
+   "T1_5": 383,
+   "T2_5": 311,
+   "n_observable": 394,
+   "T2_valid_only": 3
+  }
+ },
+ "train": {
+  "all": {
+   "n": 105,
+   "n_observable": 102,
+   "T0_mean_delay_observable": 5.950980392156863,
+   "T0_mean_delay_all_unobs_as_missed": 18.238095238095237,
+   "T1_5": {
+    "mean": 14.847619047619048,
+    "valid": 103,
+    "premature": 0,
+    "missed": 2,
+    "n": 105,
+    "valid_observable": 102,
+    "n_observable": 102
+   },
+   "T1_strict": {
+    "mean": 14.942857142857143,
+    "valid": 103,
+    "premature": 0,
+    "missed": 2,
+    "n": 105,
+    "valid_observable": 102,
+    "n_observable": 102
+   },
+   "T1b_5": {
+    "mean": 30.847619047619048,
+    "valid": 101,
+    "premature": 2,
+    "missed": 2,
+    "n": 105,
+    "valid_observable": 101,
+    "n_observable": 102
+   },
+   "T1b_strict": {
+    "mean": 27.914285714285715,
+    "valid": 102,
+    "premature": 1,
+    "missed": 2,
+    "n": 105,
+    "valid_observable": 101,
+    "n_observable": 102
+   },
+   "T2_5": {
+    "mean": 136.0,
+    "valid": 83,
+    "premature": 9,
+    "missed": 13,
+    "n": 105,
+    "valid_observable": 83,
+    "n_observable": 102
+   },
+   "T2_strict": {
+    "mean": NaN,
+    "valid": 0,
+    "premature": 0,
+    "missed": 0,
+    "n": 105,
+    "valid_observable": 0,
+    "n_observable": 102
+   }
+  },
+  "abrupt_fracture": {
+   "n": 26,
+   "n_observable": 26,
+   "T0_mean_delay_observable": 1.4615384615384615,
+   "T0_mean_delay_all_unobs_as_missed": 1.4615384615384615,
+   "T1_5": {
+    "mean": 1.4615384615384615,
+    "valid": 26,
+    "premature": 0,
+    "missed": 0,
+    "n": 26,
+    "valid_observable": 26,
+    "n_observable": 26
+   },
+   "T1_strict": {
+    "mean": 1.4615384615384615,
+    "valid": 26,
+    "premature": 0,
+    "missed": 0,
+    "n": 26,
+    "valid_observable": 26,
+    "n_observable": 26
+   },
+   "T1b_5": {
+    "mean": 1.4615384615384615,
+    "valid": 26,
+    "premature": 0,
+    "missed": 0,
+    "n": 26,
+    "valid_observable": 26,
+    "n_observable": 26
+   },
+   "T1b_strict": {
+    "mean": 1.4615384615384615,
+    "valid": 26,
+    "premature": 0,
+    "missed": 0,
+    "n": 26,
+    "valid_observable": 26,
+    "n_observable": 26
+   },
+   "T2_5": {
+    "mean": 121.92307692307692,
+    "valid": 21,
+    "premature": 3,
+    "missed": 2,
+    "n": 26,
+    "valid_observable": 21,
+    "n_observable": 26
+   },
+   "T2_strict": {
+    "mean": NaN,
+    "valid": 0,
+    "premature": 0,
+    "missed": 0,
+    "n": 26,
+    "valid_observable": 0,
+    "n_observable": 26
+   }
+  },
+  "debris_pickup": {
+   "n": 25,
+   "n_observable": 25,
+   "T0_mean_delay_observable": 0.0,
+   "T0_mean_delay_all_unobs_as_missed": 0.0,
+   "T1_5": {
+    "mean": 0.0,
+    "valid": 25,
+    "premature": 0,
+    "missed": 0,
+    "n": 25,
+    "valid_observable": 25,
+    "n_observable": 25
+   },
+   "T1_strict": {
+    "mean": 0.0,
+    "valid": 25,
+    "premature": 0,
+    "missed": 0,
+    "n": 25,
+    "valid_observable": 25,
+    "n_observable": 25
+   },
+   "T1b_5": {
+    "mean": 0.0,
+    "valid": 25,
+    "premature": 0,
+    "missed": 0,
+    "n": 25,
+    "valid_observable": 25,
+    "n_observable": 25
+   },
+   "T1b_strict": {
+    "mean": 0.0,
+    "valid": 25,
+    "premature": 0,
+    "missed": 0,
+    "n": 25,
+    "valid_observable": 25,
+    "n_observable": 25
+   },
+   "T2_5": {
+    "mean": 24.44,
+    "valid": 24,
+    "premature": 1,
+    "missed": 0,
+    "n": 25,
+    "valid_observable": 24,
+    "n_observable": 25
+   },
+   "T2_strict": {
+    "mean": NaN,
+    "valid": 0,
+    "premature": 0,
+    "missed": 0,
+    "n": 25,
+    "valid_observable": 0,
+    "n_observable": 25
+   }
+  },
+  "double_tip": {
+   "n": 26,
+   "n_observable": 23,
+   "T0_mean_delay_observable": 4.608695652173913,
+   "T0_mean_delay_all_unobs_as_missed": 54.38461538461539,
+   "T1_5": {
+    "mean": 42.5,
+    "valid": 24,
+    "premature": 0,
+    "missed": 2,
+    "n": 26,
+    "valid_observable": 23,
+    "n_observable": 23
+   },
+   "T1_strict": {
+    "mean": 42.5,
+    "valid": 24,
+    "premature": 0,
+    "missed": 2,
+    "n": 26,
+    "valid_observable": 23,
+    "n_observable": 23
+   },
+   "T1b_5": {
+    "mean": 65.15384615384616,
+    "valid": 22,
+    "premature": 2,
+    "missed": 2,
+    "n": 26,
+    "valid_observable": 22,
+    "n_observable": 23
+   },
+   "T1b_strict": {
+    "mean": 53.30769230769231,
+    "valid": 23,
+    "premature": 1,
+    "missed": 2,
+    "n": 26,
+    "valid_observable": 22,
+    "n_observable": 23
+   },
+   "T2_5": {
+    "mean": 291.5769230769231,
+    "valid": 14,
+    "premature": 2,
+    "missed": 10,
+    "n": 26,
+    "valid_observable": 14,
+    "n_observable": 23
+   },
+   "T2_strict": {
+    "mean": NaN,
+    "valid": 0,
+    "premature": 0,
+    "missed": 0,
+    "n": 26,
+    "valid_observable": 0,
+    "n_observable": 23
+   }
+  },
+  "gradual_blunting": {
+   "n": 28,
+   "n_observable": 28,
+   "T0_mean_delay_observable": 16.535714285714285,
+   "T0_mean_delay_all_unobs_as_missed": 16.535714285714285,
+   "T1_5": {
+    "mean": 14.857142857142858,
+    "valid": 28,
+    "premature": 0,
+    "missed": 0,
+    "n": 28,
+    "valid_observable": 28,
+    "n_observable": 28
+   },
+   "T1_strict": {
+    "mean": 15.214285714285714,
+    "valid": 28,
+    "premature": 0,
+    "missed": 0,
+    "n": 28,
+    "valid_observable": 28,
+    "n_observable": 28
+   },
+   "T1b_5": {
+    "mean": 53.82142857142857,
+    "valid": 28,
+    "premature": 0,
+    "missed": 0,
+    "n": 28,
+    "valid_observable": 28,
+    "n_observable": 28
+   },
+   "T1b_strict": {
+    "mean": 53.82142857142857,
+    "valid": 28,
+    "premature": 0,
+    "missed": 0,
+    "n": 28,
+    "valid_observable": 28,
+    "n_observable": 28
+   },
+   "T2_5": {
+    "mean": 104.21428571428571,
+    "valid": 24,
+    "premature": 3,
+    "missed": 1,
+    "n": 28,
+    "valid_observable": 24,
+    "n_observable": 28
+   },
+   "T2_strict": {
+    "mean": NaN,
+    "valid": 0,
+    "premature": 0,
+    "missed": 0,
+    "n": 28,
+    "valid_observable": 0,
+    "n_observable": 28
+   }
+  },
+  "headroom_T2_minus_T1_at_5pct": {
+   "i_double_missed_by_T2": {
+    "n": 10,
+    "T1_valid": 8,
+    "T1_triggers_premature": 0,
+    "mean_T2_minus_T1_in_group": 368.2,
+    "contribution_to_set_mean": 35.06666666666667
+   },
+   "ii_other_missed_by_T2": {
+    "n": 3,
+    "T1_valid": 3,
+    "T1_triggers_premature": 0,
+    "mean_T2_minus_T1_in_group": 463.0,
+    "contribution_to_set_mean": 13.228571428571428
+   },
+   "iii_delayed_valid": {
+    "n": 82,
+    "T1_valid": 82,
+    "T1_triggers_premature": 0,
+    "mean_T2_minus_T1_in_group": 63.74390243902439,
+    "contribution_to_set_mean": 49.78095238095238
+   },
+   "iv_T2_premature": {
+    "n": 9,
+    "T1_valid": 9,
+    "T1_triggers_premature": 0,
+    "mean_T2_minus_T1_in_group": 272.1111111111111,
+    "contribution_to_set_mean": 23.323809523809523
+   },
+   "other": {
+    "n": 1,
+    "T1_valid": 1,
+    "T1_triggers_premature": 0,
+    "mean_T2_minus_T1_in_group": -26.0,
+    "contribution_to_set_mean": -0.24761904761904763
+   },
+   "total_T2_minus_T1_mean": 121.15238095238095
+  },
+  "sanity_observable_valid_T1": {
+   "T1_5": 102,
+   "T2_5": 83,
+   "n_observable": 102,
+   "T2_valid_only": 0
+  },
+  "headroom_T2_minus_T1b_at_5pct": {
+   "i_double_missed_by_T2": {
+    "n": 10,
+    "T1_valid": 7,
+    "T1_triggers_premature": 1,
+    "mean_T2_minus_T1_in_group": 340.1,
+    "contribution_to_set_mean": 32.39047619047619
+   },
+   "ii_other_missed_by_T2": {
+    "n": 3,
+    "T1_valid": 3,
+    "T1_triggers_premature": 0,
+    "mean_T2_minus_T1_in_group": 428.6666666666667,
+    "contribution_to_set_mean": 12.247619047619047
+   },
+   "iii_delayed_valid": {
+    "n": 72,
+    "T1_valid": 72,
+    "T1_triggers_premature": 0,
+    "mean_T2_minus_T1_in_group": 63.40277777777778,
+    "contribution_to_set_mean": 43.476190476190474
+   },
+   "iv_T2_premature": {
+    "n": 9,
+    "T1_valid": 8,
+    "T1_triggers_premature": 1,
+    "mean_T2_minus_T1_in_group": 222.0,
+    "contribution_to_set_mean": 19.02857142857143
+   },
+   "other": {
+    "n": 11,
+    "T1_valid": 11,
+    "T1_triggers_premature": 0,
+    "mean_T2_minus_T1_in_group": -19.0,
+    "contribution_to_set_mean": -1.9904761904761905
+   },
+   "total_T2_minus_T1_mean": 105.15238095238095
+  },
+  "sanity_observable_valid_T1b": {
+   "T1_5": 101,
+   "T2_5": 83,
+   "n_observable": 102,
+   "T2_valid_only": 0
+  }
+ },
+ "R4_check": {
+  "n_observable_double_missed_by_bagD_official_train": 10,
+  "n_of_those_non_analytic_NA": 2,
+  "scans": [
+   {
+    "scan_id": "scan_train_021",
+    "onset": 743,
+    "T1_5": [
+     "valid",
+     0
+    ],
+    "T1_strict": [
+     "valid",
+     0
+    ],
+    "max_abs_D_nm": 0.6608049869537354
+   },
+   {
+    "scan_id": "scan_train_047",
+    "onset": 504,
+    "T1_5": [
+     "valid",
+     0
+    ],
+    "T1_strict": [
+     "valid",
+     0
+    ],
+    "max_abs_D_nm": 28.973420083522797
+   },
+   {
+    "scan_id": "scan_train_068",
+    "onset": 108,
+    "T1_5": [
+     "valid",
+     0
+    ],
+    "T1_strict": [
+     "valid",
+     0
+    ],
+    "max_abs_D_nm": 2.2392187118530273
+   },
+   {
+    "scan_id": "scan_train_078",
+    "onset": 877,
+    "T1_5": [
+     "valid",
+     0
+    ],
+    "T1_strict": [
+     "valid",
+     0
+    ],
+    "max_abs_D_nm": 49.818355560302734
+   },
+   {
+    "scan_id": "scan_train_085",
+    "onset": 767,
+    "T1_5": [
+     "valid",
+     0
+    ],
+    "T1_strict": [
+     "valid",
+     0
+    ],
+    "max_abs_D_nm": 1.9666838645935059
+   },
+   {
+    "scan_id": "scan_train_089",
+    "onset": 570,
+    "T1_5": [
+     "valid",
+     0
+    ],
+    "T1_strict": [
+     "valid",
+     0
+    ],
+    "max_abs_D_nm": 1.9740269184112549
+   },
+   {
+    "scan_id": "scan_train_113",
+    "onset": 144,
+    "T1_5": [
+     "valid",
+     1
+    ],
+    "T1_strict": [
+     "valid",
+     1
+    ],
+    "max_abs_D_nm": 36.39640808105469
+   },
+   {
+    "scan_id": "scan_train_129",
+    "onset": 796,
+    "T1_5": [
+     "valid",
+     0
+    ],
+    "T1_strict": [
+     "valid",
+     0
+    ],
+    "max_abs_D_nm": 23.732578992843628
+   }
+  ],
+  "T1b_5_valid_delay_lt_300": 7,
+  "T1b_strict_valid_delay_lt_300": 7,
+  "T1b_per_scan": [
+   [
+    "scan_train_021",
+    "premature",
+    281
+   ],
+   [
+    "scan_train_047",
+    "valid",
+    0
+   ],
+   [
+    "scan_train_068",
+    "valid",
+    0
+   ],
+   [
+    "scan_train_078",
+    "valid",
+    0
+   ],
+   [
+    "scan_train_085",
+    "valid",
+    0
+   ],
+   [
+    "scan_train_089",
+    "valid",
+    0
+   ],
+   [
+    "scan_train_113",
+    "valid",
+    1
+   ],
+   [
+    "scan_train_129",
+    "valid",
+    0
+   ]
+  ],
+  "T1_5_valid_delay_lt_300": 8,
+  "T1_strict_valid_delay_lt_300": 8,
+  "rule": "open R4 iff T1 valid with delay<300 on >=6 of the 10 observable bagD-missed double tips"
+ }
+}
