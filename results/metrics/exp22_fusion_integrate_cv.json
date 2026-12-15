@@ -1,0 +1,102 @@
+{
+ "bagD": {
+  "macro_f1": 0.5194593654932638,
+  "ci95": [
+   0.44216564001963804,
+   0.5882645993149033
+  ],
+  "confusion": [
+   [
+    28,
+    0,
+    0,
+    2,
+    0
+   ],
+   [
+    2,
+    17,
+    7,
+    1,
+    3
+   ],
+   [
+    2,
+    7,
+    8,
+    8,
+    5
+   ],
+   [
+    12,
+    2,
+    4,
+    9,
+    3
+   ],
+   [
+    1,
+    3,
+    3,
+    4,
+    19
+   ]
+  ],
+  "n_triggered_degraded": 103,
+  "acc4_on_triggered_degraded": 0.5145631067961165
+ },
+ "fusion": {
+  "macro_f1": 0.49580185304309976,
+  "ci95": [
+   0.4192889819879576,
+   0.567903275015119
+  ],
+  "confusion": [
+   [
+    27,
+    0,
+    0,
+    2,
+    1
+   ],
+   [
+    1,
+    14,
+    9,
+    1,
+    5
+   ],
+   [
+    3,
+    6,
+    7,
+    8,
+    6
+   ],
+   [
+    12,
+    0,
+    5,
+    11,
+    2
+   ],
+   [
+    1,
+    4,
+    2,
+    5,
+    18
+   ]
+  ],
+  "n_triggered_degraded": 103,
+  "acc4_on_triggered_degraded": 0.4854368932038835
+ },
+ "paired_fusion_minus_bagD": {
+  "diff": -0.02365751245016401,
+  "ci95": [
+   -0.07122455738134185,
+   0.022438601442522573
+  ]
+ },
+ "note": "radius/surface unchanged by construction (finalize independent of p_deg; verified in the engineering audit)"
+}
