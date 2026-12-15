@@ -108,4 +108,8 @@ bagD is replaced only if one finalist meets the synthC superiority criterion **a
   - The screen passed 31/120 Leeds, 10/60 Scheuring and 30/60 Gupta images. That gives 41 training-group images, below the ≥ 100 condition.
   - A second, disjoint, seeded sample (seed 2026121641) of 300 Leeds + 150 Scheuring Levelled images is drawn from the training groups only, and screened with the same unchanged envelope.
   - The near-duplicate check is done against the 10 official afMLevel train scans (reference lines) instead of the excluded Pyne-Lab images. Downloading those could touch base images of the hidden test split, which we must not access.
+- **A4 (2026-12-15, after visual inspection of screened images; no scan simulated, no detector run on external data).**
+  - A montage showed that the A2/A3 envelope (p99, fg, elong) admits mostly blobs, membrane patches and particle fields, not thin DNA-like fibres. The screen failed its stated purpose.
+  - Added criterion: **thinness** = 1 − |erode(fg, disk 4 px)| / |fg| at 1024 px. Its envelope is again the [min, max] over the 10 official afMLevel train scans, and it is applied on top of the existing three.
+  - Stopping rule unchanged: R3 continues with DNA-like surfaces only if ≥ 100 training-group images pass. Otherwise R3 stops; a non-DNA "diverse real texture" variant is **not** silently substituted.
 
