@@ -1,0 +1,50 @@
+# --- Data (never commit datasets or generated data) ---
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+*.zip
+*.h5
+*.hdf5
+*.npy
+*.npz
+*.tif
+*.tiff
+*.ibw
+*.spm
+*.gwy
+*.pkl
+*.joblib
+
+# --- Results (keep small summaries only; large artifacts ignored) ---
+results/figures/*
+results/metrics/*
+!results/figures/.gitkeep
+!results/metrics/.gitkeep
+experiments/**/checkpoints/
+experiments/**/runs/
+
+# --- Secrets ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# --- OS / editor ---
+.DS_Store
+.vscode/*
+!.vscode/settings.json
+.idea/

@@ -1,0 +1,19 @@
+# TipGuard project environment (Python 3.12, Apple Silicon tested).
+# Core versions match the official Challenge 3.10 hash-locked environment
+# (data/raw/tip_degradation_dataset/requirements.txt) so results are comparable.
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2
+cryptography==48.0.1      # needed to stream official .afmr row containers
+tifffile==2026.11.26
+pyyaml==6.0.4
+
+# Analysis / ML (not part of the official environment)
+pandas
+scikit-learn
+scikit-image
+# xgboost  -- deferred: macOS wheel needs system libomp (brew install libomp). Use sklearn HistGradientBoosting instead.
+
+# Dev / notebooks
+pytest
+ipykernel
