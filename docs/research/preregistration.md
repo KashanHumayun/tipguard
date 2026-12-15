@@ -444,3 +444,19 @@ bagD is replaced only if one finalist meets the synthC superiority criterion **a
     - calibration stability: 1,000 draws of 40 clean scans per synth set, with τ from the draw, giving the mean ± sd of latency and the held-out false-alarm rate.
     - Classification F1 (CV) for the finalist only.
   - **Selection:** at most one new finalist. It must pass the A12 development pre-gate against Fusion (pooled ≤ −5 with the same sign on at least 2 of 3 sets; for Phase 4(b), CV only). Among passers, the best pooled 5 % mean is chosen. Confirmation follows the A12 synthF/obsF gate. Frozen models are not modified.
+
+- **A12.2 (2026-12-16 ~01:05 CET, before computing it). Gate test for selective amplification of large positive GRU residuals.**
+  - Residual D(t) = G(t) − B(t).
+  - **Sets:** synthB, synthD, synthE, obsDev, obsE. obsTrain is excluded because it is in the GRU training pool.
+  - **Regions:**
+    - clean or healthy scans: lines 103–1023;
+    - degraded scans: lines from max(first observable line, onset, 103) to 1023. Scans with no observable line are excluded.
+  - **Healthy outliers:** the top 10 % of clean (healthy) scans by Fusion peak, per set.
+  - **Statistics:**
+    - (T1) line-level empirical log likelihood ratio by D bin (edges −∞, −2, −1, 0, 1, 2, 3, 4, ∞): degraded lines vs healthy-outlier lines, and degraded vs all clean lines;
+    - (T2) scan-level exceedance rate (fraction of region lines with D > 2) and the 95th percentile of D. AUC of all degraded scans vs healthy outliers, per set and per class (descriptive).
+  - **Generalisation criterion (all five sets must pass):**
+    - (a) T2 exceedance-rate AUC, all degraded vs healthy outliers, ≥ 0.70;
+    - (b) T1 log-LR vs healthy-outlier lines: bin [3, 4) minus bin [0, 1) ≥ 1.0. Large residuals must be at least e-fold more degradation-specific than small positive ones.
+  - **If all pass:** one pilot of 4 cells, E = 0.5(B + G) + a·max(0, D − d0) with a ∈ {0.5, 1.0} and d0 ∈ {2, 3}. It is judged against Fusion under the A12 development pre-gate and evaluation.
+  - **If any set fails:** the hypothesis is abandoned. No other variants are tried.
