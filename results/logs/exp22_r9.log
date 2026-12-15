@@ -1,0 +1,118 @@
+cal 1nm/bacteria {'n': 50, 'q95_p': 0.9373, 'ci': [0.8345, 0.9697], 'flag_halfwidth_gt_0p05': True, 'frac_peak_zero': 0.24}
+cal 1nm/beads {'n': 50, 'q95_p': 0.719, 'ci': [0.4872, 0.8259], 'flag_halfwidth_gt_0p05': True, 'frac_peak_zero': 0.3}
+cal 1nm/circular_fibers {'n': 50, 'q95_p': 0.8014, 'ci': [0.7438, 0.9074], 'flag_halfwidth_gt_0p05': True, 'frac_peak_zero': 0.02}
+cal 1nm/grating {'n': 50, 'q95_p': 0.0, 'ci': [0.0, 0.0], 'flag_halfwidth_gt_0p05': False, 'frac_peak_zero': 1.0}
+cal 1nm/linear_fibers {'n': 50, 'q95_p': 0.9076, 'ci': [0.8219, 0.9441], 'flag_halfwidth_gt_0p05': True, 'frac_peak_zero': 0.2}
+cal 1nm/pores {'n': 50, 'q95_p': 0.9444, 'ci': [0.875, 0.9622], 'flag_halfwidth_gt_0p05': False, 'frac_peak_zero': 0.08}
+cal 5nm/bacteria {'n': 50, 'q95_p': 0.8884, 'ci': [0.695, 0.9141], 'flag_halfwidth_gt_0p05': True, 'frac_peak_zero': 0.24}
+cal 5nm/beads {'n': 50, 'q95_p': 0.207, 'ci': [0.1199, 0.3466], 'flag_halfwidth_gt_0p05': True, 'frac_peak_zero': 0.36}
+cal 5nm/circular_fibers {'n': 50, 'q95_p': 0.249, 'ci': [0.1431, 0.3759], 'flag_halfwidth_gt_0p05': True, 'frac_peak_zero': 0.32}
+cal 5nm/grating {'n': 50, 'q95_p': 0.0, 'ci': [0.0, 0.0], 'flag_halfwidth_gt_0p05': False, 'frac_peak_zero': 1.0}
+cal 5nm/linear_fibers {'n': 50, 'q95_p': 0.1996, 'ci': [0.1393, 0.5731], 'flag_halfwidth_gt_0p05': True, 'frac_peak_zero': 0.42}
+cal 5nm/pores {'n': 50, 'q95_p': 0.6515, 'ci': [0.5191, 0.701], 'flag_halfwidth_gt_0p05': True, 'frac_peak_zero': 0.1}
+bagD             5%: {'tau': 0.7423538645841633, 'mean': 149.97, 'clean_fa': 5, 'valid': 311, 'premature': 9, 'missed': 80}  strict: 191.71  obsTrain healthy 5 {'S0': '0/60', 'S1': '0/60', 'S2': '5/60', 'S3': '0/60'}  E[prem] 15.56
+global           5%: {'tau': 0.9057228433699941, 'mean': 149.97, 'clean_fa': 5, 'valid': 311, 'premature': 9, 'missed': 80}  strict: 191.71  obsTrain healthy 5 {'S0': '0/60', 'S1': '0/60', 'S2': '5/60', 'S3': '0/60'}  E[prem] 15.56
+pitch            5%: {'tau': 0.9160760872257872, 'mean': 155.96, 'clean_fa': 5, 'valid': 305, 'premature': 7, 'missed': 88}  strict: 194.28  obsTrain healthy 12 {'S0': '0/60', 'S1': '0/60', 'S2': '9/60', 'S3': '3/60'}  E[prem] 12.54
+category         5%: {'tau': 0.9900990099009902, 'mean': 225.85, 'clean_fa': 0, 'valid': 264, 'premature': 0, 'missed': 136}  strict: 225.85  obsTrain healthy 9 {'S0': '2/60', 'S1': '0/60', 'S2': '5/60', 'S3': '2/60'}  E[prem] 0.0
+hier_0           5%: {'tau': 0.9803921568627452, 'mean': 189.62, 'clean_fa': 2, 'valid': 283, 'premature': 2, 'missed': 115}  strict: 194.04  obsTrain healthy 14 {'S0': '2/60', 'S1': '0/60', 'S2': '9/60', 'S3': '3/60'}  E[prem] 0.0
+hier_5           5%: {'tau': 0.932210263984904, 'mean': 151.61, 'clean_fa': 5, 'valid': 305, 'premature': 2, 'missed': 93}  strict: 194.0  obsTrain healthy 15 {'S0': '2/60', 'S1': '0/60', 'S2': '10/60', 'S3': '3/60'}  E[prem] 7.2
+hier_10          5%: {'tau': 0.9260926500683468, 'mean': 149.61, 'clean_fa': 5, 'valid': 307, 'premature': 3, 'missed': 90}  strict: 189.0  obsTrain healthy 12 {'S0': '0/60', 'S1': '0/60', 'S2': '10/60', 'S3': '2/60'}  E[prem] 7.08
+hier_20          5%: {'tau': 0.9205805147640083, 'mean': 149.65, 'clean_fa': 5, 'valid': 308, 'premature': 3, 'missed': 89}  strict: 178.66  obsTrain healthy 10 {'S0': '0/60', 'S1': '0/60', 'S2': '8/60', 'S3': '2/60'}  E[prem] 7.86
+hier_50          5%: {'tau': 0.9189254012608893, 'mean': 151.04, 'clean_fa': 5, 'valid': 307, 'premature': 4, 'missed': 89}  strict: 167.5  obsTrain healthy 8 {'S0': '0/60', 'S1': '0/60', 'S2': '7/60', 'S3': '1/60'}  E[prem] 7.02
+hier_100         5%: {'tau': 0.9191197784005952, 'mean': 154.48, 'clean_fa': 5, 'valid': 305, 'premature': 5, 'missed': 90}  strict: 171.42  obsTrain healthy 8 {'S0': '0/60', 'S1': '0/60', 'S2': '7/60', 'S3': '1/60'}  E[prem] 7.78
+hier_inf         5%: {'tau': 0.9057228433699941, 'mean': 149.97, 'clean_fa': 5, 'valid': 311, 'premature': 9, 'missed': 80}  strict: 191.71  obsTrain healthy 5 {'S0': '0/60', 'S1': '0/60', 'S2': '5/60', 'S3': '0/60'}  E[prem] 15.56
+norm_0           5%: {'tau': 0.8837517521815382, 'mean': 137.91, 'clean_fa': 5, 'valid': 320, 'premature': 9, 'missed': 71}  strict: 222.69  obsTrain healthy 55 {'S0': '11/60', 'S1': '10/60', 'S2': '20/60', 'S3': '14/60'}  E[prem] 16.94
+norm_5           5%: {'tau': 0.8699032425208024, 'mean': 137.54, 'clean_fa': 5, 'valid': 320, 'premature': 7, 'missed': 73}  strict: 194.01  obsTrain healthy 53 {'S0': '10/60', 'S1': '10/60', 'S2': '19/60', 'S3': '14/60'}  E[prem] 14.66
+norm_10          5%: {'tau': 0.8613326253590383, 'mean': 138.67, 'clean_fa': 5, 'valid': 319, 'premature': 6, 'missed': 75}  strict: 190.54  obsTrain healthy 50 {'S0': '7/60', 'S1': '10/60', 'S2': '19/60', 'S3': '14/60'}  E[prem] 14.76
+norm_20          5%: {'tau': 0.8363476828000261, 'mean': 136.4, 'clean_fa': 5, 'valid': 318, 'premature': 6, 'missed': 76}  strict: 184.84  obsTrain healthy 49 {'S0': '5/60', 'S1': '10/60', 'S2': '19/60', 'S3': '15/60'}  E[prem] 14.6
+norm_50          5%: {'tau': 0.8019530288071343, 'mean': 140.84, 'clean_fa': 5, 'valid': 313, 'premature': 7, 'missed': 80}  strict: 182.54  obsTrain healthy 31 {'S0': '2/60', 'S1': '3/60', 'S2': '18/60', 'S3': '8/60'}  E[prem] 14.48
+norm_100         5%: {'tau': 0.7705517308315762, 'mean': 141.99, 'clean_fa': 5, 'valid': 312, 'premature': 7, 'missed': 81}  strict: 182.01  obsTrain healthy 22 {'S0': '2/60', 'S1': '0/60', 'S2': '13/60', 'S3': '7/60'}  E[prem] 14.66
+norm_inf         5%: {'tau': 0.7423538645841633, 'mean': 149.97, 'clean_fa': 5, 'valid': 311, 'premature': 9, 'missed': 80}  strict: 191.71  obsTrain healthy 5 {'S0': '0/60', 'S1': '0/60', 'S2': '5/60', 'S3': '0/60'}  E[prem] 15.56
+{
+ "V1_global": {
+  "config": "global",
+  "mean": 149.97,
+  "strict": 191.71,
+  "obs": 5,
+  "go": false,
+  "recovered_premature": 0,
+  "new_premature": 0,
+  "new_missed": 0,
+  "added_delay_both_valid": 0.0,
+  "n_both_valid": 311,
+  "delta_mean": 0.0,
+  "delta_ci": [
+   0.0,
+   0.0
+  ]
+ },
+ "V2_pitch": {
+  "config": "pitch",
+  "mean": 155.96,
+  "strict": 194.28,
+  "obs": 12,
+  "go": false,
+  "recovered_premature": 4,
+  "new_premature": 4,
+  "new_missed": 12,
+  "added_delay_both_valid": 3.05,
+  "n_both_valid": 297,
+  "delta_mean": 5.99,
+  "delta_ci": [
+   -2.23,
+   14.43
+  ]
+ },
+ "V3_category": {
+  "config": "category",
+  "mean": 225.85,
+  "strict": 225.85,
+  "obs": 9,
+  "go": false,
+  "recovered_premature": 4,
+  "new_premature": 0,
+  "new_missed": 51,
+  "added_delay_both_valid": 57.2,
+  "n_both_valid": 260,
+  "delta_mean": 75.89,
+  "delta_ci": [
+   60.16,
+   92.41
+  ]
+ },
+ "V4_hier": {
+  "config": "hier_10",
+  "mean": 149.61,
+  "strict": 189.0,
+  "obs": 12,
+  "go": false,
+  "recovered_premature": 4,
+  "new_premature": 1,
+  "new_missed": 15,
+  "added_delay_both_valid": 1.72,
+  "n_both_valid": 295,
+  "delta_mean": -0.35,
+  "delta_ci": [
+   -12.13,
+   10.41
+  ]
+ },
+ "V5_norm": {
+  "config": "norm_20",
+  "mean": 136.4,
+  "strict": 184.84,
+  "obs": 49,
+  "go": false,
+  "recovered_premature": 3,
+  "new_premature": 2,
+  "new_missed": 8,
+  "added_delay_both_valid": -2.98,
+  "n_both_valid": 302,
+  "delta_mean": -13.57,
+  "delta_ci": [
+   -24.73,
+   -3.75
+  ]
+ }
+} 
+finalist: None
