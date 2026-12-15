@@ -325,3 +325,21 @@ bagD is replaced only if one finalist meets the synthC superiority criterion **a
     - R14 pilot decision Thu 17 Dec 12:00;
     - hard stop Thu 17 Dec 18:00.
     - bagD submission preparation continues in parallel; bagD stays the fallback.
+
+- **A10 (2026-12-16 ~00:00 CET, before synthE/obsE exist). Single bagD + GRU fusion test.**
+  - **Motivation:** replicated double-tip complementarity (audit §1). The R13 standard GRU recovers 15 (synthD) and 25 (synthB) bagD-missed double tips.
+  - **Fixed rule (no weight search, no further variants):**
+    - evidence x_fused = 0.5·x_bagD + 0.5·x_GRU;
+    - x_bagD = frozen bagD mean-member LLR;
+    - x_GRU = mean over the 3 saved R13 standard nets (seeds 0–2, files `r13_standard_{0,1,2}.pt`, unchanged) of llr_from_proba(σ(z), prior = 0.396), with the training-pool preprocessing;
+    - then the unchanged CUSUM (clip ±5, k = 1, h = 10), p = S/(S + 10).
+    - Inputs use pixel size only, with no category or source, so the rule is blind-test compatible.
+  - **Fresh development data** (never used for training or any earlier selection):
+    - **synthE:** 1,000 scans, synthB generator, class × pitch balanced (100 per cell), seed 2026121710;
+    - **obsE:** 40 observability surfaces (280 scans), seed 2026121711.
+  - **Gate (unchanged A9 candidate gate)** on synthE at official 5 % calibration (τ from synthE clean peaks), paired over identical scans:
+    - fused mean ≥ 10 lines better than bagD, with paired-bootstrap (4,000, seed 2026121712) CI upper bound < 0;
+    - strict-τ mean not worse than bagD;
+    - obsE healthy alarms (at each detector's synthE τ) ≤ bagD + 3.
+  - **Also reported:** per-class means; valid/premature/missed; recovered/new misses and premature alarms; clean false-alarm overlap.
+  - **If the gate passes**, the fusion is the only finalist: one synthC evaluation (bagD + fusion) under the §2 margins, then official CV as a confirmatory check. **If it fails**, bagD is final. No other changes.
