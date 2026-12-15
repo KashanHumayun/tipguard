@@ -1,0 +1,26 @@
+{
+ "dna_E_1nm": {
+  "n_lines": 135630,
+  "n_groups": 20,
+  "auc_bagD": 0.825,
+  "auc_plus_r6": 0.8676,
+  "delta": 0.0426,
+  "ci": [
+   0.014,
+   0.0759
+  ],
+  "go": true
+ },
+ "synthB_fibres_1nm": {
+  "n_lines": 69490,
+  "n_groups": 77,
+  "auc_bagD": 0.861,
+  "auc_plus_r6": 0.8558,
+  "delta": -0.0052,
+  "ci": [
+   -0.0202,
+   0.0071
+  ],
+  "go": false
+ }
+}
