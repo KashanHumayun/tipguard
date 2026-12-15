@@ -69,3 +69,18 @@ Scripts: `audit_complementarity.py` (+ `fusion`). Results: `results/metrics/exp2
    - Untested; targets 16–26 lines of real-domain penalty (optimistic ceilings); cheap.
    - But its gain is statistically undemonstrable with 15 real-derived scans.
 3. **Tail-risk R13 objective.** Speculative 0 to −15; reopens a rejected line. Lowest priority.
+
+## Feasibility audit of four further directions (A10 period; reporting only, no training)
+Script: `audit_feasibility.py`. Result: `results/metrics/exp22_audit_feasibility.json`.
+
+| direction | genuinely different mechanism? | headroom (existing evidence) | cost | verdict |
+|---|---|---|---|---|
+| **Category-conditioned evidence learning** | Weak. Reference-period features already predict the category with 90.6 % CV accuracy (chance 18.5 %, 1,000 synthTrain scans), so the HGB can already condition on surface type through interactions. The blind test strips `sample_category`, so explicit conditioning would need a predicted category, i.e. information the model already has. | Upper bound ≈ R9 V5 (−13.6 synthB), which failed robustness 10× | retrain 9 members | **Do not launch** |
+| **Hybrid synthetic + official-label training (fold-isolated)** | **Yes:** domain adaptation to real-derived healthy lines, never tested (audit §2) | Ceiling −16 (real-derived premature) to −26 (real-derived at analytic level); realistic a few lines; **SE ≈ 9 lines** with 15 real-derived scans, so a ≥ 10-line gate cannot be cleared reliably in CV, and val (50 scans) is the only independent real-domain test | ≈ 20–30 min (45 HGB fits) | **Feasible but statistically undemonstrable.** Recommended as future work, not as a candidate |
+| **R16 oracle-likelihood supervision (privileged-information distillation)** | Partly. It changes the targets, not the information in the inputs. bagD is at its own information budget (M3: 140 predicted vs 136 observed); the GRU result locates the remaining gain in temporal context, not in target quality. | Not estimable; expected small | Oracle per-line LLRs exist only for synthB (dev, 400) and train analytic (confirmatory, 105), not for the training pool. Needs recomputation on ≥ 1,000 pool scans plus retraining | **Do not launch** |
+| **R15 sparse spatial evidence** | In principle yes. The true degradation signal is **very sparse**: observable pixels per line are 5.4 % (double tip), 6.9 % (blunting), 9.4 % (debris), 11.1 % (fracture), and the top 5 % of pixels hold 98–100 % of the signal energy for double tips and blunting (top 1 %: 55–60 %). The 41 features are line summaries, but several are tail statistics (slope_q99, peak_curv_q90, peak_width_q10) and the tip-bound features are extreme-value certificates, so localised signals are partly preserved. Two spatially resolved models (R4 pixel statistic; R14 CNN with max pooling) added ≤ 0.006 AUC because the sparse signal sits on feature edges, where clean surfaces vary too. | Unknown; two direct attempts at about 0 | New model; days | **Do not launch.** Sparsity is real and documented, but existing spatial evidence shows no exploitable increment |
+
+**Conclusion:**
+- Only the pre-registered fusion (A10) has replicated evidence and negligible cost.
+- Hybrid adaptation is the one genuinely overlooked mechanism, but with 15 real-derived scans its effect cannot be demonstrated before the deadline.
+- It is documented as the principal next step.

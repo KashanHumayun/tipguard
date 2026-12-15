@@ -1,0 +1,41 @@
+{
+ "R15": {
+  "1": {
+   "n": 20,
+   "median_frac_pixels_observable": 0.0688,
+   "energy_share_top1pct": 0.545,
+   "energy_share_top5pct": 0.983
+  },
+  "2": {
+   "n": 20,
+   "median_frac_pixels_observable": 0.1113,
+   "energy_share_top1pct": 0.29,
+   "energy_share_top5pct": 0.813
+  },
+  "3": {
+   "n": 20,
+   "median_frac_pixels_observable": 0.0542,
+   "energy_share_top1pct": 0.596,
+   "energy_share_top5pct": 0.999
+  },
+  "4": {
+   "n": 20,
+   "median_frac_pixels_observable": 0.0938,
+   "energy_share_top1pct": 0.331,
+   "energy_share_top5pct": 0.857
+  }
+ },
+ "category_from_reference_features": {
+  "n": 1000,
+  "classes": [
+   "bacteria",
+   "beads",
+   "circular_fibers",
+   "grating",
+   "linear_fibers",
+   "pores"
+  ],
+  "cv_accuracy": 0.906,
+  "chance": 0.185
+ }
+}
