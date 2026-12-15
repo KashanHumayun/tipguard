@@ -1,0 +1,96 @@
+{
+ "n_degraded": 800,
+ "n_clean": 200,
+ "bagD": {
+  "tau": 0.7931272817527811,
+  "mean": 163.79,
+  "clean_fa": 10,
+  "valid": 600,
+  "premature": 15,
+  "missed": 185
+ },
+ "fused": {
+  "tau": 0.6660369707251529,
+  "mean": 144.85,
+  "clean_fa": 10,
+  "valid": 659,
+  "premature": 12,
+  "missed": 129
+ },
+ "delta": -18.94,
+ "ci": [
+  -26.27,
+  -11.52
+ ],
+ "strict_bagD": {
+  "tau": 0.963058931220647,
+  "mean": 258.87,
+  "clean_fa": 0,
+  "valid": 495,
+  "premature": 0,
+  "missed": 305
+ },
+ "strict_fused": {
+  "tau": 0.9650522931102703,
+  "mean": 233.36,
+  "clean_fa": 0,
+  "valid": 571,
+  "premature": 0,
+  "missed": 229
+ },
+ "strict_paired": {
+  "delta": -25.51,
+  "ci": [
+   -32.32,
+   -19.24
+  ]
+ },
+ "obsE_healthy": {
+  "bagD": 14,
+  "fused": 12,
+  "n": 160
+ },
+ "by_class": {
+  "1": {
+   "bagD": 134.2,
+   "fused": 132.3
+  },
+  "2": {
+   "bagD": 152.3,
+   "fused": 142.2
+  },
+  "3": {
+   "bagD": 306.3,
+   "fused": 247.9
+  },
+  "4": {
+   "bagD": 62.3,
+   "fused": 57.0
+  }
+ },
+ "by_pitch": {
+  "1.0": {
+   "bagD": 223.2,
+   "fused": 208.3
+  },
+  "5.0": {
+   "bagD": 104.4,
+   "fused": 81.4
+  }
+ },
+ "recovered_missed": 63,
+ "new_missed": 8,
+ "recovered_premature": 7,
+ "new_premature": 4,
+ "clean_fa_overlap": {
+  "bagD": 10,
+  "fused": 10,
+  "both": 6
+ },
+ "gate": {
+  "improve_10": true,
+  "strict_ok": true,
+  "healthy_ok": true,
+  "finalist": true
+ }
+}
