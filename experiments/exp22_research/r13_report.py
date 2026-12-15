@@ -90,6 +90,66 @@ def main():
             tr[arm]["deterministic_mean_at_tau"] = round(float(np.mean([det[i][0] for i in deg])), 2)
             tr[arm]["spearman_EL_vs_deterministic"] = round(float(spearmanr(EL, [det[i][0] for i in deg])[0]), 3)
     res["transfer"] = tr
+    # ---------------- additional diagnostics (post-run only; no effect on training or acceptance)
+    diag = {}
+    clean = [i for i, e in enumerate(ed) if e["degradation_class"] == 0]
+    eo, Xo = R.load(["obsDev"]); Xo = prep(Xo, eo)
+    diag["constant_hazard_for_5pct"] = dict(over_1024_lines=1 - 0.95 ** (1 / 1024), over_921_active_lines=1 - 0.95 ** (1 / 921))
+    # (a) cumulative hazard trajectories on clean scans: Lambda_y = -log S_{y+1}
+    with torch.no_grad():
+        Za = [n(torch.from_numpy(Xd)).double() for n in nets["aligned"]]
+    inc = torch.stack([R.log_surv_parts(z)[2] for z in Za]).mean(0).numpy()          # seed-averaged log S (incl.)
+    Lam = -inc[clean]
+    diag["clean_cum_hazard_quantiles"] = {str(y): dict(zip(("median", "p90", "p95", "max"),
+                                          [round(float(v), 5) for v in np.percentile(Lam[:, y], [50, 90, 95, 100])]))
+                                          for y in (150, 300, 500, 700, 900, 1023)}
+    diag["clean_mean_hazard_per_active_line"] = round(float(np.mean(Lam[:, -1]) / (R.N - R.REF_END)), 8)
+    # (b) false-alarm timing: deterministic first crossing on clean scans, and the stochastic alarm-time quantiles
+    taus = {k: R.score(ed, v)[0]["tau"] for k, v in P.items()}
+    diag["clean_fa_lines_deterministic"] = {k: sorted(int(R.metrics.predicted_onset(P[k][i], taus[k])) for i in clean
+                                                      if P[k][i].max() >= taus[k]) for k in P}
+    dens = []
+    for i in clean:
+        lh, lS, _ = R.log_surv_parts(torch.stack([z[i] for z in Za]))
+        dens.append(torch.exp(lh + lS).mean(0).numpy())
+    dens = np.mean(dens, axis=0); cdf = np.cumsum(dens)
+    diag["clean_stochastic_alarm_time"] = dict(total_prob=round(float(cdf[-1]), 4),
+                                              **{f"q{q}": int(np.searchsorted(cdf / cdf[-1], q / 100)) for q in (10, 25, 50, 75, 90)})
+    # (c) onset strata
+    bins = {"early_103_399": (103, 400), "mid_400_699": (400, 700), "late_700_1023": (700, 1024)}
+    diag["by_onset"] = {}
+    for k in P:
+        O = outcomes(ed, P[k], taus[k]); d = {}
+        for b, (lo, hi) in bins.items():
+            ids = [i for i in O if lo <= ed[i]["onset_line"] < hi]
+            d[b] = dict(n=len(ids), mean=round(float(np.mean([O[i][0] for i in ids])), 1),
+                        valid=sum(O[i][1] == "valid" for i in ids), premature=sum(O[i][1] == "premature" for i in ids),
+                        missed=sum(O[i][1] == "missed" for i in ids))
+        diag["by_onset"][k] = d
+    # (d) full 2x2: training loss x deployment rule (synthD m5 + strict, obsDev healthy at the synthD tau)
+    two = {}
+    for loss in ("standard", "aligned"):
+        for rule in ("standard", "aligned"):
+            Pd = R.deploy(rule, nets[loss], Xd, prior); Po = R.deploy(rule, nets[loss], Xo, prior)
+            a = R.score(ed, Pd)[0]; st = R.score(ed, Pd, strict=True)[0]
+            two[f"loss={loss}|rule={'cusum' if rule == 'standard' else 'cumhazard'}"] = dict(
+                mean=a["mean"], valid=a["valid"], premature=a["premature"], missed=a["missed"], strict=st["mean"],
+                obsDev_healthy=R.healthy(eo, Po, a["tau"]))
+    diag["two_by_two"] = two
+    # (e) saturation / ties near one
+    pk = np.array([P["aligned"][i].max() for i in range(len(ed))])
+    cpk = np.array([P["aligned"][i].max() for i in clean])
+    vals, cnt = np.unique(np.round(cpk, 15), return_counts=True)
+    alt = -inc                                                                     # -log S: same order, no saturation
+    Palt = np.concatenate([np.zeros((len(ed), 1)), alt[:, :-1]], axis=1) * 0 + alt   # cumulative hazard per line
+    a_alt = R.score(ed, Palt)[0]
+    diag["saturation"] = dict(n_scans_peak_ge_1m1e12=int((pk >= 1 - 1e-12).sum()), n_scans_peak_eq_1=int((pk == 1.0).sum()),
+                              n_clean_peak_ge_1m1e12=int((cpk >= 1 - 1e-12).sum()), max_tie_count_clean_peaks=int(cnt.max()),
+                              tau=taus["aligned"], tau_minus_1=float(taus["aligned"] - 1),
+                              result_p=R.score(ed, P["aligned"])[0], result_cum_hazard=a_alt,
+                              identical=bool(R.score(ed, P["aligned"])[0]["mean"] == a_alt["mean"]))
+    res["diagnostics"] = diag
+
     # (5) isolation facts
     r13 = json.loads((paths.RESULTS / "metrics" / "exp22_r13.json").read_text())
     res["isolation"] = dict(params=sum(p.numel() for p in nets["aligned"][0].parameters()),
