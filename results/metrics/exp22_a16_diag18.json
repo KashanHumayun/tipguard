@@ -1,0 +1,540 @@
+{
+ "per_fold_tau": {
+  "Fusion": {
+   "0": 0.657909,
+   "1": 0.657909,
+   "2": 0.437518,
+   "3": 0.505404,
+   "4": 0.657909
+  },
+  "PS40": {
+   "0": 0.667709,
+   "1": 0.667709,
+   "2": 0.439366,
+   "3": 0.53971,
+   "4": 0.667709
+  },
+  "Ext": {
+   "0": 0.667709,
+   "1": 0.667709,
+   "2": 0.439366,
+   "3": 0.53971,
+   "4": 0.667709
+  }
+ },
+ "tau_identical_PS40_vs_Ext": true,
+ "clean_scans_with_any_flag": 0,
+ "by_source": {
+  "SimuScan": {
+   "n_degraded": 7,
+   "mean_PS40": 213.1,
+   "mean_Ext": 213.1,
+   "paired_mean": 0.0,
+   "paired_ci": [
+    0.0,
+    0.0
+   ],
+   "direct_sum": 0,
+   "recal_sum": 0,
+   "improved_tied_worse": [
+    0,
+    7,
+    0
+   ]
+  },
+  "afMLevel": {
+   "n_degraded": 8,
+   "mean_PS40": 252.1,
+   "mean_Ext": 266.9,
+   "paired_mean": 14.75,
+   "paired_ci": [
+    -118.5,
+    162.75
+   ],
+   "direct_sum": 118,
+   "recal_sum": 0,
+   "improved_tied_worse": [
+    1,
+    6,
+    1
+   ]
+  },
+  "analytic": {
+   "n_degraded": 105,
+   "mean_PS40": 87.8,
+   "mean_Ext": 69.7,
+   "paired_mean": -18.15,
+   "paired_ci": [
+    -39.31,
+    -2.72
+   ],
+   "direct_sum": -1906,
+   "recal_sum": 0,
+   "improved_tied_worse": [
+    10,
+    95,
+    0
+   ]
+  }
+ },
+ "changed_scans": [
+  {
+   "scan_id": "scan_train_002",
+   "source": "afMLevel",
+   "cls": 4,
+   "pitch": 5.0,
+   "fold": 3,
+   "onset": 139,
+   "trig_PS40": 912,
+   "trig_Ext": 596,
+   "trig_Ext_at_PS40_tau": 596,
+   "lat_PS40": [
+    773,
+    "valid"
+   ],
+   "lat_Ext": [
+    457,
+    "valid"
+   ],
+   "lat_Ext_at_PS40_tau": [
+    457,
+    "valid"
+   ],
+   "d_total": -316,
+   "d_direct": -316,
+   "d_recal": 0,
+   "first_flag_line": {
+    "jump": -1,
+    "bead": -1,
+    "blur": 596
+   },
+   "flag_at_trigger": [
+    "blur"
+   ]
+  },
+  {
+   "scan_id": "scan_train_012",
+   "source": "afMLevel",
+   "cls": 2,
+   "pitch": 5.0,
+   "fold": 4,
+   "onset": 561,
+   "trig_PS40": 590,
+   "trig_Ext": 175,
+   "trig_Ext_at_PS40_tau": 175,
+   "lat_PS40": [
+    29,
+    "valid"
+   ],
+   "lat_Ext": [
+    463,
+    "premature"
+   ],
+   "lat_Ext_at_PS40_tau": [
+    463,
+    "premature"
+   ],
+   "d_total": 434,
+   "d_direct": 434,
+   "d_recal": 0,
+   "first_flag_line": {
+    "jump": -1,
+    "bead": -1,
+    "blur": 175
+   },
+   "flag_at_trigger": [
+    "blur"
+   ]
+  },
+  {
+   "scan_id": "scan_train_031",
+   "source": "analytic",
+   "cls": 3,
+   "pitch": 1.0,
+   "fold": 0,
+   "onset": 684,
+   "trig_PS40": -1,
+   "trig_Ext": 686,
+   "trig_Ext_at_PS40_tau": 686,
+   "lat_PS40": [
+    340,
+    "missed"
+   ],
+   "lat_Ext": [
+    2,
+    "valid"
+   ],
+   "lat_Ext_at_PS40_tau": [
+    2,
+    "valid"
+   ],
+   "d_total": -338,
+   "d_direct": -338,
+   "d_recal": 0,
+   "first_flag_line": {
+    "jump": 686,
+    "bead": -1,
+    "blur": -1
+   },
+   "flag_at_trigger": [
+    "jump"
+   ]
+  },
+  {
+   "scan_id": "scan_train_056",
+   "source": "analytic",
+   "cls": 2,
+   "pitch": 1.0,
+   "fold": 0,
+   "onset": 617,
+   "trig_PS40": 722,
+   "trig_Ext": 619,
+   "trig_Ext_at_PS40_tau": 619,
+   "lat_PS40": [
+    105,
+    "valid"
+   ],
+   "lat_Ext": [
+    2,
+    "valid"
+   ],
+   "lat_Ext_at_PS40_tau": [
+    2,
+    "valid"
+   ],
+   "d_total": -103,
+   "d_direct": -103,
+   "d_recal": 0,
+   "first_flag_line": {
+    "jump": 619,
+    "bead": -1,
+    "blur": -1
+   },
+   "flag_at_trigger": [
+    "jump"
+   ]
+  },
+  {
+   "scan_id": "scan_train_068",
+   "source": "analytic",
+   "cls": 3,
+   "pitch": 1.0,
+   "fold": 3,
+   "onset": 108,
+   "trig_PS40": 707,
+   "trig_Ext": 110,
+   "trig_Ext_at_PS40_tau": 110,
+   "lat_PS40": [
+    599,
+    "valid"
+   ],
+   "lat_Ext": [
+    2,
+    "valid"
+   ],
+   "lat_Ext_at_PS40_tau": [
+    2,
+    "valid"
+   ],
+   "d_total": -597,
+   "d_direct": -597,
+   "d_recal": 0,
+   "first_flag_line": {
+    "jump": 110,
+    "bead": -1,
+    "blur": -1
+   },
+   "flag_at_trigger": [
+    "jump"
+   ]
+  },
+  {
+   "scan_id": "scan_train_070",
+   "source": "analytic",
+   "cls": 3,
+   "pitch": 1.0,
+   "fold": 1,
+   "onset": 403,
+   "trig_PS40": 729,
+   "trig_Ext": 651,
+   "trig_Ext_at_PS40_tau": 651,
+   "lat_PS40": [
+    326,
+    "valid"
+   ],
+   "lat_Ext": [
+    248,
+    "valid"
+   ],
+   "lat_Ext_at_PS40_tau": [
+    248,
+    "valid"
+   ],
+   "d_total": -78,
+   "d_direct": -78,
+   "d_recal": 0,
+   "first_flag_line": {
+    "jump": -1,
+    "bead": 651,
+    "blur": -1
+   },
+   "flag_at_trigger": [
+    "bead"
+   ]
+  },
+  {
+   "scan_id": "scan_train_079",
+   "source": "analytic",
+   "cls": 2,
+   "pitch": 5.0,
+   "fold": 3,
+   "onset": 902,
+   "trig_PS40": 924,
+   "trig_Ext": 919,
+   "trig_Ext_at_PS40_tau": 919,
+   "lat_PS40": [
+    22,
+    "valid"
+   ],
+   "lat_Ext": [
+    17,
+    "valid"
+   ],
+   "lat_Ext_at_PS40_tau": [
+    17,
+    "valid"
+   ],
+   "d_total": -5,
+   "d_direct": -5,
+   "d_recal": 0,
+   "first_flag_line": {
+    "jump": -1,
+    "bead": -1,
+    "blur": 919
+   },
+   "flag_at_trigger": [
+    "blur"
+   ]
+  },
+  {
+   "scan_id": "scan_train_092",
+   "source": "analytic",
+   "cls": 1,
+   "pitch": 5.0,
+   "fold": 1,
+   "onset": 187,
+   "trig_PS40": 231,
+   "trig_Ext": 226,
+   "trig_Ext_at_PS40_tau": 226,
+   "lat_PS40": [
+    44,
+    "valid"
+   ],
+   "lat_Ext": [
+    39,
+    "valid"
+   ],
+   "lat_Ext_at_PS40_tau": [
+    39,
+    "valid"
+   ],
+   "d_total": -5,
+   "d_direct": -5,
+   "d_recal": 0,
+   "first_flag_line": {
+    "jump": -1,
+    "bead": -1,
+    "blur": 226
+   },
+   "flag_at_trigger": [
+    "blur"
+   ]
+  },
+  {
+   "scan_id": "scan_train_097",
+   "source": "analytic",
+   "cls": 3,
+   "pitch": 5.0,
+   "fold": 0,
+   "onset": 363,
+   "trig_PS40": 430,
+   "trig_Ext": 372,
+   "trig_Ext_at_PS40_tau": 372,
+   "lat_PS40": [
+    67,
+    "valid"
+   ],
+   "lat_Ext": [
+    9,
+    "valid"
+   ],
+   "lat_Ext_at_PS40_tau": [
+    9,
+    "valid"
+   ],
+   "d_total": -58,
+   "d_direct": -58,
+   "d_recal": 0,
+   "first_flag_line": {
+    "jump": -1,
+    "bead": 372,
+    "blur": -1
+   },
+   "flag_at_trigger": [
+    "bead"
+   ]
+  },
+  {
+   "scan_id": "scan_train_113",
+   "source": "analytic",
+   "cls": 3,
+   "pitch": 1.0,
+   "fold": 3,
+   "onset": 144,
+   "trig_PS40": -1,
+   "trig_Ext": 314,
+   "trig_Ext_at_PS40_tau": 314,
+   "lat_PS40": [
+    880,
+    "missed"
+   ],
+   "lat_Ext": [
+    170,
+    "valid"
+   ],
+   "lat_Ext_at_PS40_tau": [
+    170,
+    "valid"
+   ],
+   "d_total": -710,
+   "d_direct": -710,
+   "d_recal": 0,
+   "first_flag_line": {
+    "jump": -1,
+    "bead": 314,
+    "blur": -1
+   },
+   "flag_at_trigger": [
+    "bead"
+   ]
+  },
+  {
+   "scan_id": "scan_train_126",
+   "source": "analytic",
+   "cls": 1,
+   "pitch": 5.0,
+   "fold": 0,
+   "onset": 256,
+   "trig_PS40": 303,
+   "trig_Ext": 299,
+   "trig_Ext_at_PS40_tau": 299,
+   "lat_PS40": [
+    47,
+    "valid"
+   ],
+   "lat_Ext": [
+    43,
+    "valid"
+   ],
+   "lat_Ext_at_PS40_tau": [
+    43,
+    "valid"
+   ],
+   "d_total": -4,
+   "d_direct": -4,
+   "d_recal": 0,
+   "first_flag_line": {
+    "jump": -1,
+    "bead": -1,
+    "blur": 299
+   },
+   "flag_at_trigger": [
+    "blur"
+   ]
+  },
+  {
+   "scan_id": "scan_train_145",
+   "source": "analytic",
+   "cls": 1,
+   "pitch": 5.0,
+   "fold": 0,
+   "onset": 857,
+   "trig_PS40": 898,
+   "trig_Ext": 890,
+   "trig_Ext_at_PS40_tau": 890,
+   "lat_PS40": [
+    41,
+    "valid"
+   ],
+   "lat_Ext": [
+    33,
+    "valid"
+   ],
+   "lat_Ext_at_PS40_tau": [
+    33,
+    "valid"
+   ],
+   "d_total": -8,
+   "d_direct": -8,
+   "d_recal": 0,
+   "first_flag_line": {
+    "jump": -1,
+    "bead": -1,
+    "blur": 890
+   },
+   "flag_at_trigger": [
+    "blur"
+   ]
+  }
+ ],
+ "non_analytic_flagged_scans": [
+  {
+   "scan_id": "scan_train_000",
+   "source": "afMLevel",
+   "cls": 4,
+   "pitch": 1.0,
+   "onset": 227,
+   "first_flag_line": {
+    "jump": 229,
+    "bead": -1,
+    "blur": 762
+   }
+  },
+  {
+   "scan_id": "scan_train_002",
+   "source": "afMLevel",
+   "cls": 4,
+   "pitch": 5.0,
+   "onset": 139,
+   "first_flag_line": {
+    "jump": -1,
+    "bead": -1,
+    "blur": 596
+   }
+  },
+  {
+   "scan_id": "scan_train_006",
+   "source": "SimuScan",
+   "cls": 2,
+   "pitch": 1.0,
+   "onset": 405,
+   "first_flag_line": {
+    "jump": 407,
+    "bead": -1,
+    "blur": -1
+   }
+  },
+  {
+   "scan_id": "scan_train_012",
+   "source": "afMLevel",
+   "cls": 2,
+   "pitch": 5.0,
+   "onset": 561,
+   "first_flag_line": {
+    "jump": -1,
+    "bead": -1,
+    "blur": 175
+   }
+  }
+ ]
+}
