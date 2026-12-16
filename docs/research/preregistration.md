@@ -460,3 +460,14 @@ bagD is replaced only if one finalist meets the synthC superiority criterion **a
     - (b) T1 log-LR vs healthy-outlier lines: bin [3, 4) minus bin [0, 1) ≥ 1.0. Large residuals must be at least e-fold more degradation-specific than small positive ones.
   - **If all pass:** one pilot of 4 cells, E = 0.5(B + G) + a·max(0, D − d0) with a ∈ {0.5, 1.0} and d0 ∈ {2, 3}. It is judged against Fusion under the A12 development pre-gate and evaluation.
   - **If any set fails:** the hypothesis is abandoned. No other variants are tried.
+
+- **A13 (2026-12-16 ~01:20 CET, before any result). Synthetic-trained type classifier (secondary metric: macro-F1).**
+  - **Motivation:** the deployed type classifier (exp05 LR_aug, about 15 descriptors) was trained only on the 120 official-train degraded scans. Macro-F1 is 0.519 at bagD triggers and 0.496 at Fusion triggers; double tip 0.33, fracture 0.31. The 2,400 labelled synthetic degraded scans (synthTrain + synthTrain2, class- and pitch-balanced) were never used for typing.
+  - **Descriptors:** identical exp05 descriptors (`descriptors_from_arrays`, lines ≤ 1023, change line = onset + lag, lags 0/25/50/100, capped at 1000).
+  - **Arms** (all evaluated by official-train 5-fold CV at the detector's trigger line; untriggered scans are class 0):
+    - R-LR: reference, LR_aug on the official training folds;
+    - S-LR / S-HGB: synthetic only;
+    - SO-LR / SO-HGB: synthetic plus the official training folds (unweighted concatenation; fold f's model never sees fold f).
+    - HGB uses the exp05 settings (depth 3, learning rate 0.05, 200 iterations).
+  - **Primary comparison:** SO-HGB vs R-LR at **Fusion** triggers. Success = macro-F1 gain ≥ +0.05 with the paired-bootstrap 95 % CI lower bound > 0 (2,000 resamples, seed 20261215). The other arms and bagD triggers are descriptive.
+  - Adopting a non-primary arm would be a documented post-hoc choice. No synthC, synthF/obsF or official validation is used. The detectors are unchanged.
