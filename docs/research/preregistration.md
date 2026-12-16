@@ -646,3 +646,29 @@ bagD is replaced only if one finalist meets the synthC superiority criterion **a
     - **additionally,** no add-on activation on any clean official-train scan.
     - If several pass, the best synth pooled wins. SO-HGB, live, blind and timing audits run only for a passing arm.
   - No synthC, synthF/obsF, obsTest or official validation.
+  - **Stale-cache correction (2026-12-16/17; before any A19 decision was taken).** The official-train feature cache `exp09/feats/train` predates the core-library commit. It differs from the deployed code on 30/150 scans.
+    - All official-train CV figures are now computed from the deployed streaming detectors; the cache-based figures are marked SUPERSEDED in `docs/research/LEADERBOARD_deployed.md`.
+    - Changes were < 1 line for every detector (A 90.70 → 89.90; C 89.33 → 88.53; Fusion 148.47 → 147.64). No clean alarm changed, and no ranking or decision changed.
+    - The A18 comparison C vs A is unchanged at −1.37 [−2.95, −0.49].
+    - E5 inputs are identical to the live code. SO-HGB training descriptors differ ≤ 2 % rel. with 0/480 class changes; it is kept.
+    - τ_internal of the bundle (0.66771) is stale vs 0.66302 deployed. It only affects classifier timing, and it is kept frozen.
+  - **A19 result** (`a19_eval.py`, `results/metrics/exp22_a19_n1e1.json`; train CV from the deployed stream of C):
+    - **C+N1 passes every criterion.**
+      - CV150 −4.18 [−9.43, −0.28]; 4 better / 116 tied / 0 worse; w/o top-2 −0.85.
+      - Strict −4.52.
+      - Synth pooled 81.79 → 74.58 (paired −7.21 [−10.45, −4.28]).
+      - Strict pooled 126.1 → 122.8.
+      - obs healthy 32 = 32.
+      - N1 activations on clean/healthy scans: 0 on every set, including all 3 real-derived clean train scans and 420 obs healthy scans.
+      - τ ≤ 0.663 in every fold, never above 0.90.
+      - All 4 CV changes are 5 nm analytic double tips (021, 051, 085, 089). These are in-sample for the DT2 design; the independent support is synth and obs.
+      - Real-derived train scans are unaffected. N1 also removes DT2's true early detection on `scan_train_002`.
+    - **C+E1 fails:** obs healthy 32 → 39 (E1 fires on 7 healthy obsTrain/obsE scans and 1 clean synthB scan).
+    - **C+N1+E1 fails:** obs healthy 39.
+    - **Engineering for C+N1** (`cn1_engineering_audit.py`): all of the following passed.
+      - All 150 train scans streamed: online = offline exactly (0.0); 0 internal-trigger mismatches; 0 safeguards fired.
+      - Causality audit, blind/minimal input, finalize identical, no-torch: on 6 scans.
+      - Bundle files untouched.
+      - Quiet timing: 5 nm median 9–12 ms/line, p99 ≤ 13.6, row 102 ≈ 33 ms, max ≤ 80 ms at row 1023; 1 nm median ≈ 7 ms.
+    - SO-HGB at deployed C+N1 triggers: macro-F1 0.719 [0.644, 0.788].
+    - **Per the rule, C+N1 replaces C as the research candidate. This is not a freeze; the user decides.**
