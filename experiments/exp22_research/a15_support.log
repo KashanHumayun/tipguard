@@ -1,0 +1,6 @@
+synthB (500, 1024) stream-vs-batch max 0.0 max R 512.0 frac scans R>=40 0.38
+synthD (500, 1024) stream-vs-batch max 0.0 max R 512.0 frac scans R>=40 0.394
+synthE (1000, 1024) stream-vs-batch max 0.0 max R 512.0 frac scans R>=40 0.395
+obsDev (280, 1024) stream-vs-batch max 0.0 max R 477.44684558659793 frac scans R>=40 0.10714285714285714
+obsE (280, 1024) stream-vs-batch max 0.0 max R 450.1857737198472 frac scans R>=40 0.125
+obsTrain (420, 1024) stream-vs-batch max 0.0 max R 499.0 frac scans R>=40 0.15
