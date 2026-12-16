@@ -1,0 +1,47 @@
+0/330 groups [4s]
+40/330 groups [21s]
+80/330 groups [42s]
+120/330 groups [64s]
+160/330 groups [80s]
+200/330 groups [102s]
+240/330 groups [122s]
+280/330 groups [139s]
+320/330 groups [163s]
+{
+ "n_rules": 8910,
+ "n_eligible": 8850,
+ "prime05_search": {
+  "w": 0.5,
+  "c": 5,
+  "a": 0.5,
+  "t": 2,
+  "p": 2,
+  "f": 0.25,
+  "k": 1.0,
+  "form": "cusum",
+  "on": "x",
+  "synthB_m5": 127.2375,
+  "synthB_strict": 148.7725,
+  "synthD_m5": 154.8875,
+  "synthD_strict": 223.395,
+  "obj": 141.0625,
+  "obj_strict": 186.08375
+ },
+ "pick": {
+  "w": 0.6,
+  "c": 8,
+  "a": 1.0,
+  "t": 2,
+  "p": 1.5,
+  "f": 0.25,
+  "k": 1.25,
+  "form": "cusum",
+  "on": "ch",
+  "synthB_m5": 123.98,
+  "synthB_strict": 143.2975,
+  "synthD_m5": 141.03,
+  "synthD_strict": 226.8325,
+  "obj": 132.505,
+  "obj_strict": 185.065
+ }
+}
