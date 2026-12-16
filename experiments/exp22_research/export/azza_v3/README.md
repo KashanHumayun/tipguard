@@ -1,94 +1,82 @@
-# TipGuard portable bundle v3 (for Azza): PS40 + DT1 + your geometric rule
+# TipGuard portable bundle v3 (for Azza)
 
-Status: **development candidate, not frozen and not submitted.** The sealed confirmation sets (synthF, obsF) and official
-validation have **not** been opened for this choice. Every number below comes from development data: official train CV
-and our development synthetic and observability sets. None of it is independent validation.
+**Status: development candidate, not frozen and not submitted.** The sealed confirmation sets (synthF, obsF) and official
+validation have **not** been opened. Every number here comes from development data: official-train 5-fold CV and our
+synthetic and observability development sets. None of it is independent validation.
 
-## What is inside
+## Detectors
 
-| Path | Content |
-|---|---|
-| `weights/tipguard_ps40_dt1_sohgb_full.pkl` | The trained bundle (SHA-256 `836d3422…09d9`): 9 HGB evidence members, 3 numpy GRUs, the SO-HGB type classifier and the E5 radius model. It is the same file as our audited fallback, unchanged. |
-| `src/models/tipguard_ps40_dt1_geom.py` | **Arm C, the best verified detector:** PS40 + DT1 + your geometric immediate alarm. Its factory is `make_detector(scan_info)`. |
-| `src/models/tipguard_ps40_dt1.py` | **Arm A, the fallback:** PS40 + DT1. Same bundle. |
-| `src/models/geometric_guard.py` | Your `slope_bound`, `g_value` and `GeometricMonitor`, copied verbatim from `C/spm/geometric.py` at bc2f51d (SHA-256 `b51aeefa…6ca3`), with credit. Your file itself is not modified. |
-| `src/…` | All the inference code the bundle and detectors need: features, Prime05 readout, Seam40, DT1, classifier, reconstruction (`finalize()`). |
-| `configs/cv_folds_train.json` | The frozen 5-fold assignment of the 150 official train scans. |
-| `reproduce_train_cv.py` | Streams all 150 official train scans row by row through arms C and A and prints the CV metrics. |
-| `selftest.py` | Needs no data. It checks SHA-256, imports without torch, and runs both detectors causally on a synthetic surface. |
-| `results/` | Our A18 result files: factorial, geometric gate, engineering audit, latency budget, observability split. |
-| `requirements.txt` | Exact versions we ran with. |
+All three use the same trained bundle, `weights/tipguard_ps40_dt1_sohgb_full.pkl` (SHA-256 `836d3422…09d9`). It holds 9 HGB evidence members, 3 numpy GRUs, the SO-HGB type classifier and the E5 radius model. It is unchanged from our audited fallback.
 
-**Not included:**
-- the organisers' code (the detector imports `evaluation.baseline.apparent_log_radius` from your copy of the official package);
-- any scans or datasets;
-- synthC, synthF and obsF;
-- official validation;
-- credentials.
+| Detector | Module, factory `make_detector(scan_info)` | Role |
+|---|---|---|
+| **C+N1** | `src/models/tipguard_c_n1.py` | **Best verified.** PS40 + DT1 + your geometric rule + N1. It passed pre-registered A19 and the full engineering audit. |
+| C | `src/models/tipguard_ps40_dt1_geom.py` | PS40 + DT1 + your geometric rule. It passed A18 and is the reference for A19. |
+| A | `src/models/tipguard_ps40_dt1.py` | PS40 + DT1, the audited fallback. |
+
+**Your geometric rule** lives in `src/models/geometric_guard.py`:
+- `slope_bound`, `g_value` and `GeometricMonitor` are copied verbatim from `C/spm/geometric.py` at bc2f51d (SHA-256 `b51aeefa…6ca3`), with credit.
+- Your file is not modified.
+- G(t) uses rows t and t−1 only. If G > 2 nm, then p = max(p, 0.999).
+
+**N1** (`n1_companion.py`, `dt2_companion.py`) comes from GPT:
+- DT2's 5 nm double-tip statistic, with the clean-prefix (rows < 103) level subtracted.
+- It can only remove DT2 flags, never add one. If it fires, p = max(p, 0.90).
 
 ## Setup
 
 ```bash
 python3.12 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
-export TIPGUARD_OFFICIAL_ROOT=/path/to/tip_degradation_dataset   # the official package root (contains code/ and data/)
-python selftest.py                                              # PASS lines; no data needed
-python -m src.preprocessing.decode_cache --split train --workers 4   # decodes the official TRAIN split into data/processed/decoded/train
-python reproduce_train_cv.py --workers 6                        # about 5-10 min on 6 cores
+export TIPGUARD_OFFICIAL_ROOT=/path/to/tip_degradation_dataset   # official package root (contains code/ and data/)
+python selftest.py                                              # no data needed; PASS lines
+python -m src.preprocessing.decode_cache --split train --workers 4   # TRAIN split only
+python reproduce_train_cv.py --workers 6                        # streams all 150 train scans through C+N1, C and A (~30-40 min)
 ```
+
+- No organiser code is included. The detector imports `evaluation.baseline.apparent_log_radius` from your copy of the official package.
+- Also excluded: datasets, synthC, synthF, obsF, official validation and credentials.
 
 ## Interface
 
 The interface is the official contract:
-- `d = make_detector({"pixel_size_nm": 1.0 or 5.0, "n_lines": 1024, "n_columns": 1024})`
-- then, for each row y in order, `p_deg, class_probs = d.step(y, trace_row, retrace_row)`
-- then `d.finalize()`, which returns `tip_radius_per_line` and `surface`.
+- `step(y, trace_row, retrace_row) -> (p_deg, class_probs[5])` for each row in order;
+- then `finalize()`, which returns `tip_radius_per_line` and `surface`.
 
-Other points:
-- The detector reads only pixel size and scan shape; `sample_source` and `sample_category` are never used.
-- The bundle path can be overridden with `$TIPGUARD_BUNDLE`.
+The detector reads only pixel size and scan shape.
 
-The geometric rule is evaluated on every row from row 1 onwards, using rows t and t−1 only. If G(t) > 2 nm, then p_deg = max(p_deg, 0.999).
+## Results
 
-## Development results: the A18 2×2 factorial
+The official-train figures below are **deployed-path** figures: CV computed from the streaming detectors themselves. Our older train numbers were computed from a stale feature cache and are superseded; see `LEADERBOARD_deployed.md`.
 
-The factorial and its criteria were pre-registered before evaluation (`preregistration.md`, A18 plus amendment 1).
+| Measure | A | C | **C+N1** |
+|---|---|---|---|
+| Official-train CV150, 5 %: mean latency | 89.90 | 88.53 | **84.35** |
+| FA / valid / premature / missed | 3 / 102 / 11 / 7 | 3 / 102 / 11 / 7 | 3 / 105 / 11 / 4 |
+| CV150 strict | 90.25 | 88.85 | **84.33** |
+| Synth pooled, 5 % (synthB/D/E, 1,600 degraded) | 90.60 | 81.79 | **74.58** |
+| Synth strict (weighted) | 176.5 | 126.1 | **122.8** |
+| obs healthy alarms (S1–S3, 420 scans) | 32 | 32 | **32** |
+| SO-HGB macro-F1 at deployed triggers | 0.685 | 0.698 | **0.719** |
 
-- **Arm A:** PS40 + DT1.
-- **Arm B:** A + DT2 (GPT).
-- **Arm C:** A + your geometric rule.
-- **Arm D:** A + DT2 + geometric rule.
-- **"Synth pooled":** mean latency over synthB, synthD and synthE (1,600 degraded scans), at each set's official 5% τ.
+**Paired differences (official-train CV150):**
+- C vs A: −1.37 [−2.95, −0.49].
+- C+N1 vs C: −4.18 [−9.43, −0.28].
 
-| Metric | A | B | C | D |
-|---|---|---|---|---|
-| Official train CV150, 5%: mean latency | 90.70 | 83.58 | **89.33** | 82.18 |
-| Δ vs A [95% paired CI] | – | −7.1 [−24.1, +6.3] | **−1.37 [−2.95, −0.49]** | −8.5 [−25.9, +4.8] |
-| FA / premature / missed | 3 / 12 / 7 | 4 / 12 / 4 | 3 / 12 / 7 | 4 / 12 / 4 |
-| CV150 strict: mean latency | 90.27 | 133.1 | **88.87** | 118.1 |
-| Synth pooled mean latency | 90.60 | 83.37 | **81.79** | 74.56 |
-| Synth pooled strict | 176.5 | 173.2 | **126.1** | 122.8 |
-| obs healthy alarms (S1–S3) | 32 | 32 | **32** | 32 |
-| Passes all pre-registered criteria | – | no | **yes** | no |
+**What your rule contributes (C vs A):**
+- It fired on 0 clean scans across all development sets.
+- On CV it never makes a scan worse (37 better / 83 tied / 0 worse).
+- It adds detections that Seam40 and DT1 miss (46 / 1,600 synth scans).
 
-What the factorial shows:
-- **Your rule is never worse on any scan.** On CV150 it improves 37 scans, ties 83 and worsens none. It adds no false alarm, no premature alarm and no miss.
-- **Your gate held on every development set.** G > 2 nm fired on 0 clean scans across train (30), synthB, synthD and synthE (400), obsDev, obsE and obsTrain (560). The clean max-G p99 is about 0.5 nm.
-- **It adds independent evidence.** On degraded synth scans it always fires before Seam40/DT1 when both fire (median 2 rows earlier). On 46 of 1,600 scans it detects events that Seam40/DT1 never flag.
-- **DT2 failed.** Its slow path fires on a clean afMLevel train scan (`scan_train_038`, row 191) and prematurely on `scan_train_012`. That raises the CV thresholds and wrecks the strict operating point.
+**What N1 contributes (C+N1 vs C):**
+- It fires on 0 clean or healthy scans on any set.
+- All 4 CV changes are 5 nm analytic double tips, which were in-sample for the DT2 design. The independent support is synth: −7.2 [−10.5, −4.3].
 
-**SO-HGB at arm-C triggers and engineering audit:** see `results/`. The audit covers:
-- streaming = offline on all 150 train scans;
-- online G identical to your `g_series`;
-- causality perturbation tests;
-- blind input;
-- finalize unchanged;
-- no torch;
-- timing.
+**E1 (GPT blunting alarm) was rejected:** it raised 7 extra healthy alarms on the obs sets.
 
 ## Calibration note
 
-The bundle's internal τ (0.66771) only sets when the classifier types the event. The competition threshold is set by the official CLI calibration.
+`tau_internal` (0.66771) only sets when the classifier types the event. The competition threshold comes from the official CLI calibration.
 
-- Per your INTEGRATION_TASK note, the official pooled calibration (train + validation clean scans) must not be run or submitted without explicit approval from Kashan.
+- Per your INTEGRATION_TASK note, the pooled train + validation calibration must not be run or submitted without explicit approval from Kashan.
 - We have not opened validation.

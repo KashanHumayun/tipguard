@@ -1,4 +1,4 @@
-"""Build tipguard_azza_v3.zip: arm C detector + fallback, actual trained bundle, inference code, configs, reproduction scripts,
+"""Build tipguard_azza_v3.zip: C+N1 (best verified) + arm C + fallback A, actual trained bundle, inference code, configs, reproduction scripts,
 A18 result files, SHA256SUMS. Copies only explicitly listed files (no data, no sealed sets, no validation, no organizer code).
   PYTHONPATH=. .venv/bin/python experiments/exp22_research/export/build_azza_v3.py ~/Documents/tipguard_exports/tipguard_azza_v3.zip"""
 import hashlib, shutil, sys, zipfile
@@ -11,9 +11,9 @@ SRC = ["src/__init__.py", "src/paths.py", "src/features/__init__.py", "src/featu
        "src/models/geometric_guard.py", "src/models/learned_detector.py", "src/models/prime05_readout.py", "src/models/reconstruction.py",
        "src/models/seam40_guard.py", "src/models/tipguard.py", "src/models/tipguard_fusion.py", "src/models/tipguard_prime05.py",
        "src/models/tipguard_prime05_seam40.py", "src/models/tipguard_ps40_dt1.py", "src/models/tipguard_ps40_dt1_geom.py",
-       "src/models/type_hgb.py", "src/preprocessing/__init__.py", "src/preprocessing/decode_cache.py", "configs/cv_folds_train.json"]
+       "src/models/type_hgb.py", "src/models/dt2_companion.py", "src/models/n1_companion.py", "src/models/tipguard_c_n1.py", "src/preprocessing/__init__.py", "src/preprocessing/decode_cache.py", "configs/cv_folds_train.json"]
 RES = ["exp22_a18_factorial.json", "exp22_a18_geom_gate.json", "exp22_a18_budget.json", "exp22_a18_observability.json",
-       "exp22_geom_engineering_audit.json", "exp22_a13_classifier_geom.json", "exp22_a13_classifier_dt1.json"]
+       "exp22_a13_classifier_deployed.json", "exp22_a19_n1e1.json", "exp22_stale_impact.json", "exp22_cn1_engineering_audit.json", "exp22_stale_inputs.json", "exp22_stale_desc.json"]
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()  # noqa: E731
 if STAGE.exists():
     shutil.rmtree(STAGE)
@@ -25,6 +25,7 @@ for f in ("README.md", "requirements.txt", "reproduce_train_cv.py", "selftest.py
 for f in RES:
     shutil.copy2(ROOT / "results" / "metrics" / f, STAGE / "results" / f)
 shutil.copy2(ROOT / "docs" / "research" / "preregistration.md", STAGE / "preregistration.md")
+shutil.copy2(ROOT / "docs" / "research" / "LEADERBOARD_deployed.md", STAGE / "LEADERBOARD_deployed.md")
 (STAGE / "weights").mkdir(); b = ROOT / "data" / "processed" / "final" / "tipguard_ps40_dt1_sohgb_full.pkl"
 assert sha(b) == BSHA; shutil.copy2(b, STAGE / "weights" / b.name)
 files = sorted(p for p in STAGE.rglob("*") if p.is_file())

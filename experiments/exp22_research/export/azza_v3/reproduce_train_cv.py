@@ -19,11 +19,12 @@ BUNDLE = ROOT / "weights" / "tipguard_ps40_dt1_sohgb_full.pkl"
 def stream(sid):
     from src.models.tipguard_ps40_dt1 import PS40DT1Detector
     from src.models.tipguard_ps40_dt1_geom import PS40DT1GeomDetector
+    from src.models.tipguard_c_n1 import CN1Detector
     b = pickle.loads(BUNDLE.read_bytes()); e = {x["scan_id"]: x for x in labels("train")}[sid]
     tr, re = (np.array(a) for a in load_scan("train", sid))
     info = {"pixel_size_nm": e["pixel_size_nm"], "n_lines": tr.shape[0], "n_columns": tr.shape[1]}   # blind input
     out = {}
-    for name, cls in (("C_geom", PS40DT1GeomDetector), ("A_fallback", PS40DT1Detector)):
+    for name, cls in (("C_N1", CN1Detector), ("C_geom", PS40DT1GeomDetector), ("A_fallback", PS40DT1Detector)):
         d = cls(dict(info), b); out[name] = np.array([d.step(y, tr[y], re[y])[0] for y in range(tr.shape[0])])
     return sid, out
 
@@ -51,10 +52,10 @@ def main():
     with ProcessPoolExecutor(a.workers) as pool:
         R = dict(pool.map(stream, list(ents), chunksize=2))
     res = {name: {"5pct": cv({s: R[s][name] for s in ents}, ents, folds, False), "strict": cv({s: R[s][name] for s in ents}, ents, folds, True)}
-           for name in ("C_geom", "A_fallback")}
+           for name in ("C_N1", "C_geom", "A_fallback")}
     print(json.dumps(res, indent=1))
-    print("expected (development record): C_geom 5% mean 89.33 (FA 3 / valid 101 / premature 12 / missed 7), strict 88.87; "
-          "A_fallback 5% mean 90.70 (3 / 101 / 12 / 7), strict 90.27")
+    print("expected (deployed-path record): C_N1 5% 84.35 (FA 3 / valid 105 / premature 11 / missed 4), strict 84.33; "
+          "C_geom 88.53 (3 / 102 / 11 / 7), strict 88.85; A_fallback 89.90 (3 / 102 / 11 / 7), strict 90.25")
 
 
 if __name__ == "__main__":
