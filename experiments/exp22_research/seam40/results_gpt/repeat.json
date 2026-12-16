@@ -1,0 +1,230 @@
+{
+  "frozen": {
+    "n": 72,
+    "th": 28.026048091752457,
+    "alarms": 3,
+    "early": 4,
+    "fast": [
+      57,
+      34,
+      58
+    ],
+    "total": 149,
+    "valid": 151,
+    "by_pitch": [
+      [
+        27,
+        18,
+        32
+      ],
+      [
+        30,
+        16,
+        26
+      ]
+    ],
+    "by_category": {
+      "bacteria": [
+        9,
+        6,
+        10
+      ],
+      "beads": [
+        12,
+        10,
+        12
+      ],
+      "circular_fibers": [
+        9,
+        1,
+        8
+      ],
+      "grating": [
+        12,
+        12,
+        12
+      ],
+      "linear_fibers": [
+        6,
+        1,
+        6
+      ],
+      "pores": [
+        9,
+        4,
+        10
+      ]
+    }
+  },
+  "guard40": {
+    "n": 72,
+    "th": 40.0,
+    "alarms": 1,
+    "early": 1,
+    "fast": [
+      53,
+      31,
+      52
+    ],
+    "total": 136,
+    "valid": 136,
+    "by_pitch": [
+      [
+        26,
+        16,
+        30
+      ],
+      [
+        27,
+        15,
+        22
+      ]
+    ],
+    "by_category": {
+      "bacteria": [
+        10,
+        7,
+        10
+      ],
+      "beads": [
+        12,
+        9,
+        12
+      ],
+      "circular_fibers": [
+        8,
+        1,
+        4
+      ],
+      "grating": [
+        12,
+        12,
+        12
+      ],
+      "linear_fibers": [
+        4,
+        0,
+        5
+      ],
+      "pores": [
+        7,
+        2,
+        9
+      ]
+    }
+  },
+  "calibrated": {
+    "n": 72,
+    "th": 26.201721072196964,
+    "alarms": 3,
+    "early": 4,
+    "fast": [
+      59,
+      36,
+      59
+    ],
+    "total": 154,
+    "valid": 156,
+    "by_pitch": [
+      [
+        28,
+        19,
+        32
+      ],
+      [
+        31,
+        17,
+        27
+      ]
+    ],
+    "by_category": {
+      "bacteria": [
+        9,
+        6,
+        10
+      ],
+      "beads": [
+        12,
+        10,
+        12
+      ],
+      "circular_fibers": [
+        10,
+        2,
+        9
+      ],
+      "grating": [
+        12,
+        12,
+        12
+      ],
+      "linear_fibers": [
+        7,
+        1,
+        6
+      ],
+      "pores": [
+        9,
+        5,
+        10
+      ]
+    }
+  },
+  "strict": {
+    "n": 72,
+    "th": 43.2173629552126,
+    "alarms": 0,
+    "early": 0,
+    "fast": [
+      53,
+      29,
+      53
+    ],
+    "total": 135,
+    "valid": 135,
+    "by_pitch": [
+      [
+        26,
+        16,
+        30
+      ],
+      [
+        27,
+        13,
+        23
+      ]
+    ],
+    "by_category": {
+      "bacteria": [
+        10,
+        5,
+        11
+      ],
+      "beads": [
+        12,
+        9,
+        12
+      ],
+      "circular_fibers": [
+        8,
+        1,
+        4
+      ],
+      "grating": [
+        12,
+        12,
+        12
+      ],
+      "linear_fibers": [
+        4,
+        0,
+        5
+      ],
+      "pores": [
+        7,
+        2,
+        9
+      ]
+    }
+  }
+}

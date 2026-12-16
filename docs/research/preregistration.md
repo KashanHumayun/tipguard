@@ -492,3 +492,24 @@ bagD is replaced only if one finalist meets the synthC superiority criterion **a
     - Otherwise Prime05 stays.
     - Prime05 was itself selected using synthE and CV, so this comparison is biased towards Prime05 (conservative).
   - **Limits:** at most 2 A12 finalists overall (readout finalist + possibly the hybrid). Any replacement is then frozen and confirmed once on sealed synthF/obsF under the A12 rules. No synthC, synthF/obsF or official validation is used here.
+
+- **A15 (2026-12-16 ~02:15 CET, before computing any Seam40 output on our data). External Prime05 + Seam40 v1 audit.**
+  - **Rule (frozen, external, SHA-256 `cdd7d479ea3c3faa1bf98ae99738d924f3f044e80e315a9ff73d5ae43e6d00d2`):**
+    - h = min(trace − off/2, retrace + off/2), with off = the row median of (trace − retrace);
+    - row differences, each median-centred over columns;
+    - support R(y) = Σ_columns clip(d_{y−2} − 1.25·max|d_{y−4}, d_{y−3}, d_{y−1}, d_y| − 0.2 nm, 0, 1), for y ≥ 105;
+    - p = max(p_Prime05, R/(R + 10)) if R ≥ 40, else p_Prime05.
+    - Parameters are not changed.
+  - **The package's own claim** (132 regenerated analytic train scans): Prime05 121.9 → 87.8.
+  - **Our evaluation, in this order:**
+    - (1) support from our real decoded raw scans for all 150 official-train scans. Reproduce the 132-scan result, then report all 150, by class, pitch and source, 5 % and strict.
+    - (2) healthy stress: obsDev/obsE/obsTrain healthy alarms and S4–S6 detections at the synthE τ (A12 convention), vs Fusion and Prime05.
+    - (3) the A12 development pre-gate on synthB/D/E vs Fusion, and the same comparison vs Prime05.
+  - **Decision:**
+    - Prime05 + Seam40 becomes the readout finalist in place of Prime05 only if all of the following hold:
+      - it beats Prime05 on official CV (paired CI upper < 0);
+      - its synthB/D/E pooled mean is ≤ Prime05's;
+      - obs healthy alarms ≤ Prime05 + 3;
+      - strict pooled ≤ Prime05 + 10.
+    - Engineering audit and CV macro-F1 follow if it does. Sealed confirmation, as always, follows the A12 rules (at most 2 finalists).
+  - No synthC, synthF/obsF, obsTest or official validation is used.
