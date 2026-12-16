@@ -1,0 +1,107 @@
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+desc 0 2400
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+desc 200 2400
+desc 400 2400
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+desc 600 2400
+desc 800 2400
+desc 1000 2400
+desc 1200 2400
+desc 1400 2400
+desc 1600 2400
+desc 1800 2400
+desc 2000 2400
+desc 2200 2400
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/kashanhumayun/Documents/tipguard-research/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/kashanhumayun/Documents/tipguard-research/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/kashanhumayun/Documents/tipguard-research/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/kashanhumayun/Documents/tipguard-research/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/kashanhumayun/Documents/tipguard-research/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/kashanhumayun/Documents/tipguard-research/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/kashanhumayun/Documents/tipguard-research/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/kashanhumayun/Documents/tipguard-research/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/kashanhumayun/Documents/tipguard-research/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/kashanhumayun/Documents/tipguard-research/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/kashanhumayun/Documents/tipguard-research/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/kashanhumayun/Documents/tipguard-research/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/kashanhumayun/Documents/tipguard-research/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/kashanhumayun/Documents/tipguard-research/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+Fusion R-LR 0.4958 [0.419, 0.568] vs R-LR {'diff': 0.0, 'ci95': [0.0, 0.0]}
+Fusion S-LR 0.5488 [0.471, 0.623] vs R-LR {'diff': 0.053, 'ci95': [-0.007, 0.118]}
+Fusion SO-LR 0.5564 [0.478, 0.634] vs R-LR {'diff': 0.0606, 'ci95': [-0.0, 0.126]}
+Fusion S-HGB 0.6771 [0.599, 0.747] vs R-LR {'diff': 0.1813, 'ci95': [0.106, 0.255]}
+Fusion SO-HGB 0.6699 [0.594, 0.74] vs R-LR {'diff': 0.1741, 'ci95': [0.102, 0.251]}
+/Users/kashanhumayun/Documents/tipguard-research/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/kashanhumayun/Documents/tipguard-research/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/kashanhumayun/Documents/tipguard-research/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/kashanhumayun/Documents/tipguard-research/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/kashanhumayun/Documents/tipguard-research/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/kashanhumayun/Documents/tipguard-research/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/kashanhumayun/Documents/tipguard-research/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/kashanhumayun/Documents/tipguard-research/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/kashanhumayun/Documents/tipguard-research/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/kashanhumayun/Documents/tipguard-research/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/kashanhumayun/Documents/tipguard-research/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/kashanhumayun/Documents/tipguard-research/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/kashanhumayun/Documents/tipguard-research/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/kashanhumayun/Documents/tipguard-research/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/kashanhumayun/Documents/tipguard-research/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+bagD R-LR 0.5195 [0.442, 0.588] vs R-LR {'diff': 0.0, 'ci95': [0.0, 0.0]}
+bagD S-LR 0.5497 [0.47, 0.626] vs R-LR {'diff': 0.0302, 'ci95': [-0.031, 0.096]}
+bagD SO-LR 0.5441 [0.467, 0.619] vs R-LR {'diff': 0.0246, 'ci95': [-0.036, 0.088]}
+bagD S-HGB 0.6664 [0.588, 0.737] vs R-LR {'diff': 0.1469, 'ci95': [0.07, 0.225]}
+bagD SO-HGB 0.6726 [0.598, 0.743] vs R-LR {'diff': 0.1531, 'ci95': [0.088, 0.227]}
+PRIMARY (SO-HGB vs R-LR at Fusion triggers): {'diff': 0.1741, 'ci95': [0.102, 0.251]} PASS
