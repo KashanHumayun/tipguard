@@ -533,3 +533,13 @@ bagD is replaced only if one finalist meets the synthC superiority criterion **a
     - CV gain still ≤ 0 after removing the two largest savings.
     - Engineering audit and F1 follow only if it passes.
   - No synthC, synthF/obsF, obsTest or official validation is used.
+  - **A16 note (2026-12-16 ~03:15 CET, after the official-train diagnostic, before any synth/obs A16 result). Prior exploratory evidence for a Jump + Bead ablation; the A16 selection rule is unchanged.**
+    - The external package as received (SHA256SUMS verified at intake, unchanged since) already contains a Jump + Bead ablation without Blur, `step_bead`, in `rowext/results_gpt/simplified.json` and `rowext/results_gpt/fresh.json`. It predates our diagnostic (`exp22_a16_diag18.json`), which traced the only non-analytic regression to Blur (afMLevel scan_train_012, premature by 386 lines).
+    - **GPT's reported `step_bead` numbers** (exploratory, not reproduced by us):
+      - 132 analytic train, 5 %: mean 69.88 vs full extension 69.67. Paired vs PS40 −17.94 [−39.09, −2.51]; 6 improved, 0 worse. Strict: 69.22.
+      - Raw-only simulations without the parent evidence: pilot double-tip −38.4, repeat −57.7, fresh −48.7 lines vs raw Seam40; gradual blunting 0. In fresh, clean alarms are 1 of 144 for both `step_bead` and the full extension.
+    - **Status:**
+      - The analytic numbers are in-sample (same 132 scans used for the design).
+      - The simulations are raw-only and cannot check the combined detector or the A12 gates.
+      - None of it covers afMLevel/SimuScan surfaces.
+    - It is recorded as prior exploratory evidence for a possible future, separately preregistered follow-up. A16 evaluates the full three-flag extension exactly as preregistered.
