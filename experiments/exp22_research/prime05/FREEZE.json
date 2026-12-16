@@ -1,0 +1,39 @@
+{
+  "name": "TipGuard Prime05 v1",
+  "development_screen_name": "strong_0.5",
+  "status": "Exploratory candidate frozen for independent testing. No confirmation result.",
+  "selection": "Post-hoc development choice. Require improvement >=5 with per-set calibration AND common pooled calibration. Prefer the lowest per-set calibrated sample-weighted mean among methods also consistent with the train CV alarm margins. Confirm on fresh data before any adoption.",
+  "inputs": "Original tipguard_fusion_v1 upstream evidence unchanged. B and G are the raw prior-corrected channels in float64. No labels or new metadata.",
+  "parent": {
+    "name": "tipguard_fusion_v1",
+    "frozen": "2026-12-16 ~00:10 CET, after A10 pass, before synthC/val",
+    "rule": "x = 0.5*x_bagD + 0.5*x_GRU; CUSUM clip 5, k 1, h 10, start REF_END=103; p = S/(S+10)",
+    "x_bagD": "mean over 9 bagD members of llr_from_proba(member proba, member prior) (frozen tipguard_bagD.pkl)",
+    "x_GRU": "mean over 3 GRU nets (seeds 0-2) of llr_from_proba(sigmoid(z), prior=0.396); inputs = 41 exp09 features standardised with fusion_prep (mu, sd), clip +-10, NaN->0 plus 41 NaN indicators, log pixel size",
+    "gru_arch": "Linear(83,64)-GELU-GRU(64,64,unidirectional)-Linear(64,1)",
+    "prior": 0.396,
+    "public_inputs": [
+      "pixel_size_nm"
+    ],
+    "sha256": {
+      "r13_standard_0.pt": "4021a171e4a0e4a5245a6c4cf9d4bacc4cb51dff177fdb323b8355fd01419b38",
+      "r13_standard_1.pt": "094dc0f96cec0f4ed3ccdd5a34d4cc6b29a6dd1aaad4d5c1cdad4fcbec5b68ed",
+      "r13_standard_2.pt": "e5c0e1fe884fa256c738cb9eaadc0ad25ee6a2efc4f4b86e0d2550dcea4d3665",
+      "fusion_prep.npz": "cbc0f75ab32b336d78594ba2f8dc49880181660901290935d29c3f5a96cfc9e6",
+      "tipguard_bagD.pkl": "9ed6f0055199377f3879d75f8763de8541bedabddcc72e9a365e3b5f8d432229"
+    }
+  },
+  "parent_config_sha256": "0ca1e9f9baaa601146e6ce3b08fa7cdfee4d5a2ffd5c754360d1004fcf4a0158",
+  "file": "prime05.py",
+  "readout_sha256": "d8905c71f137cf296748b3c34de3d3f35c1150f8c3b49945428bee2a8abf3419",
+  "data_sha256": "456dd614b8197286bece54f32b50414d7a7902c25525fad1bdaa838bf0d57100",
+  "scoring": "Original official calibration per detector at 5%; strict for secondary checks. Recalibrate candidate, never copy Fusion tau. Use candidate trigger for unchanged LR_aug classification and unchanged E5 finalize.",
+  "timing": "No retraining. Initialize A=S=0 and output zero through line 102. For rows 103..1023, in order:",
+  "recurrence": [
+    "x=(B+G)/2",
+    "A=max(0,A+clip(B,-5,5)-1)",
+    "D=clip(x,-5,5)+0.5*max(0,x-2)^2",
+    "S=max(0.25*A,S+D-1)",
+    "p=S/(S+10)"
+  ]
+}
