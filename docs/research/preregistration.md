@@ -601,3 +601,48 @@ bagD is replaced only if one finalist meets the synthC superiority criterion **a
     - **Not read:** her README sections showing official-validation results. Our validation stays unseen.
     - Her own protocol (fresh synthetic calibration/audit sets, bagD parent) is noted. Here the rule is evaluated inside A18 on existing dev sets, with synthF/obsF as the later sealed audit.
     - Her typing model (stage10_portable) is out of scope for the factorial. It can be compared separately with SO-HGB.
+    - **A18 result (2026-12-16 ~23:00 CET; dev data only; scripts a18_geom.py, a18_eval.py; results/metrics/exp22_a18_*.json).**
+      - **Her gate passed.** G > 2 nm fired on 0 clean scans: train 0/30, synthB 0/100, synthD 0/100, synthE 0/200, obsDev 0/160, obsE 0/160, obsTrain 0/240. Clean max-G p99 ≈ 0.5 nm.
+      - **CV150, 5 %:**
+        - B: −7.12 [−24.13, +6.32]; w/o top-2 +0.64. It adds a clean FA and one new premature alarm (DT2 slow path on afMLevel `scan_train_038` and `scan_train_012`, both at row 191).
+        - C: −1.37 [−2.95, −0.49]; 37 better / 83 tied / 0 worse; w/o top-2 −0.58; τ unchanged in every fold.
+        - D: −8.52 [−25.87, +4.77].
+      - **CV150 strict:** B +42.9 and D +27.9; C −1.40.
+      - **132 subset:** B −4.78 (GPT's 70.24 → 65.46 reproduced exactly) and C −1.50. In the 18 others C changes only 3 scans (−2 lines each).
+      - **Synth pooled** (A 90.60): B 83.37, C 81.79, D 74.56. **Strict pooled** (A 176.5): B 173.2, C 126.1, D 122.8.
+      - **obs healthy alarms:** 32 in every arm.
+      - **Raw healthy activations** of DT1, DT2 and G on obs: 0.
+      - **Decision per the rule:** B fails (CV CI, w/o top-2) and D fails (CV CI). **C passes every criterion** and replaces A as the research candidate. This is not a freeze; the user ordered no freeze yet.
+      - **Independence:**
+        - On degraded synth scans, G fires before Seam40/DT1 whenever both fire (median 2 rows earlier).
+        - It fires on 46/1600 scans where Seam40/DT1 never fire.
+        - Synth misses fall 159 → 141, with 0 new healthy activations.
+        - This meets the pre-registered criterion for physical independence on development data.
+      - **Interaction (descriptive):** the gains of DT2 and the geometric rule are roughly additive on synth (D − A ≈ (B − A) + (C − A)). DT2's CV harm comes from its clean firing at 5 nm.
+
+- **A19 (2026-12-16 ~23:45 CET, before running any N1 or E1 code on our data). N1 (corrected DT2) and E1 (blunting alarm) on top of arm C.**
+  - **Source:** GPT package TipGuard_N1_E1.zip (SHA-256 `fcfb62236db98dd89d31882a6d0fb3e98339686ab7a1003c2abe6978a920eb92`; 53/53 SHA256SUMS verified). Its `dt2.py` is byte-identical to the frozen DT2 v1. Frozen as supplied: N1 thresholds 0.36/0.44 with a clean-prefix baseline from rows < 103; E1 = `e1_model.npz` + `e1_rule.json` {min, k=2, ref=pos, cut=3.7}. Nothing is refit.
+  - **Disclosure:** post hoc to the A18 arm B/D failure. N1 was designed after the row-191 failures on `scan_train_038`/`scan_train_012` became known, so those two scans are diagnostics only. E1 was designed on synthetic strips and the 132 analytic train scans.
+  - **Reference:** arm C, unchanged. N1 can only remove DT2 flags; it never adds one.
+  - **Arms, declared before scoring:**
+    - C;
+    - C+N1 = max(C, 0.90·any(N1));
+    - C+E1 = max(C, 0.90·E1);
+    - C+N1+E1 = max(C, 0.90·any(N1), 0.90·E1).
+    - DT2 itself is not included.
+  - **Train CV:** official-train CV150 uses the DEPLOYED streaming p_deg of C. The exp09 train feature cache is stale on 30/150 scans (found 2026-12-16 ~23:30); synth/obs caches equal the live code. The add-on flags come from the package's batch replay, checked against its streaming class.
+  - **Evaluation:**
+    - same as A18: CV150 at 5 % and strict, per-fold τ reported, including whether τ crosses 0.90;
+    - direct vs recalibration effects; each changed event; source and class breakdowns;
+    - synthB/D/E pooled and strict; obsDev/obsE/obsTrain healthy alarms at the synthE τ;
+    - raw add-on activations on every clean/healthy scan, with counts for all real-derived cases (afMLevel/SimuScan train, obs);
+    - paired bootstrap 4000, seed 2026121722.
+  - **Decision** (each arm vs C). An arm replaces C only if all hold:
+    - CV150 paired CI upper < 0;
+    - synth pooled ≤ C − 2;
+    - obs healthy alarms ≤ C + 3;
+    - strict pooled ≤ C + 10;
+    - CV gain ≤ 0 without the two largest savings;
+    - **additionally,** no add-on activation on any clean official-train scan.
+    - If several pass, the best synth pooled wins. SO-HGB, live, blind and timing audits run only for a passing arm.
+  - No synthC, synthF/obsF, obsTest or official validation.
