@@ -1,0 +1,6 @@
+synthB (500, 1024, 3) errors 0 sec/scan median 0.36 max 1.47 scans flagged (any row) 102
+synthD (500, 1024, 3) errors 0 sec/scan median 0.37 max 1.08 scans flagged (any row) 107
+synthE (1000, 1024, 3) errors 0 sec/scan median 0.38 max 1.06 scans flagged (any row) 207
+obsDev (280, 1024, 3) errors 0 sec/scan median 0.35 max 0.96 scans flagged (any row) 34
+obsE (280, 1024, 3) errors 0 sec/scan median 0.35 max 0.77 scans flagged (any row) 35
+obsTrain (420, 1024, 3) errors 0 sec/scan median 0.35 max 1.15 scans flagged (any row) 60
