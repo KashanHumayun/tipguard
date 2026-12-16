@@ -1,0 +1,13 @@
+# TipGuard: 2-minute video script (draft)
+Team MicroMind · Challenge 3.10. Target about 280 words (about 2:00 at 140 wpm). Figures are placeholders to be confirmed with the figure owner.
+
+| Time | Narration | Shot / figure |
+|---|---|---|
+| 0:00-0:15 | An AFM image is not the sample. It is the sample dilated by the tip. When the tip blunts, fractures, doubles or picks up debris, the image changes and the sample does not. | Animation: tip profile dilating a surface; sharp tip vs blunt tip trace overlaid. |
+| 0:15-0:30 | One image cannot tell a blunt tip on a sharp sample from a sharp tip on a smooth one. So we watch the scan line by line and ask how long it takes to notice, at no more than five percent false alarms. | Scan-line sweep animation with p(y) rising; clean-scan false-alarm budget marker. |
+| 0:30-0:55 | Each line yields causal physics features: scene statistics against the guaranteed-clean first lines, and one-sided upper bounds on tip radius. Dilation only removes detail, so a sharp feature proves the tip is at least that sharp. A boosted model turns this into evidence, and a CUSUM accumulates it. | Pipeline diagram (README line-to-p_deg flow); bound-vs-line plot. |
+| 0:55-1:15 | The hard part is observability. When a scene runs out of sharp features, the bound loosens and looks like blunting. We train on scenes where informativeness changes for reasons other than the tip. Matched twins confirm detection tracks physical severity, and unobservable double tips stay undetected, as they should. | Matched-twin severity curve (EXP12 figure); informative-fraction plot. |
+| 1:15-1:40 | On official training data, five-fold cross-validation, mean latency falls from 321 lines to 162 with bagD. [TBD-DETECTOR]: a fusion candidate with a recurrent evidence stream reaches 148.5, not significantly different. Official validation: [TBD-VAL]. Radius and surface RMSE both improve on the baseline. | Results table; latency bar chart (baseline, bagD, fusion); [TBD-VAL] placeholder card. |
+| 1:40-2:00 | Limits: this is simulated degradation, including on real-image surfaces, not instrument evidence. Double tips remain hard. We claim no novelty in CUSUM or blind tip estimation, and no hardware or closed-loop control. The detector passes the official causality audit, and every number is reproducible from the repository. | Limitations slide; causality-audit check mark; Team MicroMind title card. |
+
+<!-- src numbers: 321.2 and 162.0 in README.md and experiments/exp22_integrate/REPORT.md; 148.5 in experiments/exp22_research/REPORT_A11_final.md; matched twins in docs/methodology.md §6 -->
