@@ -471,3 +471,24 @@ bagD is replaced only if one finalist meets the synthC superiority criterion **a
     - HGB uses the exp05 settings (depth 3, learning rate 0.05, 200 iterations).
   - **Primary comparison:** SO-HGB vs R-LR at **Fusion** triggers. Success = macro-F1 gain ≥ +0.05 with the paired-bootstrap 95 % CI lower bound > 0 (2,000 resamples, seed 20261215). The other arms and bagD triggers are descriptive.
   - Adopting a non-primary arm would be a documented post-hoc choice. No synthC, synthF/obsF or official validation is used. The detectors are unchanged.
+
+- **A14 (2026-12-16 ~02:00 CET, before any result). Broad readout search on cached evidence (challenger to Prime05).**
+  - **Motivation:** Prime05 (external, frozen) shows that the sequential readout of the frozen B, G evidence has headroom. A14 searches that space openly, with a held-out split.
+  - **Family** (causal, per line from 103, state 0 at 103):
+    - x = (1 − w)·B + w·G;
+    - inc = clip(x, ±c) + a·bonus;
+    - bonus = max(0, x − t)^p (on x), or the mean over B and G of max(0, ch − t)^p (per channel);
+    - floor A = CUSUM of clip(B, ±5) − 1.
+    - CUSUM form: S = max(f·A, S + inc − k).
+    - Shiryaev–Roberts form: log R = max(log f·A, log(1 + R) + inc − k). Only the detection order matters, because τ is recalibrated per rule.
+    - The p map is S/(S + 10) (SR form: R/(R + 10)).
+  - **Grid:**
+    - w ∈ {0.4, 0.5, 0.6}; c ∈ {3, 5, 8}; a ∈ {0, 0.25, 0.5, 1}; t ∈ {1, 2, 3}; p ∈ {1.5, 2, 3}; f ∈ {0, 0.25, 0.5}; k ∈ {0.75, 1, 1.25};
+    - form ∈ {CUSUM, SR}; bonus on ∈ {x, channels}.
+    - a = 0 collapses t, p and bonus-on. Prime05 is in the grid.
+  - **Selection data:** synthB + synthD only. Objective = mean of the two in-set 5 % mean latencies. Eligibility: zero-FA (strict) mean of the two sets ≤ Prime05's + 10. The **single** eligible rule with the best objective is the A14 pick. The held-out data play no part in the pick.
+  - **Held-out check** (synthE, official-train 5-fold CV, obsDev/obsE/obsTrain healthy alarms at the synthE τ):
+    - the pick replaces Prime05 as the readout finalist only if synthE 5 % mean ≤ Prime05 − 2, CV mean ≤ Prime05, and obs healthy alarms ≤ Prime05 + 3.
+    - Otherwise Prime05 stays.
+    - Prime05 was itself selected using synthE and CV, so this comparison is biased towards Prime05 (conservative).
+  - **Limits:** at most 2 A12 finalists overall (readout finalist + possibly the hybrid). Any replacement is then frozen and confirmed once on sealed synthF/obsF under the A12 rules. No synthC, synthF/obsF or official validation is used here.
