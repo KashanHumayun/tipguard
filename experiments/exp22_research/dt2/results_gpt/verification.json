@@ -1,0 +1,43 @@
+{
+  "regenerated_files_exact": {
+    "scan_train": 2,
+    "quick": 3,
+    "shift": 3
+  },
+  "stream_batch_scans": {
+    "scan_train": 132,
+    "quick": 336,
+    "shift": 240
+  },
+  "timing_scope": "DT2 only, workspace CPU, single replay, not the full detector",
+  "timings": {
+    "021": {
+      "first_dt2": 815,
+      "median_ms": 0.059914499999999996,
+      "p99_ms": 3.4279919299999997,
+      "max_ms": 29.606726,
+      "row102_ms": 29.606726
+    },
+    "051": {
+      "first_dt2": 351,
+      "median_ms": 0.057712,
+      "p99_ms": 3.394805989999997,
+      "max_ms": 26.28103,
+      "row102_ms": 26.28103
+    },
+    "085": {
+      "first_dt2": 831,
+      "median_ms": 0.0574235,
+      "p99_ms": 2.974583029999999,
+      "max_ms": 20.231428,
+      "row102_ms": 20.231428
+    },
+    "089": {
+      "first_dt2": 991,
+      "median_ms": 0.0579535,
+      "p99_ms": 3.5540810699999934,
+      "max_ms": 20.084087,
+      "row102_ms": 20.084087
+    }
+  }
+}

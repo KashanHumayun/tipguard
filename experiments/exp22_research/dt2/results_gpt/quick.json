@@ -1,0 +1,159 @@
+{
+  "parent_to_slow": {
+    "parent_counts": [
+      24,
+      29,
+      0,
+      91
+    ],
+    "candidate_counts": [
+      24,
+      78,
+      0,
+      42
+    ],
+    "extra_clean": 0,
+    "extra_early": 0,
+    "parent": 418.35,
+    "proposed": 251.275,
+    "medians": [
+      408.5,
+      132.0
+    ],
+    "paired": {
+      "mean": -167.075,
+      "ci95": [
+        -212.97541666666666,
+        -123.0575
+      ]
+    },
+    "improved": 51,
+    "worse": 0,
+    "double_means": [
+      418.35,
+      251.275
+    ],
+    "double_delta": {
+      "mean": -167.075,
+      "ci95": [
+        -212.97541666666666,
+        -123.0575
+      ]
+    },
+    "without_two_largest": -156.33050847457628
+  },
+  "parent_to_combined": {
+    "parent_counts": [
+      24,
+      29,
+      0,
+      91
+    ],
+    "candidate_counts": [
+      24,
+      82,
+      0,
+      38
+    ],
+    "extra_clean": 0,
+    "extra_early": 0,
+    "parent": 418.35,
+    "proposed": 217.50833333333333,
+    "medians": [
+      408.5,
+      77.5
+    ],
+    "paired": {
+      "mean": -200.84166666666667,
+      "ci95": [
+        -251.05916666666667,
+        -153.74125
+      ]
+    },
+    "improved": 62,
+    "worse": 0,
+    "double_means": [
+      418.35,
+      217.50833333333333
+    ],
+    "double_delta": {
+      "mean": -200.84166666666667,
+      "ci95": [
+        -251.05916666666667,
+        -153.74125
+      ]
+    },
+    "without_two_largest": -189.85593220338984
+  },
+  "slow_to_combined": {
+    "parent_counts": [
+      24,
+      78,
+      0,
+      42
+    ],
+    "candidate_counts": [
+      24,
+      82,
+      0,
+      38
+    ],
+    "extra_clean": 0,
+    "extra_early": 0,
+    "parent": 251.275,
+    "proposed": 217.50833333333333,
+    "medians": [
+      132.0,
+      77.5
+    ],
+    "paired": {
+      "mean": -33.766666666666666,
+      "ci95": [
+        -46.991875,
+        -24.141458333333333
+      ]
+    },
+    "improved": 60,
+    "worse": 0,
+    "double_means": [
+      251.275,
+      217.50833333333333
+    ],
+    "double_delta": {
+      "mean": -33.766666666666666,
+      "ci95": [
+        -46.991875,
+        -24.141458333333333
+      ]
+    },
+    "without_two_largest": -27.271186440677965
+  },
+  "faster_valid": 56,
+  "recovered_misses": 4,
+  "clean": {
+    "size": 120,
+    "alarm_counts": [
+      0,
+      0,
+      0
+    ],
+    "slow_flags": 0,
+    "fast_flags": 0,
+    "either_flag": 0,
+    "added_vs_slow": 0,
+    "added_vs_parent": 0
+  },
+  "stress": {
+    "size": 96,
+    "alarm_counts": [
+      24,
+      24,
+      24
+    ],
+    "slow_flags": 2,
+    "fast_flags": 4,
+    "either_flag": 5,
+    "added_vs_slow": 0,
+    "added_vs_parent": 0
+  }
+}

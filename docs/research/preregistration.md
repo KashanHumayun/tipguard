@@ -563,3 +563,31 @@ bagD is replaced only if one finalist meets the synthC superiority criterion **a
     - CV gain still ≤ 0 without the two largest savings.
     - Engineering audit and quiet timing (p95/p99/max incl. row 102 and 32-row boundaries) only if it passes.
   - No synthC, synthF/obsF, obsTest or official validation is used.
+
+- **A18 (2026-12-16 ~21:50 CET, before computing any DT2 output on our data). 2×2 factorial on top of PS40 + DT1.**
+  - **Arms:**
+    - A = PS40 + DT1 (current provisional finalist detector; unchanged);
+    - B = A + DT2 v1 (external, frozen, SHA-256 `4949fd8102b5db12c49596a1aaf8b22cf6c5e5074647f1f2ecac625e47e91539`; 5 nm/px double-tip add-on, p = max(p_A, 0.90 on a DT2 flag));
+    - C = A + Azza's geometric rule;
+    - D = A + DT2 + Azza's rule.
+    - **C and D are blocked:** no code or specification of Azza's rule exists in the repository, the DT2 package or Downloads. They are evaluated under these same criteria once the rule is supplied, frozen and hashed before scoring.
+  - **Disclosure:**
+    - DT2 was designed on the 132 analytic train scans (repeatedly explored) and on fresh simulator screens. Its authors report subset 70.24 → 65.46, 4 scans changed, +0.97 mean improvement without the two largest savings.
+    - Official-train CV is therefore in-sample. synthB/D/E and obs raw data were never shared; our aggregate A16/A17 results were.
+  - **Evaluation** (scripts identical to A17; parent = A):
+    - official-train CV 150 (frozen folds, per-arm per-fold τ) at 5 % and strict; 132 subset and the 18 others separately;
+    - direct vs recalibration effects (candidate scored at the parent's τ);
+    - each changed event;
+    - synthB/D/E, obsDev/obsE/obsTrain healthy alarms at the synthE τ;
+    - raw add-on activations on clean/healthy scans, incremental vs overlapping detections;
+    - SO-HGB (A13 arm, fold-isolated) at the new triggers;
+    - causality, streaming parity and quiet timing only if the arm passes.
+  - **Decision** (each of B/C/D vs A, as in A17). An arm replaces A only if all hold:
+    - CV150 paired CI upper < 0;
+    - synth pooled ≤ A − 2;
+    - obs healthy alarms ≤ A + 3;
+    - strict pooled ≤ A + 10;
+    - CV gain still ≤ 0 without the two largest savings.
+    - If more than one arm passes, the one with the best synth pooled mean wins. Interactions (D vs B and C) are descriptive.
+  - **Azza's rule, independent-evidence analysis** (when available): its activations on degraded scans that Seam40 and DT1 already detect vs miss, and its healthy activations. Physical independence is claimed only if it adds detections that Seam40/DT1 miss without new healthy activations.
+  - No synthC, synthF/obsF, obsTest or official validation.
