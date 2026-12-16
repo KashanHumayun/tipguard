@@ -1,0 +1,7 @@
+train (150, 1024, 4) errors 0 ms/line median 0.08 p99 0.30 max 15.1 scans flagged 26 by flag [11, 10, 5, 0]
+synthB (500, 1024, 4) errors 0 ms/line median 0.08 p99 0.28 max 25.7 scans flagged 80 by flag [30, 34, 14, 6]
+synthD (500, 1024, 4) errors 0 ms/line median 0.08 p99 0.28 max 17.9 scans flagged 86 by flag [31, 31, 18, 9]
+synthE (1000, 1024, 4) errors 0 ms/line median 0.09 p99 0.28 max 17.4 scans flagged 168 by flag [64, 62, 38, 12]
+obsDev (280, 1024, 4) errors 0 ms/line median 0.09 p99 0.29 max 17.1 scans flagged 18 by flag [0, 12, 6, 0]
+obsE (280, 1024, 4) errors 0 ms/line median 0.09 p99 0.29 max 16.8 scans flagged 24 by flag [2, 11, 11, 0]
+obsTrain (420, 1024, 4) errors 0 ms/line median 0.09 p99 0.32 max 38.9 scans flagged 29 by flag [6, 12, 10, 2]

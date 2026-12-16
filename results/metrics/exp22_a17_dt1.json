@@ -1,0 +1,664 @@
+{
+ "cv150": {
+  "Fusion": {
+   "mean": 148.47,
+   "median": 57.5,
+   "fa": 3,
+   "valid": 92,
+   "premature": 11,
+   "missed": 17,
+   "by_class": {
+    "1": 125.1,
+    "2": 130.7,
+    "3": 264.1,
+    "4": 74.0
+   },
+   "by_pitch": {
+    "1.0": 192.8,
+    "5.0": 104.2
+   },
+   "by_source": {
+    "SimuScan": 223.4,
+    "afMLevel": 347.6,
+    "analytic": 128.3
+   }
+  },
+  "PS40": {
+   "mean": 106.08,
+   "median": 9.5,
+   "fa": 3,
+   "valid": 99,
+   "premature": 12,
+   "missed": 9,
+   "by_class": {
+    "1": 123.9,
+    "2": 66.8,
+    "3": 200.7,
+    "4": 33.0
+   },
+   "by_pitch": {
+    "1.0": 133.6,
+    "5.0": 78.6
+   },
+   "by_source": {
+    "SimuScan": 213.1,
+    "afMLevel": 252.1,
+    "analytic": 87.8
+   }
+  },
+  "DT1": {
+   "mean": 90.7,
+   "median": 2.0,
+   "fa": 3,
+   "valid": 101,
+   "premature": 12,
+   "missed": 7,
+   "by_class": {
+    "1": 123.9,
+    "2": 62.7,
+    "3": 143.9,
+    "4": 32.3
+   },
+   "by_pitch": {
+    "1.0": 104.4,
+    "5.0": 77.0
+   },
+   "by_source": {
+    "SimuScan": 213.1,
+    "afMLevel": 252.1,
+    "analytic": 70.2
+   }
+  },
+  "paired_DT1_minus_PS40": [
+   -15.38,
+   [
+    -33.38,
+    -1.66
+   ]
+  ],
+  "DT1_vs_PS40_improved_tied_worse": [
+   9,
+   111,
+   0
+  ],
+  "DT1_minus_PS40_without_top2_savings": -4.57,
+  "paired_DT1_minus_Fusion": [
+   -57.77,
+   [
+    -87.78,
+    -31.6
+   ]
+  ]
+ },
+ "cv150_strict": {
+  "Fusion": {
+   "mean": 147.55,
+   "median": 58.5,
+   "fa": 1,
+   "valid": 93,
+   "premature": 7,
+   "missed": 20,
+   "by_class": {
+    "1": 112.2,
+    "2": 133.6,
+    "3": 267.6,
+    "4": 76.9
+   },
+   "by_pitch": {
+    "1.0": 189.0,
+    "5.0": 106.1
+   },
+   "by_source": {
+    "SimuScan": 225.4,
+    "afMLevel": 351.0,
+    "analytic": 126.9
+   }
+  },
+  "PS40": {
+   "mean": 105.92,
+   "median": 9.5,
+   "fa": 1,
+   "valid": 101,
+   "premature": 9,
+   "missed": 10,
+   "by_class": {
+    "1": 124.8,
+    "2": 62.1,
+    "3": 203.1,
+    "4": 33.8
+   },
+   "by_pitch": {
+    "1.0": 132.8,
+    "5.0": 79.1
+   },
+   "by_source": {
+    "SimuScan": 213.4,
+    "afMLevel": 254.9,
+    "analytic": 87.4
+   }
+  },
+  "DT1": {
+   "mean": 90.27,
+   "median": 2.0,
+   "fa": 1,
+   "valid": 103,
+   "premature": 9,
+   "missed": 8,
+   "by_class": {
+    "1": 124.8,
+    "2": 57.8,
+    "3": 145.5,
+    "4": 33.0
+   },
+   "by_pitch": {
+    "1.0": 103.2,
+    "5.0": 77.3
+   },
+   "by_source": {
+    "SimuScan": 213.4,
+    "afMLevel": 254.9,
+    "analytic": 69.5
+   }
+  },
+  "paired_DT1_minus_PS40": [
+   -15.66,
+   [
+    -33.88,
+    -1.77
+   ]
+  ],
+  "DT1_vs_PS40_improved_tied_worse": [
+   10,
+   110,
+   0
+  ],
+  "DT1_minus_PS40_without_top2_savings": -4.68,
+  "paired_DT1_minus_Fusion": [
+   -57.28,
+   [
+    -87.97,
+    -29.59
+   ]
+  ]
+ },
+ "cv132": {
+  "far0.05": {
+   "Fusion": {
+    "mean": 128.3,
+    "median": 48.0,
+    "fa": 3,
+    "valid": 84,
+    "premature": 7,
+    "missed": 14,
+    "by_class": {
+     "1": 106.3,
+     "2": 115.6,
+     "3": 240.6,
+     "4": 49.3
+    },
+    "by_pitch": {
+     "1.0": 185.7,
+     "5.0": 69.8
+    },
+    "by_source": {
+     "analytic": 128.3
+    }
+   },
+   "PS40": {
+    "mean": 87.82,
+    "median": 4.0,
+    "fa": 3,
+    "valid": 90,
+    "premature": 7,
+    "missed": 8,
+    "by_class": {
+     "1": 105.0,
+     "2": 41.8,
+     "3": 193.9,
+     "4": 6.1
+    },
+    "by_pitch": {
+     "1.0": 134.5,
+     "5.0": 40.2
+    },
+    "by_source": {
+     "analytic": 87.8
+    }
+   },
+   "DT1": {
+    "mean": 70.24,
+    "median": 2.0,
+    "fa": 3,
+    "valid": 92,
+    "premature": 7,
+    "missed": 6,
+    "by_class": {
+     "1": 105.0,
+     "2": 37.1,
+     "3": 128.4,
+     "4": 5.3
+    },
+    "by_pitch": {
+     "1.0": 101.6,
+     "5.0": 38.3
+    },
+    "by_source": {
+     "analytic": 70.2
+    }
+   },
+   "paired_DT1_minus_PS40": [
+    -17.58,
+    [
+     -38.73,
+     -2.19
+    ]
+   ],
+   "DT1_vs_PS40_improved_tied_worse": [
+    9,
+    96,
+    0
+   ],
+   "DT1_minus_PS40_without_top2_savings": -5.23,
+   "paired_DT1_minus_Fusion": [
+    -58.07,
+    [
+     -90.0,
+     -30.27
+    ]
+   ]
+  },
+  "far0.0": {
+   "Fusion": {
+    "mean": 126.86,
+    "median": 49.0,
+    "fa": 1,
+    "valid": 85,
+    "premature": 3,
+    "missed": 17,
+    "by_class": {
+     "1": 92.4,
+     "2": 118.7,
+     "3": 244.6,
+     "4": 51.6
+    },
+    "by_pitch": {
+     "1.0": 181.2,
+     "5.0": 71.5
+    },
+    "by_source": {
+     "analytic": 126.9
+    }
+   },
+   "PS40": {
+    "mean": 87.41,
+    "median": 2.0,
+    "fa": 1,
+    "valid": 92,
+    "premature": 4,
+    "missed": 9,
+    "by_class": {
+     "1": 105.9,
+     "2": 36.2,
+     "3": 196.7,
+     "4": 6.4
+    },
+    "by_pitch": {
+     "1.0": 133.6,
+     "5.0": 40.3
+    },
+    "by_source": {
+     "analytic": 87.4
+    }
+   },
+   "DT1": {
+    "mean": 69.51,
+    "median": 2.0,
+    "fa": 1,
+    "valid": 94,
+    "premature": 4,
+    "missed": 7,
+    "by_class": {
+     "1": 105.9,
+     "2": 31.2,
+     "3": 130.3,
+     "4": 5.4
+    },
+    "by_pitch": {
+     "1.0": 100.2,
+     "5.0": 38.2
+    },
+    "by_source": {
+     "analytic": 69.5
+    }
+   },
+   "paired_DT1_minus_PS40": [
+    -17.9,
+    [
+     -39.22,
+     -2.31
+    ]
+   ],
+   "DT1_vs_PS40_improved_tied_worse": [
+    10,
+    95,
+    0
+   ],
+   "DT1_minus_PS40_without_top2_savings": -5.36,
+   "paired_DT1_minus_Fusion": [
+    -57.34,
+    [
+     -90.85,
+     -27.62
+    ]
+   ]
+  }
+ },
+ "cv150_official_cv_eval_DT1_mean": 90.7,
+ "train_clean_scans_flagged": {},
+ "clean_flagged": {
+  "synthB": {
+   "n_clean": 100,
+   "scans_any": 0,
+   "by_flag": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "synthD": {
+   "n_clean": 100,
+   "scans_any": 0,
+   "by_flag": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "synthE": {
+   "n_clean": 200,
+   "scans_any": 0,
+   "by_flag": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "obsDev": {
+   "n_healthy": 120,
+   "scans_any": 0,
+   "by_flag": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "obsE": {
+   "n_healthy": 120,
+   "scans_any": 0,
+   "by_flag": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "obsTrain": {
+   "n_healthy": 180,
+   "scans_any": 0,
+   "by_flag": [
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "synth": {
+  "Fusion": {
+   "synthB": {
+    "m5": 135.09,
+    "strict": 156.48,
+    "premature": 2,
+    "missed": 66,
+    "by_class": {
+     "1": 101.2,
+     "2": 111.5,
+     "3": 263.0,
+     "4": 64.6
+    }
+   },
+   "synthD": {
+    "m5": 162.77,
+    "strict": 225.15,
+    "premature": 6,
+    "missed": 76,
+    "by_class": {
+     "1": 123.0,
+     "2": 152.0,
+     "3": 300.1,
+     "4": 76.1
+    }
+   },
+   "synthE": {
+    "m5": 144.85,
+    "strict": 233.36,
+    "premature": 12,
+    "missed": 129,
+    "by_class": {
+     "1": 132.3,
+     "2": 142.2,
+     "3": 247.9,
+     "4": 57.0
+    }
+   },
+   "pooled_weighted": 146.89,
+   "strict_weighted": 212.09
+  },
+  "PS40": {
+   "synthB": {
+    "m5": 85.2,
+    "strict": 106.53,
+    "premature": 2,
+    "missed": 34,
+    "by_class": {
+     "1": 94.8,
+     "2": 21.1,
+     "3": 196.5,
+     "4": 28.4
+    }
+   },
+   "synthD": {
+    "m5": 117.86,
+    "strict": 216.53,
+    "premature": 6,
+    "missed": 56,
+    "by_class": {
+     "1": 134.4,
+     "2": 63.8,
+     "3": 242.4,
+     "4": 30.8
+    }
+   },
+   "synthE": {
+    "m5": 102.28,
+    "strict": 198.59,
+    "premature": 15,
+    "missed": 91,
+    "by_class": {
+     "1": 133.9,
+     "2": 50.0,
+     "3": 192.4,
+     "4": 32.8
+    }
+   },
+   "pooled_weighted": 101.91,
+   "strict_weighted": 180.06
+  },
+  "DT1": {
+   "synthB": {
+    "m5": 75.8,
+    "strict": 92.16,
+    "premature": 2,
+    "missed": 31,
+    "by_class": {
+     "1": 94.8,
+     "2": 14.3,
+     "3": 168.2,
+     "4": 25.9
+    }
+   },
+   "synthD": {
+    "m5": 102.02,
+    "strict": 216.53,
+    "premature": 6,
+    "missed": 47,
+    "by_class": {
+     "1": 134.4,
+     "2": 57.6,
+     "3": 192.0,
+     "4": 24.1
+    }
+   },
+   "synthE": {
+    "m5": 92.29,
+    "strict": 198.59,
+    "premature": 15,
+    "missed": 81,
+    "by_class": {
+     "1": 133.9,
+     "2": 39.5,
+     "3": 169.3,
+     "4": 26.4
+    }
+   },
+   "pooled_weighted": 90.6,
+   "strict_weighted": 176.47
+  },
+  "paired_DT1_minus_PS40": [
+   -11.31,
+   [
+    -14.84,
+    -8.04
+   ]
+  ],
+  "per_set_DT1_minus_PS40": {
+   "synthB": -9.4,
+   "synthD": -15.84,
+   "synthE": -9.99
+  },
+  "DT1_minus_PS40_without_top2_savings": -10.22
+ },
+ "obs": {
+  "Fusion": {
+   "obsDev": {
+    "healthy_alarms": 14,
+    "by_scenario": {
+     "S1": 1,
+     "S2": 11,
+     "S3": 2
+    },
+    "degraded_detected": 75,
+    "n_degraded": 120
+   },
+   "obsE": {
+    "healthy_alarms": 8,
+    "by_scenario": {
+     "S1": 0,
+     "S2": 6,
+     "S3": 2
+    },
+    "degraded_detected": 81,
+    "n_degraded": 120
+   },
+   "obsTrain": {
+    "healthy_alarms": 9,
+    "by_scenario": {
+     "S1": 0,
+     "S2": 8,
+     "S3": 1
+    },
+    "degraded_detected": 136,
+    "n_degraded": 180
+   },
+   "healthy_total": 31
+  },
+  "PS40": {
+   "obsDev": {
+    "healthy_alarms": 14,
+    "by_scenario": {
+     "S1": 1,
+     "S2": 11,
+     "S3": 2
+    },
+    "degraded_detected": 76,
+    "n_degraded": 120
+   },
+   "obsE": {
+    "healthy_alarms": 10,
+    "by_scenario": {
+     "S1": 0,
+     "S2": 7,
+     "S3": 3
+    },
+    "degraded_detected": 85,
+    "n_degraded": 120
+   },
+   "obsTrain": {
+    "healthy_alarms": 8,
+    "by_scenario": {
+     "S1": 2,
+     "S2": 5,
+     "S3": 1
+    },
+    "degraded_detected": 139,
+    "n_degraded": 180
+   },
+   "healthy_total": 32
+  },
+  "DT1": {
+   "obsDev": {
+    "healthy_alarms": 14,
+    "by_scenario": {
+     "S1": 1,
+     "S2": 11,
+     "S3": 2
+    },
+    "degraded_detected": 79,
+    "n_degraded": 120
+   },
+   "obsE": {
+    "healthy_alarms": 10,
+    "by_scenario": {
+     "S1": 0,
+     "S2": 7,
+     "S3": 3
+    },
+    "degraded_detected": 88,
+    "n_degraded": 120
+   },
+   "obsTrain": {
+    "healthy_alarms": 8,
+    "by_scenario": {
+     "S1": 2,
+     "S2": 5,
+     "S3": 1
+    },
+    "degraded_detected": 141,
+    "n_degraded": 180
+   },
+   "healthy_total": 32
+  }
+ },
+ "decision": {
+  "cv_ci_upper_lt_0": true,
+  "synth_pooled_le_PS40_minus_2": true,
+  "obs_healthy_le_PS40_plus_3": true,
+  "strict_le_PS40_plus_10": true,
+  "cv_gain_without_top2_le_0": true,
+  "replaces_PS40": true
+ }
+}
