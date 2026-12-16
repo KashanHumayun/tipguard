@@ -1,0 +1,67 @@
+{
+ "stage": 5,
+ "frozen": "2026-12-14, before any Stage 5 candidate score was computed on any scan. Only fit-only null statistics of the local contrasts (clean rows: median, MAD, tails) were inspected beforehand, to check that robust scales are non-zero.",
+ "protocol": {
+  "folds": "the five grouped Stage 3 folds (reports/stage3_training.json standard.fold_of), asserted equal",
+  "training_data": "100 fitting scans only; calibration and official validation never read",
+  "oof": "every statistic, norm, template and tree refitted inside each fold; held-out fold scored",
+  "threshold": "official rule (evaluation.metrics.calibrate_threshold, 5 %) on the OOF peaks of the 20 fitting-clean scans",
+  "dev": "evaluated once, after the OOF analysis and selection; configurations not changed afterwards"
+ },
+ "candidates": {
+  "changeonly": {
+   "description": "A: change-only GBDT. Stage 3 GBDT A (standard) unchanged except for the feature subset.",
+   "params": {"learning_rate": 0.05, "max_iter": 150, "max_leaf_nodes": 8, "max_depth": 3,
+              "min_samples_leaf": 500, "l2_regularization": 1.0, "max_features": 1.0, "max_bins": 255},
+   "persistence_rows": 1,
+   "weights": "spm.supervised.row_weights, unchanged",
+   "removed": {
+    "*__lvl32 (21)": "median of the raw per-row value over the last 32 rows: absolute surface level",
+    "radius_missing32": "share of recent rows in which no apex radius can be certified: an absolute property of how sharp the surface's own convex features are, not referenced to the scan start",
+    "ghost_peak96": "height of the highest local maximum of the recent 2-D autocorrelation C_96 itself, not of C_96 - C_ref: absolute periodicity of the surface"
+   },
+   "retained": {
+    "*__d8, *__d32, *__d96 (63)": "(median of recent window - reference median) / reference spread: signed change against rows 0-95 of the same scan",
+    "*__persist96 (21)": "balance of recent rows above / below +-2 reference spreads: signed change",
+    "ghost_excess32, ghost_excess96": "max over lags of C_W - C_ref: newly appeared autocorrelation",
+    "ghost_lag96": "lag of the maximum of C_96 - C_ref: where the new correlation appeared",
+    "pitch_is_5nm": "permitted pitch conditioning"
+   },
+   "residual_appearance_paths_not_removed": [
+    "change features are divided by the reference spread of the same scan, so their scale depends on how variable the scan's first 96 rows were",
+    "missing values are routed by the trees: radius changes are missing when the surface lets no radius be certified, band_fine changes are missing at 5 nm/px",
+    "ghost_lag96 is the location of a noisy maximum when nothing has changed, and that location depends on the surface's own correlation structure"
+   ]
+  },
+  "local": {
+   "description": "B: local multiscale change detector. Recent window against the immediately preceding window; bounded memory.",
+   "channels": [["app_log_radius", "radius", "rise_only"], ["rough", "morphology", "two_sided"],
+                ["curv10_peak", "morphology", "two_sided"], ["band_high", "spectral", "two_sided"],
+                ["acf_len", "spectral", "two_sided"], ["tr_decorr", "trace_retrace", "two_sided"]],
+   "ghost": "excluded: ghost_excess32/96 are maxima of C_W - C_ref against the fixed rows 0-95; a difference of two such maxima is not a local comparison, and the definition may not be changed",
+   "windows_rows": [16, 64],
+   "contrast": "d_W(t) = median(x[t-W+1..t]) - median(x[t-2W+1..t-W]), finite values only; missing unless each window holds at least 25 % finite values (4 or 16)",
+   "normalisation": "z = asinh((d - c_W,j(pitch)) / s_W,j(pitch)); c, s = median and max(1.4826 MAD, 1e-3) of d on clean fitting rows (96 <= t < onset) pooled per pitch",
+   "evidence": "radius max(z, 0); others |z|",
+   "aggregation": "per window: mean over the available channels of each family; mean of the two largest family values; divided by its 95th percentile on clean fitting rows (per pitch and window); combined x(t) = max over available windows, 0 if none",
+   "persistence": "score(t) = mean of x over the last 8 rows after warm-up (bounded memory: nothing older than 2 x 64 + 8 rows affects the score)",
+   "output": "p_deg = score / (1 + score), a monotone transform, not a probability; rows 0-95 return clean (unchanged warm-up protocol)",
+   "classes": "fit-only templates: mean signed vector (2 windows x 6 channels, z with missing = 0) over rows onset .. onset+127 of damaged fitting scans per class and pitch; at each row the signed vector of the highest score so far is kept; class weights softmax(4 cos(vector, template)); probabilities (1 - p_deg, p_deg * weights)"
+  }
+ },
+ "selection": {
+  "existing_comparators": ["cusum_oof", "gbdt_A", "gbdt_B", "bayes_B"],
+  "operating_points": "k = 0, 1, 2 of the 20 fitting-clean scans allowed to alarm; tau_k just above the (k+1)-th highest OOF clean peak; k = 1 is the official 5 % rule",
+  "primary": "OOF mean penalised latency at k = 1",
+  "best_existing": "the comparator with the lowest OOF latency at k = 1",
+  "meaningful_improvement": [
+   "latency at k = 1 at least 20 rows lower than best_existing",
+   "latency at k = 0 and at k = 2 not higher than best_existing at the same k",
+   "premature alarms at k = 1 at most 5 more than best_existing"
+  ],
+  "strength": "recommendation is 'strong' if the paired source-group bootstrap 95 % interval (candidate minus best_existing, k = 1) lies below 0, otherwise 'tentative'",
+  "outcome": "a candidate meeting all three conditions may proceed to final calibration; if both do, the lower k = 1 latency; if neither does, existing models are retained",
+  "streamed_candidate": "the candidate with the lower OOF latency at k = 1 is run through the official streaming harness whatever the outcome",
+  "hypothesis_tests_not_selection": {"changeonly": "against GBDT A, same threshold rule", "local": "against CUSUM refitted out of fold"}
+ }
+}

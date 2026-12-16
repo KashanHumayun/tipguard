@@ -1,0 +1,128 @@
+{
+ "stage": 6,
+ "frozen": "2026-12-14, before any calibration scan was streamed",
+ "note": "methodology frozen: no feature, model parameter, fusion weight, smoothing or BO setting may change",
+ "feature_config_hash": "c145ccdc81a79d4c28028892b0b137a89b0ba1bc3ef97d0b0a385dcbd55f3145",
+ "interpreter": "$ROOT/upstream/.afm-runtime/afm-challenge-310/bin/python",
+ "detectors": {
+  "null": {
+   "label": "NullDetector",
+   "spec": "evaluation.reference_detectors:NullDetector",
+   "role": "reference",
+   "files": []
+  },
+  "baseline": {
+   "label": "Official morphological baseline",
+   "spec": "evaluation.baseline:BaselineDetector",
+   "role": "reference",
+   "files": [
+    "upstream/code/evaluation/baseline.py"
+   ]
+  },
+  "cusum": {
+   "label": "CUSUM (Stage 2)",
+   "spec": "spm.detector:StatisticalDetector",
+   "role": "comparator",
+   "files": [
+    "configs/detector.json"
+   ]
+  },
+  "gbdt_A": {
+   "label": "GBDT A (Stage 3 standard)",
+   "spec": "spm.frozen:StandardGBDTDetector",
+   "role": "comparator",
+   "files": [
+    "configs/stage3_standard.json",
+    "models/stage3_standard.npz"
+   ]
+  },
+  "gbdt_B": {
+   "label": "GBDT B (Stage 3 regularised)",
+   "spec": "spm.supervised:SupervisedDetector",
+   "role": "comparator",
+   "files": [
+    "configs/supervised.json",
+    "models/stage3_regularised.npz"
+   ]
+  },
+  "changeonly": {
+   "label": "Change-only GBDT (fallback)",
+   "spec": "spm.changeonly:ChangeOnlyDetector",
+   "role": "fallback",
+   "files": [
+    "configs/stage5_changeonly.json",
+    "models/stage5_changeonly.npz"
+   ]
+  },
+  "bayes_B": {
+   "label": "Bayesian filter B",
+   "spec": "spm.bayes:BayesDetector",
+   "role": "comparator",
+   "files": [
+    "configs/bayes.json"
+   ]
+  },
+  "policy": {
+   "label": "Decision-aware BO policy (primary)",
+   "spec": "spm.fusion:FusionDetector",
+   "role": "primary",
+   "files": [
+    "configs/stage5b_policy.json",
+    "configs/stage5b_spec.json",
+    "configs/detector_cusum.json",
+    "configs/stage3_standard.json",
+    "models/stage3_standard.npz",
+    "configs/stage5_changeonly.json",
+    "models/stage5_changeonly.npz"
+   ]
+  }
+ },
+ "primary": "policy",
+ "fallback": "changeonly",
+ "provisional_thresholds": {
+  "null": 1.0,
+  "baseline": 0.5000257179162494,
+  "cusum": 0.7863875873491127,
+  "gbdt_A": 0.9027878776903482,
+  "gbdt_B": 0.8409421547469154,
+  "changeonly": 0.860463669988805,
+  "bayes_B": 0.9996248904436478,
+  "policy": 0.1830639662283194,
+  "cusum_stage2_in_sample": 0.7217139088384728
+ },
+ "provisional_rule": "official 5 % rule on the 20 fitting-clean OOF peaks (k = 1 of 20); baseline: as used in Stages 2-5",
+ "sha256": {
+  "FEATURES.md": "94f78caa5de8c958a116222508178bad11e86110006e93a25ace59bd1c986d8f",
+  "configs/bayes.json": "b0c4eab55644e6204924ab7544021f4192a7c5311f66887bfdc2f739de21c8ea",
+  "configs/detector.json": "2842d186bf2cc10896b53dd41e9a3f7320eb9b7740c5ff45db8185096d2df12f",
+  "configs/detector_cusum.json": "0eea65c7cbfb9b05aaae559bb5ce6326403f0d117515ad2cdd86fd31b7a1d46b",
+  "configs/stage3_standard.json": "3e8c63593aed8edb2500b64123722243adcdee7d4e7e58b76c17e9e14c991110",
+  "configs/stage5_changeonly.json": "fa1f0aa3bd22f9226e6e799f4ce75ecef29f404d015ba8afbf090ec06b2693c2",
+  "configs/stage5b_policy.json": "cee2a5eb0ac81683ad8496c8ca72ed2a1ef82d26cc68c5f55fc3414d4fec41dc",
+  "configs/stage5b_spec.json": "5349ce8a396ff3839a5b5b2af2f8dae0c5a0c80ad6fbd2147f474bf14d3f84da",
+  "configs/supervised.json": "3b694dfab32285ffb156404cd7960abbf97faf24c397e5cf60709c57b07fa646",
+  "models/stage3_regularised.npz": "2b3f68a9c7dc1fb1368a02edfcc17d22d52a799ddc4afe623275513e242f002c",
+  "models/stage3_standard.npz": "d37884221617135dee1e21135ac10dea13c3237d8544d287c08a4968cd433df1",
+  "models/stage5_changeonly.npz": "27180823e22f02a81b0ee3eb31586ce87654a49c03a95aad8bf942c4c4f36ad5",
+  "spm/__init__.py": "d268845e944598f00aad09187757036ff31ba453876d636c3345657805dd6b82",
+  "spm/bayes.py": "2aa32e28e0274725c3accff801638619cc5bca342325675a4837c38d7e99e463",
+  "spm/bayes_fit.py": "c21e8cb878f08b5b5de579bfd7f99a57ed28da97d451c82325f96a398349ff4f",
+  "spm/changeonly.py": "0b148a089933fb2e4cf361b5b222204cdc3a71c9f97268887093b83e7082dd18",
+  "spm/data.py": "3a934b69b68be6d2d20d1cf861e111bda40839b7244ba8bc6a28efc6de37fcab",
+  "spm/detector.py": "cccb9277340d2264e99c046d1824c3fbe442530e2d5326654b9b76e1eee6d102",
+  "spm/features.py": "3deb26eb486208daf57387c5ee7def83afb4c2de8d73f88863255f36963d5ad6",
+  "spm/frozen.py": "3914dcf0f1b7e8ceeb841b852c5b9c96cf19f5555aa3c83cdcc2048cd2a584cf",
+  "spm/fusion.py": "65eba86db69151bee1cf386ee8fb2b93892d8870e13f9df7fd7167c5437ac1ba",
+  "spm/local.py": "60ee4d2a082dae6a2774fdcc5d5c62b6f0f4883e4b983af22ba5e4bae132113c",
+  "spm/local_fit.py": "e40640ed8126592cb891c017c276ae56c7f3553072e5250923ca11c9e4131ff1",
+  "spm/stage2.py": "601cbaeceb496aafe2fffe48839063ade6700e3643d5bfad65ca26cbdbf74924",
+  "spm/supervised.py": "c3d386edfe824be00b5ba4d30ca413598ba0914c8b0f89477d55fcc6b9aff994",
+  "upstream/code/evaluation/baseline.py": "342ab3889013d4bc4ba8379f3b4509cd2ea1c2413d02fa87bf74fa68519c72df",
+  "upstream/code/evaluation/gated_run.py": "6632583adabe34966671bfef4bbbfddc79dc45b8bc0dea6739d803e9081b6acc",
+  "upstream/code/evaluation/harness.py": "115a2993bad49c05eb57aaf435db5b794e180ec06aceb3e9b61be0fdc3b98fd8",
+  "upstream/code/evaluation/metrics.py": "bb95fe99ef8d21ea60a05eafca33675711d0c14e10fd07bf332067f4e430f89e",
+  "upstream/code/evaluation/reference_detectors.py": "b1018fc8aac5f7e68747e0673411c04c956b86f28aea1a7864f4641359b50859",
+  "upstream/code/evaluation/row_container.py": "e147cec1fcd568542cb49e9797d0b7fd0cb5e47a44bbee11486c4c994523dcd1",
+  "upstream/code/evaluation/score.py": "7babff72ec52d75ce0bd1c0c45339834522d3789e2a9e261c3cf0fba50f59585"
+ }
+}

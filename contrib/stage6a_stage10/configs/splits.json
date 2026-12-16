@@ -1,0 +1,433 @@
+{
+ "seed": 20261214,
+ "train_label_manifest_sha256": "5392c335d3dc448558e508753b10a614d1b796a057f7c777fd2bb8d598582cc2",
+ "method": "Return {scan_id: split}. Deterministic in (entries, seed).\n\n    1. Multi-scan groups go, largest first, to the split furthest below its\n       2/3, 1/6, 1/6 share of that sample source.\n    2. Single scans fill the remaining places of each (class, pitch) stratum by\n       systematic sampling along a category-sorted, randomly tie-broken list.\n    ",
+ "grouping": "afMLevel by study; SimuScan by category and variant index across pitch; analytic by surface seed",
+ "splits": {
+  "fit": [
+   "scan_train_000",
+   "scan_train_001",
+   "scan_train_002",
+   "scan_train_003",
+   "scan_train_004",
+   "scan_train_005",
+   "scan_train_006",
+   "scan_train_007",
+   "scan_train_008",
+   "scan_train_009",
+   "scan_train_010",
+   "scan_train_011",
+   "scan_train_012",
+   "scan_train_016",
+   "scan_train_017",
+   "scan_train_018",
+   "scan_train_019",
+   "scan_train_020",
+   "scan_train_022",
+   "scan_train_023",
+   "scan_train_024",
+   "scan_train_025",
+   "scan_train_027",
+   "scan_train_028",
+   "scan_train_029",
+   "scan_train_033",
+   "scan_train_035",
+   "scan_train_036",
+   "scan_train_037",
+   "scan_train_038",
+   "scan_train_043",
+   "scan_train_044",
+   "scan_train_046",
+   "scan_train_047",
+   "scan_train_048",
+   "scan_train_051",
+   "scan_train_052",
+   "scan_train_054",
+   "scan_train_056",
+   "scan_train_058",
+   "scan_train_061",
+   "scan_train_063",
+   "scan_train_065",
+   "scan_train_066",
+   "scan_train_069",
+   "scan_train_070",
+   "scan_train_071",
+   "scan_train_072",
+   "scan_train_075",
+   "scan_train_076",
+   "scan_train_078",
+   "scan_train_079",
+   "scan_train_081",
+   "scan_train_083",
+   "scan_train_084",
+   "scan_train_086",
+   "scan_train_089",
+   "scan_train_090",
+   "scan_train_092",
+   "scan_train_094",
+   "scan_train_095",
+   "scan_train_096",
+   "scan_train_098",
+   "scan_train_099",
+   "scan_train_100",
+   "scan_train_101",
+   "scan_train_102",
+   "scan_train_103",
+   "scan_train_104",
+   "scan_train_105",
+   "scan_train_106",
+   "scan_train_108",
+   "scan_train_110",
+   "scan_train_114",
+   "scan_train_117",
+   "scan_train_118",
+   "scan_train_121",
+   "scan_train_122",
+   "scan_train_123",
+   "scan_train_124",
+   "scan_train_125",
+   "scan_train_126",
+   "scan_train_128",
+   "scan_train_129",
+   "scan_train_130",
+   "scan_train_131",
+   "scan_train_133",
+   "scan_train_134",
+   "scan_train_135",
+   "scan_train_136",
+   "scan_train_137",
+   "scan_train_138",
+   "scan_train_139",
+   "scan_train_140",
+   "scan_train_141",
+   "scan_train_143",
+   "scan_train_144",
+   "scan_train_145",
+   "scan_train_147",
+   "scan_train_148"
+  ],
+  "dev": [
+   "scan_train_013",
+   "scan_train_014",
+   "scan_train_015",
+   "scan_train_021",
+   "scan_train_026",
+   "scan_train_030",
+   "scan_train_039",
+   "scan_train_040",
+   "scan_train_042",
+   "scan_train_057",
+   "scan_train_060",
+   "scan_train_068",
+   "scan_train_077",
+   "scan_train_082",
+   "scan_train_087",
+   "scan_train_091",
+   "scan_train_107",
+   "scan_train_109",
+   "scan_train_111",
+   "scan_train_112",
+   "scan_train_115",
+   "scan_train_119",
+   "scan_train_120",
+   "scan_train_132",
+   "scan_train_142"
+  ],
+  "cal": [
+   "scan_train_031",
+   "scan_train_032",
+   "scan_train_034",
+   "scan_train_041",
+   "scan_train_045",
+   "scan_train_049",
+   "scan_train_050",
+   "scan_train_053",
+   "scan_train_055",
+   "scan_train_059",
+   "scan_train_062",
+   "scan_train_064",
+   "scan_train_067",
+   "scan_train_073",
+   "scan_train_074",
+   "scan_train_080",
+   "scan_train_085",
+   "scan_train_088",
+   "scan_train_093",
+   "scan_train_097",
+   "scan_train_113",
+   "scan_train_116",
+   "scan_train_127",
+   "scan_train_146",
+   "scan_train_149"
+  ]
+ },
+ "distributions": {
+  "fit": {
+   "n": 100,
+   "class": {
+    "abrupt_fracture": 20,
+    "clean": 20,
+    "debris_pickup": 20,
+    "double_tip": 20,
+    "gradual_blunting": 20
+   },
+   "pitch_nm": {
+    "1.0": 50,
+    "5.0": 50
+   },
+   "class_x_pitch": {
+    "0@1nm": 10,
+    "0@5nm": 10,
+    "1@1nm": 10,
+    "1@5nm": 10,
+    "2@1nm": 10,
+    "2@5nm": 10,
+    "3@1nm": 10,
+    "3@5nm": 10,
+    "4@1nm": 10,
+    "4@5nm": 10
+   },
+   "source": {
+    "SimuScan": 6,
+    "afMLevel": 10,
+    "analytic": 84
+   },
+   "category": {
+    "DNA_supercoiling": 10,
+    "bacteria": 14,
+    "beads": 14,
+    "circular_fibers": 16,
+    "dna": 2,
+    "geometric": 2,
+    "grating": 16,
+    "linear_fibers": 12,
+    "pores": 14
+   },
+   "onset_range": [
+    132,
+    921
+   ],
+   "onset_median": 537.5
+  },
+  "dev": {
+   "n": 25,
+   "class": {
+    "abrupt_fracture": 5,
+    "clean": 5,
+    "debris_pickup": 5,
+    "double_tip": 5,
+    "gradual_blunting": 5
+   },
+   "pitch_nm": {
+    "1.0": 13,
+    "5.0": 12
+   },
+   "class_x_pitch": {
+    "0@1nm": 3,
+    "0@5nm": 2,
+    "1@1nm": 2,
+    "1@5nm": 3,
+    "2@1nm": 3,
+    "2@5nm": 2,
+    "3@1nm": 2,
+    "3@5nm": 3,
+    "4@1nm": 3,
+    "4@5nm": 2
+   },
+   "source": {
+    "SimuScan": 2,
+    "analytic": 23
+   },
+   "category": {
+    "bacteria": 5,
+    "beads": 2,
+    "circular_fibers": 3,
+    "grating": 6,
+    "linear_fibers": 3,
+    "mixed": 2,
+    "pores": 4
+   },
+   "onset_range": [
+    108,
+    840
+   ],
+   "onset_median": 419.5
+  },
+  "cal": {
+   "n": 25,
+   "class": {
+    "abrupt_fracture": 5,
+    "clean": 5,
+    "debris_pickup": 5,
+    "double_tip": 5,
+    "gradual_blunting": 5
+   },
+   "pitch_nm": {
+    "1.0": 12,
+    "5.0": 13
+   },
+   "class_x_pitch": {
+    "0@1nm": 2,
+    "0@5nm": 3,
+    "1@1nm": 3,
+    "1@5nm": 2,
+    "2@1nm": 2,
+    "2@5nm": 3,
+    "3@1nm": 3,
+    "3@5nm": 2,
+    "4@1nm": 2,
+    "4@5nm": 3
+   },
+   "source": {
+    "analytic": 25
+   },
+   "category": {
+    "bacteria": 1,
+    "beads": 8,
+    "circular_fibers": 3,
+    "grating": 2,
+    "linear_fibers": 5,
+    "pores": 6
+   },
+   "onset_range": [
+    127,
+    921
+   ],
+   "onset_median": 671.5
+  }
+ },
+ "provenance": {
+  "groups_spanning_splits": [],
+  "shared_between_internal_splits": {
+   "surface_sha256": 0,
+   "surface_seed": 0,
+   "scan_seed": 0,
+   "tip_seed": 0,
+   "raw_source_sha256": 0,
+   "afmlevel_upstream_id": 0,
+   "simuscan_image_sha256": 0,
+   "group": 0
+  },
+  "shared_between_train_and_val": {
+   "surface_sha256": 0,
+   "surface_seed": 0,
+   "scan_seed": 0,
+   "tip_seed": 0,
+   "raw_source_sha256": 0,
+   "afmlevel_upstream_id": 0,
+   "simuscan_image_sha256": 0,
+   "group": 0
+  },
+  "multi_scan_groups": {
+   "SimuScan:bacteria:00": {
+    "n": 2,
+    "split": "fit"
+   },
+   "SimuScan:dna:00": {
+    "n": 2,
+    "split": "fit"
+   },
+   "SimuScan:geometric:00": {
+    "n": 2,
+    "split": "fit"
+   },
+   "SimuScan:mixed:00": {
+    "n": 2,
+    "split": "dev"
+   },
+   "afMLevel:DNA_supercoiling": {
+    "n": 10,
+    "split": "fit"
+   }
+  }
+ },
+ "afmlevel_field_of_view_check": {
+  "afMLevel": {
+   "n_pairs": 45,
+   "median_peak": 0.08284312083124667,
+   "max_peak": 0.20418111859544724,
+   "highest_pairs": [
+    [
+     "scan_train_005|scan_train_011",
+     0.20418111859544724
+    ],
+    [
+     "scan_train_000|scan_train_005",
+     0.18438572245861207
+    ],
+    [
+     "scan_train_005|scan_train_017",
+     0.16810374014390017
+    ]
+   ]
+  },
+  "analytic_null": {
+   "n_pairs": 45,
+   "median_peak": 0.04484562892006199,
+   "max_peak": 0.1264527028027279,
+   "highest_pairs": [
+    [
+     "scan_train_078|scan_train_130",
+     0.1264527028027279
+    ],
+    [
+     "scan_train_090|scan_train_130",
+     0.12525541610852456
+    ],
+    [
+     "scan_train_078|scan_train_090",
+     0.11642479223039688
+    ]
+   ]
+  }
+ },
+ "onset_convention": {
+  "first_changed_row_minus_onset": {
+   "debris_pickup": {
+    "0": 30
+   },
+   "double_tip": {
+    "0": 30
+   },
+   "abrupt_fracture": {
+    "0": 30
+   },
+   "gradual_blunting": {
+    "1": 30
+   }
+  },
+  "first_observable_row_minus_onset": {
+   "debris_pickup": {
+    "n": 30,
+    "min": 0,
+    "median": 0.0,
+    "max": 0
+   },
+   "double_tip": {
+    "n": 26,
+    "min": 0,
+    "median": 0.0,
+    "max": 76
+   },
+   "abrupt_fracture": {
+    "n": 30,
+    "min": 0,
+    "median": 0.0,
+    "max": 38
+   },
+   "gradual_blunting": {
+    "n": 30,
+    "min": 1,
+    "median": 7.0,
+    "max": 141
+   }
+  },
+  "never_observable": {
+   "gradual_blunting": 0,
+   "abrupt_fracture": 0,
+   "double_tip": 4,
+   "debris_pickup": 0
+  }
+ },
+ "official_validation": "excluded from all splits and from feature development"
+}

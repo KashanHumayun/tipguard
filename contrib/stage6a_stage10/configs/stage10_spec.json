@@ -1,0 +1,23 @@
+{
+ "stage": 10,
+ "frozen": "written before any Stage 10 simulation, training or evaluation",
+ "goal": "raise five-class macro-F1 by changing class_probs[1:] on the last row only; p_deg, thresholds, latency and FAR unchanged",
+ "detector": {"spec": "spm.geometric:GeometricFusionDetector (Stage 6A), unchanged", "tau_deployed": 0.251134925586616, "tau_oof": 0.1830639662283194},
+ "change_point_candidates": ["first_alarm", "shift_free", "shift_bounded", "geo_shift_free", "geo_shift_bounded"],
+ "change_point_definition": "evidence e(t)=clip(logit p_deg,-8,8), rows 96..end; shift = argmax over k of sqrt(n1*n2/(n1+n2))*(mean e[k:] - mean e[96:k]), bounded: k <= first alarm; geo: first row with G > 2 nm overrides",
+ "change_point_rule": "smallest median |k - onset| over triggered degraded SELECTION scans; tie: smaller mean",
+ "arm2_window_candidates": [64, 256, 1024],
+ "arm2_definition": "argmax of the existing conditional class mix averaged over rows [k, k+W)",
+ "arm3_candidates": ["lr_desc", "lr_desc_mix", "hgb_desc", "hgb_desc_mix"],
+ "lr": {"C": 1.0, "class_weight": "balanced", "max_iter": 5000},
+ "hgb": {"max_depth": 3, "learning_rate": 0.05, "max_iter": 200, "min_samples_leaf": 20, "class_weight": "balanced"},
+ "selection_rule": "arm 2 window and arm 3 model: highest five-class macro-F1 on SELECTION scans at the chosen change point; ties: earlier in the candidate list",
+ "portable_variant": "best of lr_desc / hgb_desc (no detector class probabilities as input), reported for later TipGuard integration",
+ "attribution_diagnostic": "the selected arm 3 model retrained and applied with k = first alarm",
+ "synthetic": {"families": 6, "pitches": [1.0, 5.0], "entropy": 6202612150010, "surfaces_per_cell": {"train": 30, "selection": 8, "audit": 10},
+   "scans_per_surface": {"train": "4 degradation classes", "selection": "clean + 4", "audit": "clean + 4"},
+   "schedules": "official sample_tip_schedule; confounders and line rate from the official samplers",
+   "grouping": "splits use disjoint surfaces; all scans of a surface stay in one split"},
+ "adoption_rule": "adopt the selected arm 3 only if on AUDIT its macro-F1 exceeds the existing classification by >= 0.03 and the 95 % surface-grouped bootstrap interval of the difference is above 0",
+ "official": "fit (OOF base streams, tau_oof) and dev (deployed streams, tau_deployed), once, after freezing; secondary development benchmark, not used for any choice. Calibration split, validation and hidden test are not read."
+}

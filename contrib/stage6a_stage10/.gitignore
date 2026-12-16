@@ -1,0 +1,7 @@
+# the repository ignores *.npz; these are trained models and small test references
+!models/*.npz
+!tests/golden/*.npz
+!reports/figures/*.png
+# symlink to the official package and regenerated data
+upstream
+runs/

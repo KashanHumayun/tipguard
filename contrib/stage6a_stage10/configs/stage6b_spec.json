@@ -1,0 +1,51 @@
+{
+ "stage": "6B",
+ "frozen": "2026-12-14, before any fresh simulation was generated and before any policy was evaluated under the new objective",
+ "fixed": {
+  "parameterisation": "Stage 5B fusion (spm.fusion): weights (w_A, w_C, w_U) on the simplex over GBDT A, change-only GBDT, CUSUM; EWMA half-life h in [0, 32]; base detectors, centres, clip 4, warm-up 96 unchanged",
+  "geometric_alarm": "Stage 6A rule unchanged (margin 2 nm, score 0.999, cot 15 deg), applied to every policy evaluated",
+  "base_models": "not retrained; OOF predictions for fitting scans, full-fit models for dev and simulated scans"
+ },
+ "objective": {
+  "J_k": "official mean penalised latency of the degraded fitting scans (OOF, + geometric alarm) at the threshold letting exactly k fitting-clean OOF peaks alarm: tau_k = nextafter(k-th highest clean peak)",
+  "R": "0.25 * (J0 + J1) + 0.5 * max(J0, J1)",
+  "constraint": "r(theta) <= 0.05, r = share of the 120 optimisation-bank simulated clean scans whose peak (policy + geometric) reaches tau_1 of the same policy (tau_1 = the official 5 % rule on the 20 fitting-clean OOF peaks)",
+  "acquisition_objective": "F = R + 1024 * max(0, r - 0.05); the GP models F; EI improves on the lowest evaluated F",
+  "incumbent": "lowest R among evaluated feasible policies; ties: lower max(J0, J1), fewer premature at tau_1, earlier evaluation. If none is feasible: failure, Stage 6A retained"
+ },
+ "optimisers": {
+  "risk_aware_bo": "existing Stage 5B GP (Matern 5/2 ARD + white noise, normalise_y, 8 restarts, seed 20261214) and EI over the existing fixed candidate pool; budget 32 = 3 anchors (pure GBDT A, change-only, CUSUM at h = 0) + 8 scrambled Sobol (seed 20261214) + 21 EI, exactly the Stage 5B design",
+  "sobol": "equal budget: the first 32 points of the same scrambled Sobol sequence (seed 20261214; its first 8 equal the BO's Sobol points), same F, same incumbent rule"
+ },
+ "comparators": {
+  "stage6a": "frozen Stage 5B policy + geometric alarm",
+  "fixed_60_40": "w = (0, 0.6, 0.4), h = 31.864624440670013 (Stage 5B half-life), + geometric alarm",
+  "risk_aware_bo": "incumbent of the risk-aware BO",
+  "sobol": "incumbent of the equal-budget Sobol search"
+ },
+ "simulation": {
+  "simulator": "official upstream/code/simulator (generate_surface, simulate_scan) unchanged; correctness checked by bit-exact regeneration of the analytic clean fit/dev scans from their manifest metadata",
+  "clean_only": "nominal tip (TipState()) on every line, scan angle 0, no tip change",
+  "banks": {"optimisation": 120, "audit": 120},
+  "design_per_bank": "6 surface families (beads, linear_fibers, circular_fibers, pores, bacteria, grating) x 2 pitches (1, 5 nm/px) x 10 scans",
+  "confounders": "Latin hypercube over the official sample_confounders ranges (drift/line +-0.005, settle +-3 nm, settle lines 30-300, tilt x/y +-2, bow x +-3, bow y +-1, line noise 0.03-0.3, sensor noise 0.02-0.15, parachute 2-8); line rate: 1 Hz at 5 nm, Latin hypercube 1.5-2.5 Hz at 1 nm (official rule)",
+  "seeds": "numpy SeedSequence(entropy 6206121420261214), spawn key 0 = optimisation bank, 1 = audit bank; each scan draws independent surface, noise and design seeds; checked for collisions with every fit/dev manifest seed and surface hash, and for unique surfaces across both banks",
+  "audit_bank": "generated and scored once, after all four comparators are frozen; never used for selection"
+ },
+ "evaluation": {
+  "oof": "100 fitting scans: J0, J1, R, valid/premature/missed, clean false alarms, macro-F1",
+  "nested": "grouped 5-fold nested evaluation: for each outer fold, both searches are rerun with J_k, tau_1 and r computed on the other four folds (16 clean, 64 degraded), the incumbent is applied to the held-out fold with the inner thresholds; fixed comparators transferred the same way. Disclosed residual optimism: base models, centres and the candidate pool were built on all 100 fitting scans",
+  "dev": "25 dev scans (already examined; not independent), OOF thresholds tau_0 and tau_1, evaluated once after freezing",
+  "audit": "simulated clean FAR at tau_0 and tau_1, with Wilson 95 % intervals"
+ },
+ "adoption_rule": {
+  "risk_aware_bo_replaces_stage6a_only_if": [
+   "a feasible incumbent exists",
+   "its audit-bank FAR at tau_1 is <= 0.05",
+   "its nested outer-fold R is lower than that of Stage 6A transferred the same way",
+   "on dev it adds no clean false alarm and no premature alarm relative to Stage 6A at tau_1"
+  ],
+  "otherwise": "retain Stage 6A (BO + geometric) as primary; change-only GBDT remains the fallback"
+ },
+ "not_done": "no change to the 2 nm margin; no counterfactual training augmentation; no reserved-calibration outcome used; no official validation or hidden-test data accessed"
+}

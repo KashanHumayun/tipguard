@@ -1,0 +1,34 @@
+{
+ "stage": "6A",
+ "frozen": "2026-12-14, before G was computed on any scan. Inspected beforehand: the official simulator source (tips.py, twin.py) and the generation metadata of the fit/dev label manifests (nominal tip, scan angle, damage parameters, confounder ranges)",
+ "base_detector": "frozen Stage 5B policy, spm.fusion:FusionDetector, configs/stage5b_policy.json (unchanged: models, features, weights, half-life, BO settings)",
+ "statistic": {
+  "definition": "G(t) = max over columns x of min(H_trace(t, x) - H_trace(t-1, x), H_retrace(t, x) - H_retrace(t-1, x)) - pitch * cot(15 deg)",
+  "units": "nm; pitch = scan_info pixel_size_nm (nm/px); rows position-aligned as delivered by the official reader",
+  "half_angle_deg": 15.0,
+  "first_row": "G(0) undefined (no alarm); G is evaluated for every row t >= 1, including warm-up rows, exactly as the reviewer's rule states",
+  "missing_values": "non-finite differences are ignored; a row without any finite column gives no alarm"
+ },
+ "rule": {
+  "margin_nm": 2.0,
+  "alarm_score": 0.999,
+  "p_new": "max(p_BO(t), 0.999) if G(t) > 2 nm, else p_BO(t); not latched",
+  "class_probs": "(1 - p_new, p_new * c_BO(t)), c_BO = conditional damage-class distribution of the BO output at row t (uniform if it has no damage mass); unchanged when the rule does not fire",
+  "margin_fixed": "2 nm is not tuned"
+ },
+ "comparison": {
+  "data": "fit-set OOF predictions of the frozen Stage 5B policy (runs/stage5b/policy/oof) plus G from the raw fit scans; dev evaluated once afterwards with the full-model policy predictions (runs/stage5b/policy/dev)",
+  "operating_points": ["unchanged Stage 5B threshold 0.1830639662283194", "recalibrated: k = 0 and k = 1 of the 20 fitting-clean OOF peaks of each detector (official rule for k = 1)"],
+  "reference_only": "Stage 6 calibrated threshold 0.251134925586616 (the number only; no calibration scan is read)",
+  "metrics": "mean and median penalised latency, clean false alarms, valid / premature / missed, exact-onset detections (predicted onset == true onset), per-class results, macro-F1"
+ },
+ "adoption_rule": {
+  "required": [
+   "the rule fires on none of the 20 fitting-clean scans and on no nominal-tip row (rows before onset) of the degraded fitting scans",
+   "OOF mean penalised latency lower than frozen Stage 5B at the unchanged threshold and at recalibrated k = 0 and k = 1"
+  ],
+  "development_check": "dev evaluated once; any added dev clean false alarm or added premature alarm makes the recommendation 'do not adopt yet'",
+  "otherwise": "keep frozen Stage 5B unchanged"
+ },
+ "not_done": "no tuning of the margin or alarm score, no risk-aware BO, no simulator augmentation; no calibration, validation or hidden-test scan is read"
+}

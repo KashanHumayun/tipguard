@@ -1,0 +1,34 @@
+{
+ "stage": 8,
+ "detectors": {
+  "baseline": "evaluation.baseline:BaselineDetector",
+  "policy": "spm.fusion:FusionDetector",
+  "geometric_6A": "spm.geometric:GeometricFusionDetector",
+  "geometric_alone": "spm.ablation:GeometricAloneDetector",
+  "baseline_G": "spm.ablation:BaselineGeometricDetector",
+  "fixed6040": "spm.ablation:Fixed6040Detector",
+  "fixed6040_G": "spm.ablation:Fixed6040GeometricDetector"
+ },
+ "protocols": {
+  "A": "Stage 6: official rule on the 5 clean calibration scans (0 may alarm)",
+  "B": "official pooled: official rule on 30 train + 10 val clean scans (2 may alarm), score.py calibrate"
+ },
+ "rules": [
+  "no retraining; no weight, half-life or geometric-rule change",
+  "thresholds from clean-scan peaks only (official rule); never from degraded outcomes",
+  "val clean scans are inside protocol B's calibration set, so protocol B FAR on val is in-sample",
+  "Stage 7 results are kept untouched; Stage 8 outputs live under runs/stage8 and reports/stage8_*"
+ ],
+ "sha256": {
+  "spm/ablation.py": "2ec9f80ef0b4dcc61e34704cc472c36905f862f07f117f21adb5e988f03a5f10",
+  "configs/stage8_fixed6040.json": "3baa5be683ae196d32f4cb1dcc809ad44a3c1526b7c0700e543da43be3631957",
+  "spm/geometric.py": "b51aeefa5d316e42fd646d1bbcc2ae085d3c32db77dcd8595f8b06c0cd786ca3",
+  "spm/fusion.py": "65eba86db69151bee1cf386ee8fb2b93892d8870e13f9df7fd7167c5437ac1ba",
+  "configs/stage7_frozen.json": "9c605ba1c9787e063d783ccd2fc9c68d69b35f27a48145b85e8d7a61d15bb08a",
+  "configs/stage6_thresholds.json": "40460584460d24dee328f6e28aacaa05f83fe2e2b742fcf62824a2a011f0c0a8",
+  "reports/stage7_results.json": "19cf83ce25bccb03b4362cb011b5d28a88aa415d6f677f5151ae5f81e47780ef",
+  "reports/stage7_raw.json": "a58c646e901e85c3a9ff757177b2e922c887e8eb576933b0d6a26d4cb0a0751a",
+  "configs/stage6a_geometric.json": "79a457722dcfef15ea8ccafb7a5d78e3e5704429e55d2eefd235075dec6c8b7e",
+  "configs/stage5b_policy.json": "cee2a5eb0ac81683ad8496c8ca72ed2a1ef82d26cc68c5f55fc3414d4fec41dc"
+ }
+}

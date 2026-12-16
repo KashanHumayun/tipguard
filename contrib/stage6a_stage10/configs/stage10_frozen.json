@@ -1,0 +1,12 @@
+{
+ "frozen_before": "any audit scan was simulated and any official scan was read by Stage 10",
+ "sha256": {
+  "configs/stage10_spec.json": "d8d0ba9e941000d4a2e2ad8433305c298048bf2bc4213ea192e9aacba4b8c9b4",
+  "configs/stage10_classifier.json": "53626bac39bdf879777ee6bc3c7ac31e02bb97917b183ad65e036ce7e02a4e0d",
+  "configs/stage10_models.json": "5a9f069dde49d6890c819834eda901a71bdb013dafe81adadac871602ac4a9bc",
+  "spm/classify.py": "1fe99e7da77b797ba601a8ad54a217422587605d1bbc719a26c7c6ef34b0466b",
+  "scripts/stage10_common.py": "a1a8664362ff3e7d53264b2a284f1f3ace6ad5b3dd23554183bc1b350f12d592",
+  "scripts/stage10_generate.py": "8f3d7f809160413c8b8d29278937c78c82fc6695e32dac1058efcfa0d33f4e9a",
+  "scripts/stage10_train.py": "1da452427daafd21e4f46ef554f59bb371333aabb4af09a3d47277d3b9d96649"
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "_note": "Stage 9 protocol. Written after the noise-free derivation check (scripts/stage9_verify_math.py) and the levelling check, and before any residual was evaluated on released (noisy) scans or on the Stage 9 synthetic scenarios. Changes made after that point are listed in STAGE9_REPORT.md as deviations.",
+ "data": {
+  "official": "TRAIN double-tip scans only (30). No validation or hidden-test file is opened.",
+  "synthetic": "generated here with the official simulator (upstream/code/simulator), seeds below"
+ },
+ "preprocessing": {
+  "channels": "trace and retrace are levelled and tested separately; counts are pooled over the two channels. min(trace, retrace) is not used because a minimum of two dilations is not a dilation.",
+  "noise_sigma": "1.4826 * MAD(trace - retrace - row median) / sqrt(2) over rows 0..99",
+  "level": "stage9_common.level: x background from modal x-slopes of rows 0..99, row offsets by substrate tracking (causal)",
+  "margin_nm": "eps = 4 * sqrt(2) * sigma_hat + 0.1"
+ },
+ "statistics": {
+  "A": "A(q) = X(q) - X(q + d)",
+  "B": "B(q) = X(q) - D(q - d), D = source bound",
+  "violation": "A(q) - dz > eps and B(q) + dz > eps",
+  "primary": {"name": "sound", "source_bound": "X dilated by the point-sampled cone kernel of radius 6 nm (largest second-apex radius of the simulator)"},
+  "secondary": [
+   {"name": "naive", "source_bound": "X (the formulation of the review, all pixels)"},
+   {"name": "maxima", "source_bound": "X, tested only at 2-D local maxima (>= eight neighbours) higher than eps above the reference level (the formulation of the review, peaks only)"},
+   {"name": "oracle_R", "source_bound": "X dilated by the cone kernel of the true second-apex radius"}
+  ],
+  "rate": "violations / tested pixels, pooled over both channels, over a row window",
+  "windows": "pre: rows where q, q+d, q-d are all before onset. post: rows >= onset + max(0, -dv) (maxima: >= onset + max(1, -dv)), up to 1023 - |dv|",
+  "ratio": "post rate / pre rate; defined only if the pre window holds at least 20 violations, otherwise the lag is 'uninformative' and counts as not meeting criterion 1"
+ },
+ "control_lags": {
+  "rule": "same length as the true lag, 16 bearings from the true bearing in 22.5 degree steps, dropping bearings within 30 degrees of +d or -d, rounded to the pixel grid, duplicates removed; same dz",
+  "per_scan_summary": "median of the post/pre ratios of the informative control lags"
+ },
+ "observability": {
+  "official": "first_observable_line >= 0 in the label manifest, i.e. max |ideal_degraded - ideal_nominal| > 0.3 nm after onset",
+  "strength": {"weak": "max |D| < 3 nm", "strong": "max |D| >= 3 nm"},
+  "pixel_level": "replayable scans only: number of post-onset pixels with D > eps of that scan (>= 50 pixels = detectable at pixel level)",
+  "mechanism": "replayable scans only: D_ghost = max(I0, I0(. - d) - dz) - I0 (same-shape second apex), D_blunt = D - D_ghost; ghost share = sum(D_ghost) / sum(D)"
+ },
+ "criteria": {
+  "C1": "at least 70% of observable double-tip scans have a true-lag ratio below 0.2 (primary statistic)",
+  "C2_original": "at least 70% of observable double-tip scans have a control-lag summary ratio within [0.7, 1.3]",
+  "C2_revised": "derived before the experiment (reports/stage9_derivation.md, section 7): ghosts are additional features, so control-lag rates are expected to rise, not to stay fixed. Revised form: control-lag summary ratio >= 0.7 in at least 70% of observable scans",
+  "C3_matched": "healthy-tip twins of the synthetic double-tip scans, tested at the lag and pseudo-onset of their twin: at most 5% show an event",
+  "C3_blind": "healthy-tip synthetic scans (stationary and sample-change scenarios drawn from the official surface generator): at most 5% show an event at any hypothesis of the blind grid; the lattice stress scenario is reported separately as out of distribution",
+  "event": "a hypothesis (d, dz) with at least 20 pre-onset violations, post/pre ratio below 0.2, and control-lag summary ratio >= 0.7"
+ },
+ "blind_grid": {
+  "radius_nm": [5, 40],
+  "lags_1nm": "du, dv even, 5 <= |d| <= 40 px",
+  "lags_5nm": "all integer lags with 1 <= |d| <= 8 px",
+  "dz_nm": [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0],
+  "control_for_grid_lag": "grid lags whose length is within 1.5 px (1 nm/px: 3 px) of |d| and whose bearing is at least 30 degrees from +-d"
+ },
+ "synthetic": {
+  "master_seed": 2026121609,
+  "set_A": "matched pairs on stationary official surfaces: 6 categories x 2 pitches x 6 repetitions; double tip from sample_tip_schedule, healthy twin with identical surface, confounders and noise seed",
+  "set_B": "sample changes at a pseudo-onset row r drawn like an onset; each scene with a healthy tip and with a double tip starting at r; 2 pitches x 4 repetitions per scenario",
+  "set_B_scenarios": {
+   "density_down": "features centred after r kept with probability 0.25",
+   "density_up": "features centred before r kept with probability 0.25",
+   "category_switch": "features of one category before r, of another after r",
+   "to_grating": "official features before r, official grating after r (hard seam)",
+   "from_grating": "official grating before r, official features after r (hard seam)",
+   "grating_change": "two official gratings with different seeds, seam at r",
+   "bead_lattice": "out of distribution: official beads before r, hexagonal lattice of identical beads after r (lattice constant 30 nm at 1 nm/px, 35 nm at 5 nm/px)"
+  }
+ },
+ "compute": {"workers": 4, "device": "cpu"}
+}
