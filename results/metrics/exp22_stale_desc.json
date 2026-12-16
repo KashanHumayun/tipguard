@@ -1,0 +1,25 @@
+{
+ "n_rows": 480,
+ "rows_with_any_diff": 219,
+ "max_abs": 0.03882158052043927,
+ "max_rel": 0.02063430541241839,
+ "n_dims_differ": 12,
+ "n_dims": 19,
+ "dims_differ": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  12,
+  13,
+  14
+ ],
+ "deployed_clf_class_changes_stored_vs_live": 0,
+ "deployed_clf_max_prob_diff": 0.051214475812047966,
+ "refit_live_vs_stored_class_agreement_on_live_rows": 0.9833333333333333
+}

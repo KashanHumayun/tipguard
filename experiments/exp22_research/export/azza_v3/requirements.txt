@@ -1,0 +1,5 @@
+# Python 3.12 (tested 3.12.13). The bundle is a pickle of scikit-learn 1.10.0 objects: keep this exact version.
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.10.0
+pandas==3.1.2

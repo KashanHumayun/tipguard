@@ -1,5 +1,6 @@
 """Canonical project paths. Import from here instead of hard-coding locations."""
 
+import os
 from pathlib import Path
 import sys
 
@@ -9,7 +10,8 @@ DATA_PROCESSED = PROJECT_ROOT / "data" / "processed"
 RESULTS = PROJECT_ROOT / "results"
 
 # Official Challenge 3.10 package (read-only; never modify).
-OFFICIAL_ROOT = DATA_RAW / "tip_degradation_dataset"
+# $TIPGUARD_OFFICIAL_ROOT may point at a copy of the official package elsewhere (portable bundles ship no organizer code).
+OFFICIAL_ROOT = Path(os.environ.get("TIPGUARD_OFFICIAL_ROOT", DATA_RAW / "tip_degradation_dataset"))
 OFFICIAL_CODE = OFFICIAL_ROOT / "code"
 GATED_TRAIN = OFFICIAL_ROOT / "data" / "gated" / "train"
 GATED_VAL = OFFICIAL_ROOT / "data" / "gated" / "val"
