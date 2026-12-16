@@ -513,3 +513,23 @@ bagD is replaced only if one finalist meets the synthC superiority criterion **a
       - strict pooled ≤ Prime05 + 10.
     - Engineering audit and CV macro-F1 follow if it does. Sealed confirmation, as always, follows the A12 rules (at most 2 finalists).
   - No synthC, synthF/obsF, obsTest or official validation is used.
+
+- **A16 (2026-12-16 ~02:50 CET, before computing any RowExtension output on our data). External row extension v1 (jump / bead / blur flags → score 0.90), on top of the frozen Prime05 + Seam40 (PS40).**
+  - **Rule:** frozen, external, SHA-256 `a2c835b3ac7d032efe00c8b32ac697c9b3c253c404f347bcfa3f66da97148563`. p = max(p_PS40, 0.90 if any flag).
+  - **Selection history as declared by its authors:**
+    - post hoc on the 132 analytic train scans;
+    - a Fourier echo channel was removed after seeing training results;
+    - the jump warm-up was corrected after an alarm in the reference prefix.
+    - Official-train CV is therefore **not** independent evidence for this rule. synthB/D/E, obsDev/obsE and obsTrain (raw never given to its authors) are the out-of-sample checks.
+  - **Evaluation:** identical to A15, with PS40 as the reference, plus:
+    - (i) clean scans and clean rows with a flag (score 0.90), per set;
+    - (ii) CV and synth gain after removing the two largest individual savings;
+    - (iii) per-scan extension runtime (median and worst case).
+  - **Decision:** the extension replaces PS40 as the readout finalist only if all hold:
+    - CV150 paired vs PS40 CI upper < 0;
+    - synthB/D/E pooled mean ≤ PS40 − 2 (out-of-sample improvement, not just no harm);
+    - obs healthy alarms ≤ PS40 + 3;
+    - strict pooled ≤ PS40 + 10;
+    - CV gain still ≤ 0 after removing the two largest savings.
+    - Engineering audit and F1 follow only if it passes.
+  - No synthC, synthF/obsF, obsTest or official validation is used.

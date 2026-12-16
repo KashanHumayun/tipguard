@@ -1,0 +1,50 @@
+{
+  "train": {
+    "n": 132,
+    "rows": 135168,
+    "discrepancies": [
+      0,
+      0,
+      0
+    ],
+    "median_us_per_row": 217.83718652335082,
+    "p95_us_per_row": 595.5517457517875,
+    "max_us_per_row": 1450.8619960942326
+  },
+  "fresh": {
+    "n": 432,
+    "rows": 442368,
+    "discrepancies": [
+      0,
+      0,
+      0
+    ],
+    "median_us_per_row": 201.9737739260563,
+    "p95_us_per_row": 403.9713073727302,
+    "max_us_per_row": 525.1926416010022
+  },
+  "pilot": {
+    "n": 216,
+    "rows": 221184,
+    "discrepancies": [
+      0,
+      0,
+      0
+    ],
+    "median_us_per_row": 198.92120947284653,
+    "p95_us_per_row": 401.0473847657625,
+    "max_us_per_row": 507.5529716798144
+  },
+  "repeat": {
+    "n": 288,
+    "rows": 294912,
+    "discrepancies": [
+      0,
+      0,
+      0
+    ],
+    "median_us_per_row": 217.58389746118212,
+    "p95_us_per_row": 445.612763037273,
+    "max_us_per_row": 561.1785312495954
+  }
+}
