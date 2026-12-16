@@ -1,0 +1,132 @@
+{
+ "A": {
+  "n": 1600,
+  "mean": 90.6,
+  "oracle_floor_mean": 13.95,
+  "unobservable": {
+   "n": 29,
+   "share_of_mean": 6.5,
+   "detected": 2
+  },
+  "observable": {
+   "n": 1571,
+   "share_of_mean": 84.1,
+   "floor_share": 7.12,
+   "missed": {
+    "n": 133,
+    "share": 36.55
+   },
+   "premature": {
+    "n": 22,
+    "share": 4.88
+   },
+   "valid_detector_delay_share": 37.96,
+   "valid_detector_delay_q": [
+    2.0,
+    43.0,
+    126.0,
+    488.0
+   ],
+   "alarms_before_first_observable": 0
+  },
+  "by_class": {
+   "blunting": {
+    "n": 400,
+    "unobservable": 2,
+    "unobs_share": 0.15,
+    "obs_missed_share": 7.6,
+    "obs_valid_det_share": 20.3,
+    "floor_share": 2.57
+   },
+   "fracture": {
+    "n": 400,
+    "unobservable": 4,
+    "unobs_share": 0.53,
+    "obs_missed_share": 2.3,
+    "obs_valid_det_share": 4.56,
+    "floor_share": 0.65
+   },
+   "double_tip": {
+    "n": 400,
+    "unobservable": 19,
+    "unobs_share": 5.12,
+    "obs_missed_share": 26.34,
+    "obs_valid_det_share": 10.43,
+    "floor_share": 2.68
+   },
+   "debris": {
+    "n": 400,
+    "unobservable": 4,
+    "unobs_share": 0.71,
+    "obs_missed_share": 0.31,
+    "obs_valid_det_share": 2.68,
+    "floor_share": 1.22
+   }
+  }
+ },
+ "C": {
+  "n": 1600,
+  "mean": 81.79,
+  "oracle_floor_mean": 13.95,
+  "unobservable": {
+   "n": 29,
+   "share_of_mean": 6.5,
+   "detected": 2
+  },
+  "observable": {
+   "n": 1571,
+   "share_of_mean": 75.29,
+   "floor_share": 7.12,
+   "missed": {
+    "n": 115,
+    "share": 32.72
+   },
+   "premature": {
+    "n": 22,
+    "share": 4.88
+   },
+   "valid_detector_delay_share": 32.98,
+   "valid_detector_delay_q": [
+    2.0,
+    36.0,
+    111.7,
+    431.7
+   ],
+   "alarms_before_first_observable": 0
+  },
+  "by_class": {
+   "blunting": {
+    "n": 400,
+    "unobservable": 2,
+    "unobs_share": 0.15,
+    "obs_missed_share": 7.6,
+    "obs_valid_det_share": 20.3,
+    "floor_share": 2.57
+   },
+   "fracture": {
+    "n": 400,
+    "unobservable": 4,
+    "unobs_share": 0.53,
+    "obs_missed_share": 1.98,
+    "obs_valid_det_share": 3.26,
+    "floor_share": 0.65
+   },
+   "double_tip": {
+    "n": 400,
+    "unobservable": 19,
+    "unobs_share": 5.12,
+    "obs_missed_share": 22.84,
+    "obs_valid_det_share": 7.24,
+    "floor_share": 2.68
+   },
+   "debris": {
+    "n": 400,
+    "unobservable": 4,
+    "unobs_share": 0.71,
+    "obs_missed_share": 0.31,
+    "obs_valid_det_share": 2.18,
+    "floor_share": 1.22
+   }
+  }
+ }
+}

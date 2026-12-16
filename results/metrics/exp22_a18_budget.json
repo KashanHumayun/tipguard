@@ -1,0 +1,564 @@
+{
+ "cv150": {
+  "n": 120,
+  "mean": 89.33,
+  "sum": 10720,
+  "share_of_mean": {
+   "valid": 36.53,
+   "premature": 32.76,
+   "missed": 20.04
+  },
+  "counts": {
+   "valid": 101,
+   "premature": 12,
+   "missed": 7
+  },
+  "lines_to_75": 1720,
+  "valid_delay_quantiles": [
+   2.0,
+   44.0,
+   131.0,
+   213.0,
+   326.0
+  ],
+  "valid_tail_gt100": {
+   "n": 14,
+   "excess_over_100": 1870
+  },
+  "by_class": {
+   "1": {
+    "n": 30,
+    "mean": 123.9,
+    "valid": 17.23,
+    "premature": 12.88,
+    "missed": 0.86
+   },
+   "2": {
+    "n": 30,
+    "mean": 62.1,
+    "valid": 3.75,
+    "premature": 11.77,
+    "missed": 0.0
+   },
+   "3": {
+    "n": 30,
+    "mean": 143.0,
+    "valid": 8.45,
+    "premature": 8.12,
+    "missed": 19.18
+   },
+   "4": {
+    "n": 30,
+    "mean": 28.4,
+    "valid": 7.1,
+    "premature": 0.0,
+    "missed": 0.0
+   }
+  },
+  "by_pitch": {
+   "1.0": {
+    "n": 60,
+    "valid": 21.21,
+    "premature": 20.75,
+    "missed": 9.19
+   },
+   "5.0": {
+    "n": 60,
+    "valid": 15.32,
+    "premature": 12.01,
+    "missed": 10.85
+   }
+  },
+  "premature": [
+   {
+    "scan": "scan_train_003",
+    "cls": 3,
+    "pitch": 5.0,
+    "src": "SimuScan",
+    "onset": 806,
+    "trig": 208,
+    "lat": 218,
+    "oc": "premature",
+    "by": [
+     "Prime05 CUSUM"
+    ]
+   },
+   {
+    "scan": "scan_train_004",
+    "cls": 3,
+    "pitch": 5.0,
+    "src": "SimuScan",
+    "onset": 576,
+    "trig": 179,
+    "lat": 448,
+    "oc": "premature",
+    "by": [
+     "Prime05 CUSUM"
+    ]
+   },
+   {
+    "scan": "scan_train_005",
+    "cls": 2,
+    "pitch": 1.0,
+    "src": "afMLevel",
+    "onset": 900,
+    "trig": 828,
+    "lat": 124,
+    "oc": "premature",
+    "by": [
+     "seam"
+    ]
+   },
+   {
+    "scan": "scan_train_006",
+    "cls": 2,
+    "pitch": 1.0,
+    "src": "SimuScan",
+    "onset": 405,
+    "trig": 317,
+    "lat": 619,
+    "oc": "premature",
+    "by": [
+     "Prime05 CUSUM"
+    ]
+   },
+   {
+    "scan": "scan_train_017",
+    "cls": 1,
+    "pitch": 5.0,
+    "src": "afMLevel",
+    "onset": 378,
+    "trig": 246,
+    "lat": 646,
+    "oc": "premature",
+    "by": [
+     "Prime05 CUSUM"
+    ]
+   },
+   {
+    "scan": "scan_train_054",
+    "cls": 1,
+    "pitch": 1.0,
+    "src": "analytic",
+    "onset": 671,
+    "trig": 289,
+    "lat": 353,
+    "oc": "premature",
+    "by": [
+     "Prime05 CUSUM"
+    ]
+   },
+   {
+    "scan": "scan_train_061",
+    "cls": 3,
+    "pitch": 1.0,
+    "src": "analytic",
+    "onset": 716,
+    "trig": 385,
+    "lat": 308,
+    "oc": "premature",
+    "by": [
+     "Prime05 CUSUM"
+    ]
+   },
+   {
+    "scan": "scan_train_073",
+    "cls": 1,
+    "pitch": 5.0,
+    "src": "analytic",
+    "onset": 895,
+    "trig": 823,
+    "lat": 129,
+    "oc": "premature",
+    "by": [
+     "Prime05 CUSUM"
+    ]
+   },
+   {
+    "scan": "scan_train_087",
+    "cls": 2,
+    "pitch": 1.0,
+    "src": "analytic",
+    "onset": 832,
+    "trig": 778,
+    "lat": 192,
+    "oc": "premature",
+    "by": [
+     "Prime05 CUSUM"
+    ]
+   },
+   {
+    "scan": "scan_train_090",
+    "cls": 2,
+    "pitch": 1.0,
+    "src": "analytic",
+    "onset": 704,
+    "trig": 610,
+    "lat": 320,
+    "oc": "premature",
+    "by": [
+     "Prime05 CUSUM"
+    ]
+   },
+   {
+    "scan": "scan_train_109",
+    "cls": 1,
+    "pitch": 1.0,
+    "src": "analytic",
+    "onset": 607,
+    "trig": 568,
+    "lat": 417,
+    "oc": "premature",
+    "by": [
+     "Prime05 CUSUM"
+    ]
+   },
+   {
+    "scan": "scan_train_124",
+    "cls": 2,
+    "pitch": 1.0,
+    "src": "analytic",
+    "onset": 867,
+    "trig": 363,
+    "lat": 157,
+    "oc": "premature",
+    "by": [
+     "Prime05 CUSUM"
+    ]
+   }
+  ],
+  "missed": [
+   {
+    "scan": "scan_train_001",
+    "cls": 3,
+    "pitch": 5.0,
+    "src": "afMLevel",
+    "onset": 714,
+    "trig": -1,
+    "lat": 310,
+    "oc": "missed",
+    "maxp_over_tau": 0.078
+   },
+   {
+    "scan": "scan_train_021",
+    "cls": 3,
+    "pitch": 5.0,
+    "src": "analytic",
+    "onset": 743,
+    "trig": -1,
+    "lat": 281,
+    "oc": "missed",
+    "maxp_over_tau": 0.008
+   },
+   {
+    "scan": "scan_train_052",
+    "cls": 3,
+    "pitch": 1.0,
+    "src": "analytic",
+    "onset": 754,
+    "trig": -1,
+    "lat": 270,
+    "oc": "missed",
+    "maxp_over_tau": 0.0
+   },
+   {
+    "scan": "scan_train_085",
+    "cls": 3,
+    "pitch": 5.0,
+    "src": "analytic",
+    "onset": 767,
+    "trig": -1,
+    "lat": 257,
+    "oc": "missed",
+    "maxp_over_tau": 0.004
+   },
+   {
+    "scan": "scan_train_089",
+    "cls": 3,
+    "pitch": 5.0,
+    "src": "analytic",
+    "onset": 570,
+    "trig": -1,
+    "lat": 454,
+    "oc": "missed",
+    "maxp_over_tau": 0.813
+   },
+   {
+    "scan": "scan_train_102",
+    "cls": 3,
+    "pitch": 1.0,
+    "src": "analytic",
+    "onset": 294,
+    "trig": -1,
+    "lat": 730,
+    "oc": "missed",
+    "maxp_over_tau": 0.079
+   },
+   {
+    "scan": "scan_train_127",
+    "cls": 1,
+    "pitch": 1.0,
+    "src": "analytic",
+    "onset": 921,
+    "trig": -1,
+    "lat": 103,
+    "oc": "missed",
+    "maxp_over_tau": 0.462
+   }
+  ],
+  "counterfactual_mean_if": {
+   "no_premature": 56.77,
+   "no_missed": 69.41,
+   "valid_tail_capped_at_100": 73.75,
+   "valid_delays_halved": 71.07
+  }
+ },
+ "synthB": {
+  "n": 400,
+  "mean": 71.34,
+  "share_of_mean": {
+   "valid": 39.92,
+   "premature": 1.94,
+   "missed": 29.48
+  },
+  "counts": {
+   "valid": 371,
+   "premature": 2,
+   "missed": 27
+  },
+  "valid_delay_quantiles": [
+   2.0,
+   47.0,
+   115.0,
+   206.0,
+   539.8
+  ],
+  "valid_tail_gt100": {
+   "n": 50,
+   "excess_over_100": 6971
+  },
+  "counterfactual_mean_if": {
+   "no_premature": 69.41,
+   "no_missed": 41.99,
+   "valid_tail_capped_at_100": 53.91,
+   "valid_delays_halved": 51.38
+  },
+  "by_class": {
+   "1": {
+    "n": 100,
+    "mean": 94.8,
+    "valid": 21.3,
+    "premature": 0.68,
+    "missed": 1.74
+   },
+   "2": {
+    "n": 100,
+    "mean": 12.5,
+    "valid": 2.23,
+    "premature": 0.0,
+    "missed": 0.91
+   },
+   "3": {
+    "n": 100,
+    "mean": 153.1,
+    "valid": 11.74,
+    "premature": 0.0,
+    "missed": 26.55
+   },
+   "4": {
+    "n": 100,
+    "mean": 24.9,
+    "valid": 4.66,
+    "premature": 1.26,
+    "missed": 0.29
+   }
+  },
+  "premature_by": {
+   "seam": 0,
+   "dt1": 0,
+   "geom": 0,
+   "Prime05 CUSUM": 2
+  },
+  "missed_maxp_over_tau_quantiles": [
+   0.0,
+   0.043,
+   0.738
+  ]
+ },
+ "synthD": {
+  "n": 400,
+  "mean": 87.04,
+  "share_of_mean": {
+   "valid": 39.08,
+   "premature": 6.96,
+   "missed": 41.01
+  },
+  "counts": {
+   "valid": 355,
+   "premature": 6,
+   "missed": 39
+  },
+  "valid_delay_quantiles": [
+   2.0,
+   54.0,
+   147.6,
+   211.4,
+   418.2
+  ],
+  "valid_tail_gt100": {
+   "n": 52,
+   "excess_over_100": 6281
+  },
+  "counterfactual_mean_if": {
+   "no_premature": 80.12,
+   "no_missed": 46.23,
+   "valid_tail_capped_at_100": 71.34,
+   "valid_delays_halved": 67.5
+  },
+  "by_class": {
+   "1": {
+    "n": 100,
+    "mean": 134.4,
+    "valid": 25.7,
+    "premature": 2.18,
+    "missed": 5.71
+   },
+   "2": {
+    "n": 100,
+    "mean": 43.9,
+    "valid": 4.65,
+    "premature": 3.86,
+    "missed": 2.48
+   },
+   "3": {
+    "n": 100,
+    "mean": 150.2,
+    "valid": 5.42,
+    "premature": 0.92,
+    "missed": 31.2
+   },
+   "4": {
+    "n": 100,
+    "mean": 19.7,
+    "valid": 3.31,
+    "premature": 0.0,
+    "missed": 1.61
+   }
+  },
+  "premature_by": {
+   "seam": 1,
+   "dt1": 0,
+   "geom": 0,
+   "Prime05 CUSUM": 5
+  },
+  "missed_maxp_over_tau_quantiles": [
+   0.0,
+   0.012,
+   0.872
+  ]
+ },
+ "synthE": {
+  "n": 800,
+  "mean": 84.39,
+  "share_of_mean": {
+   "valid": 36.74,
+   "premature": 5.46,
+   "missed": 42.19
+  },
+  "counts": {
+   "valid": 710,
+   "premature": 15,
+   "missed": 75
+  },
+  "valid_delay_quantiles": [
+   2.0,
+   37.0,
+   131.0,
+   202.6,
+   430.6
+  ],
+  "valid_tail_gt100": {
+   "n": 94,
+   "excess_over_100": 12580
+  },
+  "counterfactual_mean_if": {
+   "no_premature": 78.96,
+   "no_missed": 42.39,
+   "valid_tail_capped_at_100": 68.66,
+   "valid_delays_halved": 66.02
+  },
+  "by_class": {
+   "1": {
+    "n": 200,
+    "mean": 133.9,
+    "valid": 21.71,
+    "premature": 0.0,
+    "missed": 11.78
+   },
+   "2": {
+    "n": 200,
+    "mean": 34.2,
+    "valid": 4.5,
+    "premature": 1.29,
+    "missed": 2.77
+   },
+   "3": {
+    "n": 200,
+    "mean": 144.2,
+    "valid": 7.96,
+    "premature": 1.52,
+    "missed": 26.56
+   },
+   "4": {
+    "n": 200,
+    "mean": 25.2,
+    "valid": 2.57,
+    "premature": 2.65,
+    "missed": 1.07
+   }
+  },
+  "premature_by": {
+   "seam": 6,
+   "dt1": 0,
+   "geom": 0,
+   "Prime05 CUSUM": 9
+  },
+  "missed_maxp_over_tau_quantiles": [
+   0.0,
+   0.047,
+   0.795
+  ]
+ },
+ "synth_pooled": {
+  "n": 1600,
+  "mean": 81.79,
+  "lines_to_75": 10862,
+  "share_of_mean": {
+   "valid": 38.12,
+   "premature": 4.96,
+   "missed": 38.72
+  },
+  "by_class": {
+   "1": {
+    "valid": 22.61,
+    "premature": 0.71,
+    "missed": 7.75
+   },
+   "2": {
+    "valid": 3.97,
+    "premature": 1.61,
+    "missed": 2.23
+   },
+   "3": {
+    "valid": 8.27,
+    "premature": 0.99,
+    "missed": 27.72
+   },
+   "4": {
+    "valid": 3.28,
+    "premature": 1.64,
+    "missed": 1.01
+   }
+  }
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "train": {
+  "n_clean": 30,
+  "clean_fired": [],
+  "n_deg": 120,
+  "deg_fired": 40,
+  "clean_maxG_quantiles": [
+   -2.48,
+   0.37,
+   0.46,
+   0.46
+  ]
+ },
+ "synthB": {
+  "n_clean": 100,
+  "clean_fired": [],
+  "n_deg": 400,
+  "deg_fired": 150,
+  "clean_maxG_quantiles": [
+   -3.27,
+   0.31,
+   0.44,
+   0.61
+  ]
+ },
+ "synthD": {
+  "n_clean": 100,
+  "clean_fired": [],
+  "n_deg": 400,
+  "deg_fired": 149,
+  "clean_maxG_quantiles": [
+   -2.64,
+   0.21,
+   0.51,
+   0.58
+  ]
+ },
+ "synthE": {
+  "n_clean": 200,
+  "clean_fired": [],
+  "n_deg": 800,
+  "deg_fired": 287,
+  "clean_maxG_quantiles": [
+   -2.5,
+   0.28,
+   0.46,
+   0.57
+  ]
+ },
+ "obsDev": {
+  "n_clean": 160,
+  "clean_fired": [],
+  "n_deg": 120,
+  "deg_fired": 24,
+  "clean_maxG_quantiles": [
+   -2.32,
+   0.33,
+   0.49,
+   0.58
+  ]
+ },
+ "obsE": {
+  "n_clean": 160,
+  "clean_fired": [],
+  "n_deg": 120,
+  "deg_fired": 28,
+  "clean_maxG_quantiles": [
+   -2.43,
+   0.3,
+   0.46,
+   0.53
+  ]
+ },
+ "obsTrain": {
+  "n_clean": 240,
+  "clean_fired": [],
+  "n_deg": 180,
+  "deg_fired": 49,
+  "clean_maxG_quantiles": [
+   -2.18,
+   0.34,
+   0.52,
+   0.75
+  ]
+ }
+}
