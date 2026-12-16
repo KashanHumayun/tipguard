@@ -591,3 +591,13 @@ bagD is replaced only if one finalist meets the synthC superiority criterion **a
     - If more than one arm passes, the one with the best synth pooled mean wins. Interactions (D vs B and C) are descriptive.
   - **Azza's rule, independent-evidence analysis** (when available): its activations on degraded scans that Seam40 and DT1 already detect vs miss, and its healthy activations. Physical independence is claimed only if it adds detections that Seam40/DT1 miss without new healthy activations.
   - No synthC, synthF/obsF, obsTest or official validation.
+  - **A18 amendment 1 (2026-12-16 ~22:10 CET, before computing G on any scan). Azza's geometric rule specified.**
+    - **Source:** remote branch `contrib/stage6a-stage10`, commit bc2f51d, `contrib/stage6a_stage10/spm/geometric.py` (SHA-256 `b51aeefa5d316e42fd646d1bbcc2ae085d3c32db77dcd8595f8b06c0cd786ca3`). Constants frozen as in her config: half-angle 15°, margin 2 nm, alarm score 0.999.
+    - **Rule:**
+      - G(t) = max_x min(ΔH_trace, ΔH_retrace) − pitch·cot 15°;
+      - p = max(p, 0.999) on rows with G > 2 nm.
+    - **Arms:** C = A + rule; D = A + DT2 + rule.
+    - **Her own gate** (INTEGRATION_TASK step 1) applies first: G is computed on all official-train clean scans and on all clean/healthy scans of synthB/D/E and obsDev/obsE/obsTrain. If any clean-tip scan has a row with G > 2 nm (not a pipeline error), the rule is dropped. The margin is not raised.
+    - **Not read:** her README sections showing official-validation results. Our validation stays unseen.
+    - Her own protocol (fresh synthetic calibration/audit sets, bagD parent) is noted. Here the rule is evaluated inside A18 on existing dev sets, with synthF/obsF as the later sealed audit.
+    - Her typing model (stage10_portable) is out of scope for the factorial. It can be compared separately with SO-HGB.
