@@ -63,6 +63,12 @@ for src, dst in (("experiments/exp22_research/FUSION_FREEZE.json", "config/FUSIO
     shutil.copy(ROOT / src, STAGE / dst)
 (STAGE / "README.md").write_text((HERE / "README_dev_v2.md").read_text().replace("{COMMIT}", subprocess.check_output(
     ["git", "-C", str(ROOT), "log", "-1", "--format=%h %s"], text=True).strip()))
+for f in STAGE.rglob("*"):  # withhold the sealed A12 confirmation-set seeds (synthF / obsF)
+    if f.is_file() and f.suffix in (".py", ".md", ".json", ".csv"):
+        t = f.read_text(errors="ignore")
+        for x in ("2026121720", "2026121721"):
+            t = t.replace(x, "WITHHELD_SEALED_SEED")
+        f.write_text(t)
 with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:
     for f in sorted(STAGE.rglob("*")):
         if f.is_file():
