@@ -543,3 +543,23 @@ bagD is replaced only if one finalist meets the synthC superiority criterion **a
       - The simulations are raw-only and cannot check the combined detector or the A12 gates.
       - None of it covers afMLevel/SimuScan surfaces.
     - It is recorded as prior exploratory evidence for a possible future, separately preregistered follow-up. A16 evaluates the full three-flag extension exactly as preregistered.
+
+- **A17 (2026-12-16 ~10:45 CET, before computing any DT1 output on our data). External DT1 v1 double-tip companion on top of frozen PS40.**
+  - **Rule:** frozen, external, SHA-256 `3f206c0da6c37bd3ecaddabd9a551052ffbfe4e1388811c3717d0975994c6b8b`. Flags jump1, jump5, pair, corr; p = max(p_PS40, 0.90 if any flag). The A16 row extension stays disabled.
+  - **Overlap with previously inspected data:**
+    - DT1 was designed after A16. The authors received our aggregate A16 diagnostics: official-train diagnostic per scan; synthB/D/E and obs aggregate results, including healthy-alarm counts by flag with Bead = 22 scans.
+    - Raw synth/obs scans were never shared.
+    - The 132 analytic train scans were used for design. Official-train CV is therefore in-sample. The synth and obs checks are out-of-sample for raw data but informed by our aggregate A16 counts. This is noted as reduced independence.
+  - **Evaluation:** identical to A16 (scripts a16_* with the flag source switched; PS40 reference), plus:
+    - raw DT1 activations per flag on clean/healthy scans;
+    - incremental vs shared alarms;
+    - manifest counts by set, scenario and sample_source;
+    - SO-HGB macro-F1 at the new triggers (descriptive).
+  - **Decision:** unchanged from A16. DT1 replaces PS40 only if all hold:
+    - CV150 paired CI upper < 0;
+    - synth pooled ≤ PS40 − 2;
+    - obs healthy alarms ≤ PS40 + 3;
+    - strict pooled ≤ PS40 + 10;
+    - CV gain still ≤ 0 without the two largest savings.
+    - Engineering audit and quiet timing (p95/p99/max incl. row 102 and 32-row boundaries) only if it passes.
+  - No synthC, synthF/obsF, obsTest or official validation is used.

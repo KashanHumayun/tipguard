@@ -1,0 +1,2 @@
+Step, flag alignment, score, row order and suffix tests passed
+All four flags and Seam40 support match on all 132 scans and 135168 lines

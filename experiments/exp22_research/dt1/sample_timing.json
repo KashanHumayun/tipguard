@@ -1,0 +1,286 @@
+{
+  "verified": 28,
+  "median_per_scan_ms_per_line": 0.395219705078125,
+  "cases": [
+    {
+      "example": "DVerify_0_0_5_3.npy",
+      "ms_per_line": 0.39623406640625,
+      "flags": [
+        0,
+        0,
+        231,
+        0
+      ]
+    },
+    {
+      "example": "DVerify_0_1_1_0.npy",
+      "ms_per_line": 0.4271626171875,
+      "flags": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "example": "DVerify_0_1_1_3.npy",
+      "ms_per_line": 0.499910228515625,
+      "flags": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "example": "DVerify_0_1_5_0.npy",
+      "ms_per_line": 0.38176641796875,
+      "flags": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "example": "DVerify_0_1_5_3.npy",
+      "ms_per_line": 0.30797115625,
+      "flags": [
+        0,
+        1,
+        0,
+        10
+      ]
+    },
+    {
+      "example": "DVerify_0_2_1_3.npy",
+      "ms_per_line": 0.4111947783203125,
+      "flags": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "example": "DVerify_1_1_1_3.npy",
+      "ms_per_line": 0.446864193359375,
+      "flags": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "example": "DVerify_1_2_5_3.npy",
+      "ms_per_line": 0.3451152431640625,
+      "flags": [
+        0,
+        2,
+        0,
+        24
+      ]
+    },
+    {
+      "example": "DVerify_2_0_1_3.npy",
+      "ms_per_line": 0.3520585263671875,
+      "flags": [
+        0,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "example": "DVerify_2_2_1_3.npy",
+      "ms_per_line": 0.4323779619140625,
+      "flags": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "example": "DVerify_3_2_1_3.npy",
+      "ms_per_line": 0.5724617333984375,
+      "flags": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "example": "DVerify_3_2_5_3.npy",
+      "ms_per_line": 0.344894517578125,
+      "flags": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "example": "DVerify_4_0_5_3.npy",
+      "ms_per_line": 0.5889145380859375,
+      "flags": [
+        0,
+        0,
+        319,
+        0
+      ]
+    },
+    {
+      "example": "DVerify_4_2_5_3.npy",
+      "ms_per_line": 0.3693252451171875,
+      "flags": [
+        0,
+        0,
+        0,
+        13
+      ]
+    },
+    {
+      "example": "DVerify_5_0_1_3.npy",
+      "ms_per_line": 0.457548626953125,
+      "flags": [
+        0,
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "example": "DVerify_5_0_5_3.npy",
+      "ms_per_line": 0.333132783203125,
+      "flags": [
+        0,
+        0,
+        45,
+        0
+      ]
+    },
+    {
+      "example": "DVerify_5_1_1_3.npy",
+      "ms_per_line": 0.673123546875,
+      "flags": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "example": "DVerify_5_2_1_3.npy",
+      "ms_per_line": 0.4548672822265625,
+      "flags": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "example": "DVerify_6_0_5_3.npy",
+      "ms_per_line": 0.402116548828125,
+      "flags": [
+        0,
+        0,
+        171,
+        0
+      ]
+    },
+    {
+      "example": "DVerify_7_0_5_3.npy",
+      "ms_per_line": 0.2859340107421875,
+      "flags": [
+        0,
+        0,
+        30,
+        0
+      ]
+    },
+    {
+      "example": "DVerify_8_0_1_3.npy",
+      "ms_per_line": 0.3554872080078125,
+      "flags": [
+        0,
+        0,
+        9,
+        0
+      ]
+    },
+    {
+      "example": "DVerify_8_1_5_3.npy",
+      "ms_per_line": 0.32433266796875,
+      "flags": [
+        0,
+        1,
+        0,
+        4
+      ]
+    },
+    {
+      "example": "DVerify_9_0_5_3.npy",
+      "ms_per_line": 0.2916474619140625,
+      "flags": [
+        0,
+        0,
+        130,
+        0
+      ]
+    },
+    {
+      "example": "DVerify_9_1_5_3.npy",
+      "ms_per_line": 0.415304427734375,
+      "flags": [
+        0,
+        0,
+        0,
+        3
+      ]
+    },
+    {
+      "example": "DVerify_9_2_5_3.npy",
+      "ms_per_line": 0.396688666015625,
+      "flags": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "example": "DControl_0_0_1_0.npy",
+      "ms_per_line": 0.256601345703125,
+      "flags": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "example": "DControl_0_1_5_0.npy",
+      "ms_per_line": 0.39420534375,
+      "flags": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "example": "DMaskAudit_23_5_5_0.npy",
+      "ms_per_line": 0.2708052109375,
+      "flags": [
+        0,
+        0,
+        5,
+        0
+      ]
+    }
+  ]
+}
