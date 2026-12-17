@@ -723,3 +723,65 @@ any sealed data was opened.
   - the val clean scans enter the calibration, so the val FAR and the strict variant are not fully independent;
   - all data are simulated degradations of real-AFM-derived or synthetic surfaces, not evidence from a real instrument.
 - Output: `results/metrics/exp23_val_once_cn1.json`.
+
+---
+
+## A20 (exploratory, post-validation): fresh replication of GPT's two C+N1 score postprocessors (written before synthG/obsG exist)
+
+**Status.** This is exploratory and runs after validation. The frozen C+N1 (`tipguard_c_n1_sohgb_e5_v1`), its official
+validation result and all locked sets stay untouched. Nothing is pushed or submitted. No variant may replace the frozen
+model without a separate user decision. A20 cannot reopen validation.
+
+**Package.** `TipGuard_CN1_replay.zip` (sha256 116cc3db…), 23 files, SHA256SUMS verified. The probe is `stream.py`
+`Probe`, a causal per-row postprocessor over (bagD LLR, GRU LLR, Prime05, physical). The models are
+`research_models/one.json` (fit on synthB+synthD+obsDev) and `two.json` (fit on synthE+obsE). Both are used unchanged.
+
+**Fresh data (new seeds, disjoint from every existing set):**
+- **synthG:** standard analytic generator as synthF, 100 per class × pitch cell, giving 1000 scans (200 clean, 800 degraded);
+  master seed 2026121740.
+- **obsG:** density-masked stress generator as obsF, 40 per scenario S0–S6, giving 280 scans; master seed 2026121741.
+
+**Streaming.** Every scan is streamed once through the unchanged frozen `CN1Detector` (bundle 836d). On each row the
+detector's own internal values are passed to one `Probe` per model:
+- B and G from `last_parts`;
+- Prime05 taken from the readout's return value;
+- physical = max(Seam40, 0.90·DT1, 0.999·[G > 2 nm], 0.90·N1). For rows < 103, physical is the geometric alarm only.
+
+Checks per row: `max(prime, physical) == p_C+N1`, and the probe's online output equals a replay over the recorded
+streams. Causality test: change all future rows of 6 scans and verify that the outputs up to row k are unchanged.
+Runtime: probe ms/row on top of the detector's ms/row.
+
+**Arms:**
+- **C+N1** (frozen);
+- **V1** = `one.json` first score (the "recalibrated" candidate);
+- **V2** = `two.json` first score;
+- **V1s, V2s** = the second ("safety floor") scores, evaluated at their model's V-threshold, as the README prescribes
+  (secondary).
+
+**Scoring (official `evaluation.metrics`).**
+- **Primary (synthG):**
+  - 2-fold clean split by scan index parity (even / odd);
+  - τ = `calibrate_threshold`(peaks of one half, 0.05);
+  - all 800 degraded scans are scored at each fold's τ and the two folds are averaged (latency, premature, missed);
+  - clean FAR is measured on the held-out half.
+- **Secondary:**
+  - τ from all 200 clean scans (the A12 protocol);
+  - strict τ;
+  - obsG healthy S1–S3 alarms and S4–S6 valid detections at the primary-fold τ (averaged);
+  - S0 alarms;
+  - macro-F1 under the official rule. The class is "clean" if the arm never triggers, else the argmax over classes 1–4 of
+    the frozen detector's final class_probs (the postprocessor only changes p_deg);
+  - paired bootstrap (4000 resamples, seed 2026121722) on degraded-scan latency vs C+N1.
+
+**Reproduction criterion.** Stated before the data exists, judged per model. A variant reproduces GPT's improvement
+only if:
+- on synthG its primary mean latency is lower than C+N1's, with the 95 % paired CI upper bound < 0;
+- its held-out clean FAR is ≤ C+N1's + 2.5 pp (5 scans of 200 across the two folds);
+- its obsG healthy alarms are ≤ C+N1's + 3.
+
+For the safety scores the claimed effect is fewer false alarms and premature alarms at a latency cost. That claim counts
+as reproduced only if they show both fewer healthy alarms (obsG S1–S3) and fewer premature alarms than C+N1.
+
+**Seam40 / bacteria diagnostic.** Physical-only events with score < 0.90 on healthy or pre-onset rows, broken down by
+surface category, scenario and pitch. For each event, record whether Seam40 alone produced it and whether it set the
+first C+N1 trigger.
