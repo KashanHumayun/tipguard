@@ -1,0 +1,539 @@
+/Users/kashanhumayun/Documents/tipguard-research/experiments/exp22_research/a20_stream.py:94: RuntimeWarning: invalid value encountered in subtract
+  res[m["scan_id"]] = {key: float(np.max(np.abs(a1[key][:k] - a2[key][:k]))) for key in KEYS if not key.startswith("ms")}
+/Users/kashanhumayun/Documents/tipguard-research/experiments/exp22_research/a20_stream.py:94: RuntimeWarning: invalid value encountered in subtract
+  res[m["scan_id"]] = {key: float(np.max(np.abs(a1[key][:k] - a2[key][:k]))) for key in KEYS if not key.startswith("ms")}
+/Users/kashanhumayun/Documents/tipguard-research/experiments/exp22_research/a20_stream.py:94: RuntimeWarning: invalid value encountered in subtract
+  res[m["scan_id"]] = {key: float(np.max(np.abs(a1[key][:k] - a2[key][:k]))) for key in KEYS if not key.startswith("ms")}
+/Users/kashanhumayun/Documents/tipguard-research/experiments/exp22_research/a20_stream.py:94: RuntimeWarning: invalid value encountered in subtract
+  res[m["scan_id"]] = {key: float(np.max(np.abs(a1[key][:k] - a2[key][:k]))) for key in KEYS if not key.startswith("ms")}
+/Users/kashanhumayun/Documents/tipguard-research/experiments/exp22_research/a20_stream.py:94: RuntimeWarning: invalid value encountered in subtract
+  res[m["scan_id"]] = {key: float(np.max(np.abs(a1[key][:k] - a2[key][:k]))) for key in KEYS if not key.startswith("ms")}
+/Users/kashanhumayun/Documents/tipguard-research/experiments/exp22_research/a20_stream.py:94: RuntimeWarning: invalid value encountered in subtract
+  res[m["scan_id"]] = {key: float(np.max(np.abs(a1[key][:k] - a2[key][:k]))) for key in KEYS if not key.startswith("ms")}
+{"set": "synthG", "k": 500, "per_scan": {"scan_synthG_0002": {"p": 0.0, "B": 0.0, "G": 0.0, "prime": 0.0, "physical": 0.0, "R": 0.0, "g": NaN, "dt1": 0.0, "n1": 0.0, "V1": 0.0, "V1s": 0.0, "V2": 0.0, "V2s": 0.0, "future_rows_differ": true}, "scan_synthG_0003": {"p": 0.0, "B": 0.0, "G": 0.0, "prime": 0.0, "physical": 0.0, "R": 0.0, "g": NaN, "dt1": 0.0, "n1": 0.0, "V1": 0.0, "V1s": 0.0, "V2": 0.0, "V2s": 0.0, "future_rows_differ": true}, "scan_synthG_0004": {"p": 0.0, "B": 0.0, "G": 0.0, "prime": 0.0, "physical": 0.0, "R": 0.0, "g": NaN, "dt1": 0.0, "n1": 0.0, "V1": 0.0, "V1s": 0.0, "V2": 0.0, "V2s": 0.0, "future_rows_differ": true}, "scan_synthG_0000": {"p": 0.0, "B": 0.0, "G": 0.0, "prime": 0.0, "physical": 0.0, "R": 0.0, "g": NaN, "dt1": 0.0, "n1": 0.0, "V1": 0.0, "V1s": 0.0, "V2": 0.0, 
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+synthG {"n": 1000, "seconds": 3994.2803982920013, "safeguards": [], "probe_replay_max_abs": 0.0, "max_prime_physical_vs_p": 0.0}
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:84: RuntimeWarning: All-NaN slice encountered
+  early = np.nanmedian(post[:EARLY])
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+obsG {"n": 280, "seconds": 1011.3053280420136, "safeguards": [], "probe_replay_max_abs": 0.0, "max_prime_physical_vs_p": 0.0}

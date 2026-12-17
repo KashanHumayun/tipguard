@@ -1,0 +1,16 @@
+{
+ "synthG": {
+  "n": 1000,
+  "seconds": 3994.2803982920013,
+  "safeguards": [],
+  "probe_replay_max_abs": 0.0,
+  "max_prime_physical_vs_p": 0.0
+ },
+ "obsG": {
+  "n": 280,
+  "seconds": 1011.3053280420136,
+  "safeguards": [],
+  "probe_replay_max_abs": 0.0,
+  "max_prime_physical_vs_p": 0.0
+ }
+}

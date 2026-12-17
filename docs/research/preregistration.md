@@ -785,3 +785,45 @@ as reproduced only if they show both fewer healthy alarms (obsG S1–S3) and few
 **Seam40 / bacteria diagnostic.** Physical-only events with score < 0.90 on healthy or pre-onset rows, broken down by
 surface category, scenario and pitch. For each event, record whether Seam40 alone produced it and whether it set the
 first C+N1 trigger.
+
+### A20 result (run once on fresh synthG n=1000 and obsG n=280, 17 Dec 2026; no criteria changed)
+
+Integrity: the frozen CN1Detector was streamed unchanged. Probe offline replay equals online output (max |Δ| = 0).
+max(prime, physical) == p exactly. No safeguards fired. Prefix-causality test (k=500, 6 scans, all 13 streams)
+gives identical outputs; the first run reported a false failure because −inf − (−inf) = NaN on g, so the check now
+uses exact array equality.
+
+Primary analysis (2-fold held-out clean τ, official scorer; 800 degraded scans plus the held-out clean half; folds
+averaged):
+
+| Arm | Latency | FAR (held-out) | Premature | Missed | Macro-F1 | obsG healthy S1–S3 | S0 alarms | S4–S6 valid |
+|---|---|---|---|---|---|---|---|---|
+| C+N1 | 74.24 | 6.5% | 13.5 | 62.5 | 0.708 | 11.5 | 6.0 | 83.5 |
+| V1 | 76.59 | 10.0% | 29.5 | 56.0 | 0.707 | 15.5 | 9.0 | 83.0 |
+| V2 | 76.63 | 10.0% | 29.5 | 55.5 | 0.707 | 15.5 | 8.5 | 83.0 |
+| V1s | 78.26 | 2.5% | 6.0 | 71.0 | 0.707 | 8.0 | 6.0 | 82.0 |
+| V2s | 77.05 | 3.5% | 6.5 | 69.0 | 0.707 | 10.0 | 5.0 | 84.5 |
+
+Paired Δ latency vs C+N1 (95% bootstrap CI): V1 +2.35 [−0.68, 5.49]; V2 +2.39 [−0.66, 5.50]; V1s +4.02 [1.23, 6.81];
+V2s +2.81 [0.34, 5.28].
+
+Verdict:
+- V1 and V2 do **not** reproduce the latency improvement. All three criteria fail: the CI does not exclude 0, held-out
+  FAR exceeds C+N1 by more than 2.5 percentage points, and obsG healthy alarms exceed C+N1 by more than 3.
+- With τ calibrated in-sample on all 200 clean scans (secondary analysis), V1 and V2 do look faster (71.1 and 70.2 vs
+  77.4). Their τ sits near 0.42, so it rests on very few clean peaks, and the gain disappears under held-out
+  calibration.
+- V1s and V2s **do** reproduce the safety claim: fewer premature alarms and fewer obsG healthy alarms, at a
+  significant latency cost (+2.8 to +4.0 lines) and more misses.
+
+Seam40 diagnostic:
+- 7 weak (<0.90) physical events in total. All 7 come from Seam40 alone, and each lasts a single row (scores
+  0.81–0.88). obsG has none.
+- 6 of the 7 are on synthG bacteria at 5 nm pitch (6 of 137 bacteria scans); the seventh is on linear fibres.
+- 4 of the 7 events are on healthy scans.
+- 6 of the 7 set the first C+N1 trigger at τ_all.
+
+Runtime under 8-worker load: detector median 29.0 ms/row, p99 58.6 ms/row; both probes together median 0.015 ms/row,
+p99 0.61 ms/row.
+
+Neither variant replaces the frozen model.
