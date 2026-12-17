@@ -27,7 +27,7 @@ Design rationale and evidence: [docs/methodology.md](docs/methodology.md).
 
 ## Results on the official validation set
 
-The frozen model was run on the official validation split **exactly once** (`experiments/exp23_final/val_once.py`; raw output `results/metrics/exp23_val_once_cn1.json`). Validation was not used for tuning. Surface RMSE truth is not available for validation, so no surface RMSE is reported. Threshold tau comes from the official calibration rule on the 40 pooled clean scans (30 train + 10 val), target FAR 5 %.
+The frozen model was run on the official validation split **exactly once** (`experiments/exp23_final/val_once_cn1.py`; raw output `results/metrics/exp23_val_once_cn1.json`). Validation was not used for tuning. Surface RMSE truth is not available for validation, so no surface RMSE is reported. Threshold tau comes from the official calibration rule on the 40 pooled clean scans (30 train + 10 val), target FAR 5 %.
 
 | Metric (val, 50 scans: 40 degraded, 10 clean) | Organizer baseline | **TipGuard C+N1, official tau (0.688)** | TipGuard C+N1, strict tau (0.991) |
 |---|---|---|---|
@@ -49,7 +49,7 @@ Notes:
 - **Selection on synthetic data only.** Hyperparameters were chosen on a pre-declared synthetic set; official train (5-fold CV, frozen folds in `configs/cv_folds_train.json`) served as a non-inferiority check.
 - **One-time confirmation.** The frozen C+N1 passed a gated confirmation on freshly generated synthetic sets before the validation run (`results/metrics/exp22_A12_CONFIRMATION_CN1.json`).
 - **Rejected candidates** (negative results included) are documented in [docs/experiment_log.md](docs/experiment_log.md) and `results/metrics/`.
-- **Causality.** The official `audit_causality` passes, and online output equals offline output (checked in the freeze scripts and tests).
+- **Causality.** For C+N1, replacing every row from line 500 onward with another scan leaves all outputs before line 500 bit-identical (`results/metrics/exp22_a20_causality.json`); the official `audit_causality` passed on earlier frozen versions, and online output equals offline output (freeze scripts and tests).
 
 ## Repository layout
 
