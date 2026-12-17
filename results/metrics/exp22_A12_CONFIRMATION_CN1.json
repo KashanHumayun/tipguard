@@ -1,0 +1,365 @@
+{
+ "freeze": "tipguard_c_n1_sohgb_e5_v1",
+ "bundle_sha256": "836d3422985a8b89f6c29f321d5b149e7d0603166d0f87df73cf2b50c1ed09d9",
+ "freeze_record_sha256": "c8ab222ae53600f103feda6e077f1a42d4c567e32f4226af1a3a8875033b1adb",
+ "engineering_synthF": {
+  "rebuild_max_abs": 0.0,
+  "safeguards_fired": [],
+  "ms_per_line": {
+   "median": 21.210166509263217,
+   "p99": 35.20329245424364,
+   "max": 199.83583403518423,
+   "median_by_pitch": {
+    "1.0": 19.8338330083061,
+    "5.0": 24.397770524956286
+   }
+  },
+  "seconds_per_scan_mean": 22.13229351390188
+ },
+ "fusion_rebuild_vs_FusionDetector_10_scans": 0.0,
+ "synthF": {
+  "Fusion": {
+   "m5": 167.12,
+   "strict": 434.91,
+   "tau": 0.7828685026318238,
+   "median": 65.0,
+   "valid": 1270,
+   "premature": 23,
+   "missed": 307,
+   "clean_fa": 20,
+   "by_class": {
+    "1": 139.2,
+    "2": 162.3,
+    "3": 312.0,
+    "4": 55.0
+   },
+   "by_pitch": {
+    "1.0": 231.7,
+    "5.0": 102.5
+   }
+  },
+  "Finalist": {
+   "m5": 88.17,
+   "strict": 214.19,
+   "tau": 0.8340153078151014,
+   "median": 2.0,
+   "valid": 1417,
+   "premature": 31,
+   "missed": 152,
+   "clean_fa": 20,
+   "by_class": {
+    "1": 142.5,
+    "2": 44.5,
+    "3": 147.7,
+    "4": 17.9
+   },
+   "by_pitch": {
+    "1.0": 121.5,
+    "5.0": 54.8
+   }
+  },
+  "C": {
+   "m5": 95.13,
+   "strict": 214.19,
+   "tau": 0.8340153078151014,
+   "median": 2.0,
+   "valid": 1400,
+   "premature": 31,
+   "missed": 169,
+   "clean_fa": 20,
+   "by_class": {
+    "1": 142.5,
+    "2": 44.5,
+    "3": 175.6,
+    "4": 17.9
+   },
+   "by_pitch": {
+    "1.0": 121.5,
+    "5.0": 68.8
+   }
+  },
+  "A": {
+   "m5": 103.98,
+   "strict": 334.13,
+   "tau": 0.8340153078151014,
+   "median": 2.0,
+   "valid": 1380,
+   "premature": 31,
+   "missed": 189,
+   "clean_fa": 20,
+   "by_class": {
+    "1": 142.5,
+    "2": 48.2,
+    "3": 204.6,
+    "4": 20.6
+   },
+   "by_pitch": {
+    "1.0": 131.0,
+    "5.0": 77.0
+   }
+  },
+  "PS40": {
+   "m5": 115.69,
+   "strict": 334.13,
+   "tau": 0.8340153078151014,
+   "median": 15.0,
+   "valid": 1358,
+   "premature": 29,
+   "missed": 213,
+   "clean_fa": 20,
+   "by_class": {
+    "1": 142.3,
+    "2": 58.8,
+    "3": 235.1,
+    "4": 26.5
+   },
+   "by_pitch": {
+    "1.0": 148.9,
+    "5.0": 82.5
+   }
+  },
+  "Prime05": {
+   "m5": 164.63,
+   "strict": 334.13,
+   "tau": 0.7884558958655489,
+   "median": 63.5,
+   "valid": 1267,
+   "premature": 25,
+   "missed": 308,
+   "clean_fa": 20,
+   "by_class": {
+    "1": 135.5,
+    "2": 158.7,
+    "3": 313.1,
+    "4": 51.3
+   },
+   "by_pitch": {
+    "1.0": 230.0,
+    "5.0": 99.3
+   }
+  },
+  "bagD": {
+   "m5": 178.12,
+   "strict": 262.79,
+   "tau": 0.8040021760554168,
+   "median": 63.0,
+   "valid": 1189,
+   "premature": 37,
+   "missed": 374,
+   "clean_fa": 20,
+   "by_class": {
+    "1": 140.1,
+    "2": 161.6,
+    "3": 347.8,
+    "4": 63.0
+   },
+   "by_pitch": {
+    "1.0": 236.5,
+    "5.0": 119.8
+   }
+  }
+ },
+ "P1_delta_5pct": [
+  -78.95,
+  [
+   -88.0,
+   -70.59
+  ]
+ ],
+ "N1_delta_strict": [
+  -220.72,
+  [
+   -231.61,
+   -209.77
+  ]
+ ],
+ "descriptive_paired_5pct": {
+  "Finalist_vs_C": [
+   -6.96,
+   [
+    -10.06,
+    -4.19
+   ]
+  ],
+  "Finalist_vs_A": [
+   -15.81,
+   [
+    -19.94,
+    -11.88
+   ]
+  ],
+  "Finalist_vs_PS40": [
+   -27.52,
+   [
+    -33.06,
+    -22.07
+   ]
+  ]
+ },
+ "engineering_obsF": {
+  "rebuild_max_abs": 0.0,
+  "safeguards_fired": [],
+  "ms_per_line": {
+   "median": 21.991958521539345,
+   "p99": 36.24187096022069,
+   "max": 185.9359999652952,
+   "median_by_pitch": {
+    "1.0": 20.418624975718558,
+    "5.0": 25.80729199689813
+   }
+  },
+  "seconds_per_scan_mean": 23.296860243724534
+ },
+ "obsF": {
+  "Fusion": {
+   "healthy_alarms": 10,
+   "n_healthy": 120,
+   "by_scenario": {
+    "S1": 0,
+    "S2": 6,
+    "S3": 4
+   },
+   "S0_alarms_descriptive": 0,
+   "S4_S6_valid": 75,
+   "n_S4_S6": 120
+  },
+  "Finalist": {
+   "healthy_alarms": 9,
+   "n_healthy": 120,
+   "by_scenario": {
+    "S1": 0,
+    "S2": 6,
+    "S3": 3
+   },
+   "S0_alarms_descriptive": 0,
+   "S4_S6_valid": 80,
+   "n_S4_S6": 120
+  },
+  "C": {
+   "healthy_alarms": 9,
+   "n_healthy": 120,
+   "by_scenario": {
+    "S1": 0,
+    "S2": 6,
+    "S3": 3
+   },
+   "S0_alarms_descriptive": 0,
+   "S4_S6_valid": 80,
+   "n_S4_S6": 120
+  },
+  "A": {
+   "healthy_alarms": 9,
+   "n_healthy": 120,
+   "by_scenario": {
+    "S1": 0,
+    "S2": 6,
+    "S3": 3
+   },
+   "S0_alarms_descriptive": 0,
+   "S4_S6_valid": 76,
+   "n_S4_S6": 120
+  },
+  "PS40": {
+   "healthy_alarms": 9,
+   "n_healthy": 120,
+   "by_scenario": {
+    "S1": 0,
+    "S2": 6,
+    "S3": 3
+   },
+   "S0_alarms_descriptive": 0,
+   "S4_S6_valid": 76,
+   "n_S4_S6": 120
+  },
+  "Prime05": {
+   "healthy_alarms": 11,
+   "n_healthy": 120,
+   "by_scenario": {
+    "S1": 0,
+    "S2": 7,
+    "S3": 4
+   },
+   "S0_alarms_descriptive": 0,
+   "S4_S6_valid": 74,
+   "n_S4_S6": 120
+  },
+  "bagD": {
+   "healthy_alarms": 9,
+   "n_healthy": 120,
+   "by_scenario": {
+    "S1": 0,
+    "S2": 5,
+    "S3": 4
+   },
+   "S0_alarms_descriptive": 1,
+   "S4_S6_valid": 61,
+   "n_S4_S6": 120
+  }
+ },
+ "N2_mcnemar_S4_S6": {
+  "lost": 3,
+  "gained": 8,
+  "p": 0.2265625,
+  "significant_decrease": false
+ },
+ "N3_dev": {
+  "finalist": {
+   "mean": 84.35,
+   "fa": 3,
+   "valid": 105,
+   "premature": 11,
+   "missed": 4,
+   "taus": [
+    0.663023,
+    0.663023,
+    0.439366,
+    0.53971,
+    0.663023
+   ]
+  },
+  "fusion": {
+   "mean": 147.64,
+   "fa": 3,
+   "valid": 93,
+   "premature": 10,
+   "missed": 17,
+   "taus": [
+    0.653161,
+    0.653161,
+    0.437518,
+    0.505403,
+    0.653161
+   ]
+  },
+  "paired_vs_Fusion": [
+   -63.29,
+   [
+    -92.71,
+    -36.97
+   ]
+  ]
+ },
+ "N4_dev": {
+  "LR_aug_finalist": 0.533,
+  "LR_aug_Fusion": 0.5022,
+  "SO_HGB_finalist": 0.7191
+ },
+ "E_dev": {
+  "online_vs_offline_150": 0.0,
+  "trig_mismatch": [],
+  "causality": true,
+  "blind": true,
+  "median_ms_max": 13.312082999618724,
+  "no_torch": true,
+  "pass": true
+ },
+ "gate": {
+  "P1": true,
+  "N1": true,
+  "N2": true,
+  "N3": true,
+  "N4": true,
+  "E": true,
+  "PASS": true
+ }
+}

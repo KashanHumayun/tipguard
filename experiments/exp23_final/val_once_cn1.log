@@ -1,0 +1,41 @@
+30 scans streamed; predictions in /Users/kashanhumayun/Documents/tipguard-research/data/processed/exp23/val_once_cn1/pred_train_clean
+/Users/kashanhumayun/Documents/tipguard-research/src/models/classifier.py:85: RuntimeWarning: All-NaN slice encountered
+  late = np.nanmedian(post[-LATE:]) if post.size >= EARLY + LATE else np.nanmedian(post[EARLY:])
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:17: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(block, axis=0)
+/Users/kashanhumayun/Documents/tipguard-research/src/features/reference.py:18: RuntimeWarning: All-NaN slice encountered
+  mad = np.nanmedian(np.abs(block - med), axis=0) * MAD_TO_SIGMA
+50 scans streamed; predictions in /Users/kashanhumayun/Documents/tipguard-research/data/processed/exp23/val_once_cn1/pred_val
+{
+ "tau": 0.6883085625017676,
+ "false_alarm_rate_clean": 0.2,
+ "latency_lines": {
+  "n": 40,
+  "mean": 126.525,
+  "median": 2.0
+ },
+ "trigger_outcomes_degraded": {
+  "valid": 33,
+  "premature": 3,
+  "missed": 4
+ },
+ "macro_f1": 0.5989304812834224,
+ "radius_rmse_nm_classes_1_2": {
+  "n": 20,
+  "mean": 7.671526731693338,
+  "median": 5.953562825265388
+ },
+ "surface_rmse_nm_degraded": {
+  "n": 0,
+  "mean": null,
+  "median": null
+ }
+}

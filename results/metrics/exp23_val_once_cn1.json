@@ -1,0 +1,1156 @@
+{
+ "freeze": "tipguard_c_n1_sohgb_e5_v1",
+ "bundle_sha256": "836d3422985a8b89f6c29f321d5b149e7d0603166d0f87df73cf2b50c1ed09d9",
+ "entry": "src.models.tipguard_c_n1:make_detector",
+ "confirmation_gate": {
+  "P1": true,
+  "N1": true,
+  "N2": true,
+  "N3": true,
+  "N4": true,
+  "E": true,
+  "PASS": true
+ },
+ "protocol": "official score.py run (practice key) on 30 train-clean + all val scans; tau = official calibrate on pooled 40 clean peaks, FAR 5 %; strict = just above the max pooled clean peak",
+ "official_calibrate": {
+  "tau": 0.6883085625017676,
+  "target_far": 0.05,
+  "n_clean_scans": 40,
+  "false_alarm_rate_clean": 0.05,
+  "labels": [
+   "/Users/kashanhumayun/Documents/tipguard-research/data/processed/exp23/val_once_cn1/labels_train_clean.json",
+   "/Users/kashanhumayun/Documents/tipguard-research/data/raw/tip_degradation_dataset/data/release/val/manifest_val.json"
+  ],
+  "n_clean_by_manifest": [
+   30,
+   10
+  ]
+ },
+ "n_clean_train": 30,
+ "n_clean_val": 10,
+ "tau": 0.6883085625017676,
+ "tau_strict": 0.9912999018832822,
+ "train_clean_peaks_harness_vs_dev_stream_max_abs": 0.0,
+ "train_clean_alarms_at_tau": 0,
+ "val_clean_alarms_at_tau": 2,
+ "surface_truth_available": false,
+ "radius_truth": "rebuilt from manifest tip_params with official simulator.tips.tip_schedule (as exp06); classes 1-2",
+ "runtime": {
+  "val": {
+   "n_scans": 50,
+   "seconds_per_scan_mean": 15.091972938464023,
+   "seconds_per_scan_max": 21.25656433403492,
+   "ms_per_line_mean": 14.738254822718773,
+   "ms_per_line_worst_scan": 20.758363607455976
+  },
+  "train_clean": {
+   "n_scans": 30,
+   "seconds_per_scan_mean": 14.645629691699288,
+   "seconds_per_scan_max": 20.848529333015904,
+   "ms_per_line_mean": 14.302372745800085,
+   "ms_per_line_worst_scan": 20.359891926773344
+  }
+ },
+ "official_tau": {
+  "n_scans": 50,
+  "tau": 0.6883085625017676,
+  "false_alarm_rate_clean": 0.2,
+  "meets_far_target": false,
+  "target_far": 0.05,
+  "latency_lines": {
+   "n": 40,
+   "mean": 126.525,
+   "median": 2.0
+  },
+  "latency_lines_by_class": {
+   "1": {
+    "n": 10,
+    "mean": 147.1,
+    "median": 117.0
+   },
+   "2": {
+    "n": 10,
+    "mean": 10.4,
+    "median": 2.0
+   },
+   "3": {
+    "n": 10,
+    "mean": 191.1,
+    "median": 1.0
+   },
+   "4": {
+    "n": 10,
+    "mean": 157.5,
+    "median": 2.0
+   }
+  },
+  "latency_lines_valid_triggers_only": {
+   "n": 33,
+   "mean": 43.0,
+   "median": 2.0
+  },
+  "trigger_outcomes_degraded": {
+   "valid": 33,
+   "premature": 3,
+   "missed": 4
+  },
+  "macro_f1": 0.5989304812834224,
+  "f1_by_class": [
+   0.7272727272727273,
+   0.47058823529411764,
+   0.6363636363636364,
+   0.45454545454545453,
+   0.7058823529411765
+  ],
+  "confusion_true_by_predicted": [
+   [
+    8,
+    0,
+    1,
+    1,
+    0
+   ],
+   [
+    1,
+    4,
+    2,
+    3,
+    0
+   ],
+   [
+    0,
+    1,
+    7,
+    2,
+    0
+   ],
+   [
+    3,
+    0,
+    1,
+    5,
+    1
+   ],
+   [
+    0,
+    2,
+    1,
+    1,
+    6
+   ]
+  ],
+  "radius_rmse_nm_classes_1_2": {
+   "n": 20,
+   "mean": 7.671526731693338,
+   "median": 5.953562825265388
+  },
+  "surface_rmse_nm_degraded": {
+   "n": 0,
+   "mean": null,
+   "median": null
+  },
+  "per_scan": [
+   {
+    "scan_id": "scan_val_000",
+    "degradation_class": 2,
+    "onset_line": 805,
+    "predicted_onset": 897,
+    "predicted_class": 2,
+    "latency_lines": 92,
+    "outcome": "valid",
+    "radius_rmse": 7.617368175245723
+   },
+   {
+    "scan_id": "scan_val_001",
+    "degradation_class": 0,
+    "onset_line": -1,
+    "predicted_onset": 169,
+    "predicted_class": 3
+   },
+   {
+    "scan_id": "scan_val_002",
+    "degradation_class": 0,
+    "onset_line": -1,
+    "predicted_onset": 238,
+    "predicted_class": 2
+   },
+   {
+    "scan_id": "scan_val_003",
+    "degradation_class": 4,
+    "onset_line": 679,
+    "predicted_onset": 135,
+    "predicted_class": 3,
+    "latency_lines": 345,
+    "outcome": "premature"
+   },
+   {
+    "scan_id": "scan_val_004",
+    "degradation_class": 1,
+    "onset_line": 840,
+    "predicted_onset": 897,
+    "predicted_class": 1,
+    "latency_lines": 57,
+    "outcome": "valid",
+    "radius_rmse": 3.0293986121419696
+   },
+   {
+    "scan_id": "scan_val_005",
+    "degradation_class": 0,
+    "onset_line": -1,
+    "predicted_onset": -1,
+    "predicted_class": 0
+   },
+   {
+    "scan_id": "scan_val_006",
+    "degradation_class": 1,
+    "onset_line": 182,
+    "predicted_onset": 571,
+    "predicted_class": 3,
+    "latency_lines": 389,
+    "outcome": "valid",
+    "radius_rmse": 5.1195824355259525
+   },
+   {
+    "scan_id": "scan_val_007",
+    "degradation_class": 4,
+    "onset_line": 318,
+    "predicted_onset": 284,
+    "predicted_class": 1,
+    "latency_lines": 706,
+    "outcome": "premature"
+   },
+   {
+    "scan_id": "scan_val_008",
+    "degradation_class": 3,
+    "onset_line": 624,
+    "predicted_onset": 624,
+    "predicted_class": 3,
+    "latency_lines": 0,
+    "outcome": "valid"
+   },
+   {
+    "scan_id": "scan_val_009",
+    "degradation_class": 4,
+    "onset_line": 512,
+    "predicted_onset": 512,
+    "predicted_class": 4,
+    "latency_lines": 0,
+    "outcome": "valid"
+   },
+   {
+    "scan_id": "scan_val_010",
+    "degradation_class": 1,
+    "onset_line": 495,
+    "predicted_onset": 609,
+    "predicted_class": 1,
+    "latency_lines": 114,
+    "outcome": "valid",
+    "radius_rmse": 6.068043192863252
+   },
+   {
+    "scan_id": "scan_val_011",
+    "degradation_class": 3,
+    "onset_line": 399,
+    "predicted_onset": -1,
+    "predicted_class": 0,
+    "latency_lines": 625,
+    "outcome": "missed"
+   },
+   {
+    "scan_id": "scan_val_012",
+    "degradation_class": 4,
+    "onset_line": 376,
+    "predicted_onset": 378,
+    "predicted_class": 4,
+    "latency_lines": 2,
+    "outcome": "valid"
+   },
+   {
+    "scan_id": "scan_val_013",
+    "degradation_class": 0,
+    "onset_line": -1,
+    "predicted_onset": -1,
+    "predicted_class": 0
+   },
+   {
+    "scan_id": "scan_val_014",
+    "degradation_class": 1,
+    "onset_line": 654,
+    "predicted_onset": 776,
+    "predicted_class": 2,
+    "latency_lines": 122,
+    "outcome": "valid",
+    "radius_rmse": 12.279915627816075
+   },
+   {
+    "scan_id": "scan_val_015",
+    "degradation_class": 4,
+    "onset_line": 114,
+    "predicted_onset": 114,
+    "predicted_class": 4,
+    "latency_lines": 0,
+    "outcome": "valid"
+   },
+   {
+    "scan_id": "scan_val_016",
+    "degradation_class": 0,
+    "onset_line": -1,
+    "predicted_onset": -1,
+    "predicted_class": 0
+   },
+   {
+    "scan_id": "scan_val_017",
+    "degradation_class": 4,
+    "onset_line": 873,
+    "predicted_onset": 875,
+    "predicted_class": 4,
+    "latency_lines": 2,
+    "outcome": "valid"
+   },
+   {
+    "scan_id": "scan_val_018",
+    "degradation_class": 3,
+    "onset_line": 846,
+    "predicted_onset": 846,
+    "predicted_class": 3,
+    "latency_lines": 0,
+    "outcome": "valid"
+   },
+   {
+    "scan_id": "scan_val_019",
+    "degradation_class": 0,
+    "onset_line": -1,
+    "predicted_onset": -1,
+    "predicted_class": 0
+   },
+   {
+    "scan_id": "scan_val_020",
+    "degradation_class": 2,
+    "onset_line": 862,
+    "predicted_onset": 864,
+    "predicted_class": 2,
+    "latency_lines": 2,
+    "outcome": "valid",
+    "radius_rmse": 6.108451683663304
+   },
+   {
+    "scan_id": "scan_val_021",
+    "degradation_class": 1,
+    "onset_line": 831,
+    "predicted_onset": 841,
+    "predicted_class": 1,
+    "latency_lines": 10,
+    "outcome": "valid",
+    "radius_rmse": 2.575451931625229
+   },
+   {
+    "scan_id": "scan_val_022",
+    "degradation_class": 4,
+    "onset_line": 578,
+    "predicted_onset": 578,
+    "predicted_class": 4,
+    "latency_lines": 0,
+    "outcome": "valid"
+   },
+   {
+    "scan_id": "scan_val_023",
+    "degradation_class": 3,
+    "onset_line": 751,
+    "predicted_onset": 753,
+    "predicted_class": 4,
+    "latency_lines": 2,
+    "outcome": "valid"
+   },
+   {
+    "scan_id": "scan_val_024",
+    "degradation_class": 0,
+    "onset_line": -1,
+    "predicted_onset": -1,
+    "predicted_class": 0
+   },
+   {
+    "scan_id": "scan_val_025",
+    "degradation_class": 0,
+    "onset_line": -1,
+    "predicted_onset": -1,
+    "predicted_class": 0
+   },
+   {
+    "scan_id": "scan_val_026",
+    "degradation_class": 3,
+    "onset_line": 493,
+    "predicted_onset": -1,
+    "predicted_class": 0,
+    "latency_lines": 531,
+    "outcome": "missed"
+   },
+   {
+    "scan_id": "scan_val_027",
+    "degradation_class": 4,
+    "onset_line": 743,
+    "predicted_onset": 995,
+    "predicted_class": 1,
+    "latency_lines": 252,
+    "outcome": "valid"
+   },
+   {
+    "scan_id": "scan_val_028",
+    "degradation_class": 2,
+    "onset_line": 507,
+    "predicted_onset": 509,
+    "predicted_class": 2,
+    "latency_lines": 2,
+    "outcome": "valid",
+    "radius_rmse": 7.924248924314581
+   },
+   {
+    "scan_id": "scan_val_029",
+    "degradation_class": 2,
+    "onset_line": 185,
+    "predicted_onset": 185,
+    "predicted_class": 2,
+    "latency_lines": 0,
+    "outcome": "valid",
+    "radius_rmse": 3.2793209119461495
+   },
+   {
+    "scan_id": "scan_val_030",
+    "degradation_class": 4,
+    "onset_line": 755,
+    "predicted_onset": 755,
+    "predicted_class": 4,
+    "latency_lines": 0,
+    "outcome": "valid"
+   },
+   {
+    "scan_id": "scan_val_031",
+    "degradation_class": 3,
+    "onset_line": 715,
+    "predicted_onset": 715,
+    "predicted_class": 2,
+    "latency_lines": 0,
+    "outcome": "valid"
+   },
+   {
+    "scan_id": "scan_val_032",
+    "degradation_class": 2,
+    "onset_line": 801,
+    "predicted_onset": 801,
+    "predicted_class": 2,
+    "latency_lines": 0,
+    "outcome": "valid",
+    "radius_rmse": 4.905549043697235
+   },
+   {
+    "scan_id": "scan_val_033",
+    "degradation_class": 1,
+    "onset_line": 895,
+    "predicted_onset": 932,
+    "predicted_class": 2,
+    "latency_lines": 37,
+    "outcome": "valid",
+    "radius_rmse": 2.163342845395373
+   },
+   {
+    "scan_id": "scan_val_034",
+    "degradation_class": 1,
+    "onset_line": 206,
+    "predicted_onset": 221,
+    "predicted_class": 1,
+    "latency_lines": 15,
+    "outcome": "valid",
+    "radius_rmse": 5.839082457667524
+   },
+   {
+    "scan_id": "scan_val_035",
+    "degradation_class": 0,
+    "onset_line": -1,
+    "predicted_onset": -1,
+    "predicted_class": 0
+   },
+   {
+    "scan_id": "scan_val_036",
+    "degradation_class": 3,
+    "onset_line": 326,
+    "predicted_onset": -1,
+    "predicted_class": 0,
+    "latency_lines": 698,
+    "outcome": "missed"
+   },
+   {
+    "scan_id": "scan_val_037",
+    "degradation_class": 0,
+    "onset_line": -1,
+    "predicted_onset": -1,
+    "predicted_class": 0
+   },
+   {
+    "scan_id": "scan_val_038",
+    "degradation_class": 2,
+    "onset_line": 710,
+    "predicted_onset": 712,
+    "predicted_class": 3,
+    "latency_lines": 2,
+    "outcome": "valid",
+    "radius_rmse": 22.117695946989492
+   },
+   {
+    "scan_id": "scan_val_039",
+    "degradation_class": 1,
+    "onset_line": 626,
+    "predicted_onset": 764,
+    "predicted_class": 3,
+    "latency_lines": 138,
+    "outcome": "valid",
+    "radius_rmse": 5.000220460391092
+   },
+   {
+    "scan_id": "scan_val_040",
+    "degradation_class": 2,
+    "onset_line": 120,
+    "predicted_onset": 120,
+    "predicted_class": 3,
+    "latency_lines": 0,
+    "outcome": "valid",
+    "radius_rmse": 6.33164804599551
+   },
+   {
+    "scan_id": "scan_val_041",
+    "degradation_class": 1,
+    "onset_line": 555,
+    "predicted_onset": -1,
+    "predicted_class": 0,
+    "latency_lines": 469,
+    "outcome": "missed",
+    "radius_rmse": 5.5390844477112
+   },
+   {
+    "scan_id": "scan_val_042",
+    "degradation_class": 2,
+    "onset_line": 340,
+    "predicted_onset": 342,
+    "predicted_class": 2,
+    "latency_lines": 2,
+    "outcome": "valid",
+    "radius_rmse": 7.378232654838277
+   },
+   {
+    "scan_id": "scan_val_043",
+    "degradation_class": 2,
+    "onset_line": 849,
+    "predicted_onset": 851,
+    "predicted_class": 1,
+    "latency_lines": 2,
+    "outcome": "valid",
+    "radius_rmse": 14.828286779693894
+   },
+   {
+    "scan_id": "scan_val_044",
+    "degradation_class": 1,
+    "onset_line": 802,
+    "predicted_onset": 922,
+    "predicted_class": 3,
+    "latency_lines": 120,
+    "outcome": "valid",
+    "radius_rmse": 4.299619359315244
+   },
+   {
+    "scan_id": "scan_val_045",
+    "degradation_class": 2,
+    "onset_line": 724,
+    "predicted_onset": 726,
+    "predicted_class": 2,
+    "latency_lines": 2,
+    "outcome": "valid",
+    "radius_rmse": 21.02599109702971
+   },
+   {
+    "scan_id": "scan_val_046",
+    "degradation_class": 3,
+    "onset_line": 528,
+    "predicted_onset": 528,
+    "predicted_class": 3,
+    "latency_lines": 0,
+    "outcome": "valid"
+   },
+   {
+    "scan_id": "scan_val_047",
+    "degradation_class": 3,
+    "onset_line": 508,
+    "predicted_onset": 563,
+    "predicted_class": 3,
+    "latency_lines": 55,
+    "outcome": "valid"
+   },
+   {
+    "scan_id": "scan_val_048",
+    "degradation_class": 3,
+    "onset_line": 909,
+    "predicted_onset": 909,
+    "predicted_class": 3,
+    "latency_lines": 0,
+    "outcome": "valid"
+   },
+   {
+    "scan_id": "scan_val_049",
+    "degradation_class": 4,
+    "onset_line": 756,
+    "predicted_onset": 494,
+    "predicted_class": 2,
+    "latency_lines": 268,
+    "outcome": "premature"
+   }
+  ]
+ },
+ "strict_tau": {
+  "n_scans": 50,
+  "tau": 0.9912999018832822,
+  "false_alarm_rate_clean": 0.0,
+  "meets_far_target": true,
+  "target_far": 0.05,
+  "latency_lines": {
+   "n": 40,
+   "mean": 199.775,
+   "median": 133.0
+  },
+  "latency_lines_by_class": {
+   "1": {
+    "n": 10,
+    "mean": 311.4,
+    "median": 245.0
+   },
+   "2": {
+    "n": 10,
+    "mean": 125.7,
+    "median": 124.5
+   },
+   "3": {
+    "n": 10,
+    "mean": 264.3,
+    "median": 136.5
+   },
+   "4": {
+    "n": 10,
+    "mean": 97.7,
+    "median": 104.0
+   }
+  },
+  "latency_lines_valid_triggers_only": {
+   "n": 26,
+   "mean": 87.6923076923077,
+   "median": 71.5
+  },
+  "trigger_outcomes_degraded": {
+   "valid": 26,
+   "premature": 0,
+   "missed": 14
+  },
+  "macro_f1": 0.5573202614379085,
+  "f1_by_class": [
+   0.5882352941176471,
+   0.5333333333333333,
+   0.4444444444444444,
+   0.47058823529411764,
+   0.75
+  ],
+  "confusion_true_by_predicted": [
+   [
+    10,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    4,
+    4,
+    2,
+    0,
+    0
+   ],
+   [
+    4,
+    0,
+    4,
+    2,
+    0
+   ],
+   [
+    5,
+    0,
+    1,
+    4,
+    0
+   ],
+   [
+    1,
+    1,
+    1,
+    1,
+    6
+   ]
+  ],
+  "radius_rmse_nm_classes_1_2": {
+   "n": 20,
+   "mean": 7.671526731693338,
+   "median": 5.953562825265388
+  },
+  "surface_rmse_nm_degraded": {
+   "n": 0,
+   "mean": null,
+   "median": null
+  },
+  "per_scan": [
+   {
+    "scan_id": "scan_val_000",
+    "degradation_class": 2,
+    "onset_line": 805,
+    "predicted_onset": -1,
+    "predicted_class": 0,
+    "latency_lines": 219,
+    "outcome": "missed",
+    "radius_rmse": 7.617368175245723
+   },
+   {
+    "scan_id": "scan_val_001",
+    "degradation_class": 0,
+    "onset_line": -1,
+    "predicted_onset": -1,
+    "predicted_class": 0
+   },
+   {
+    "scan_id": "scan_val_002",
+    "degradation_class": 0,
+    "onset_line": -1,
+    "predicted_onset": -1,
+    "predicted_class": 0
+   },
+   {
+    "scan_id": "scan_val_003",
+    "degradation_class": 4,
+    "onset_line": 679,
+    "predicted_onset": 851,
+    "predicted_class": 3,
+    "latency_lines": 172,
+    "outcome": "valid"
+   },
+   {
+    "scan_id": "scan_val_004",
+    "degradation_class": 1,
+    "onset_line": 840,
+    "predicted_onset": 974,
+    "predicted_class": 1,
+    "latency_lines": 134,
+    "outcome": "valid",
+    "radius_rmse": 3.0293986121419696
+   },
+   {
+    "scan_id": "scan_val_005",
+    "degradation_class": 0,
+    "onset_line": -1,
+    "predicted_onset": -1,
+    "predicted_class": 0
+   },
+   {
+    "scan_id": "scan_val_006",
+    "degradation_class": 1,
+    "onset_line": 182,
+    "predicted_onset": -1,
+    "predicted_class": 0,
+    "latency_lines": 842,
+    "outcome": "missed",
+    "radius_rmse": 5.1195824355259525
+   },
+   {
+    "scan_id": "scan_val_007",
+    "degradation_class": 4,
+    "onset_line": 318,
+    "predicted_onset": 502,
+    "predicted_class": 1,
+    "latency_lines": 184,
+    "outcome": "valid"
+   },
+   {
+    "scan_id": "scan_val_008",
+    "degradation_class": 3,
+    "onset_line": 624,
+    "predicted_onset": 624,
+    "predicted_class": 3,
+    "latency_lines": 0,
+    "outcome": "valid"
+   },
+   {
+    "scan_id": "scan_val_009",
+    "degradation_class": 4,
+    "onset_line": 512,
+    "predicted_onset": 512,
+    "predicted_class": 4,
+    "latency_lines": 0,
+    "outcome": "valid"
+   },
+   {
+    "scan_id": "scan_val_010",
+    "degradation_class": 1,
+    "onset_line": 495,
+    "predicted_onset": 1003,
+    "predicted_class": 1,
+    "latency_lines": 508,
+    "outcome": "valid",
+    "radius_rmse": 6.068043192863252
+   },
+   {
+    "scan_id": "scan_val_011",
+    "degradation_class": 3,
+    "onset_line": 399,
+    "predicted_onset": -1,
+    "predicted_class": 0,
+    "latency_lines": 625,
+    "outcome": "missed"
+   },
+   {
+    "scan_id": "scan_val_012",
+    "degradation_class": 4,
+    "onset_line": 376,
+    "predicted_onset": 471,
+    "predicted_class": 4,
+    "latency_lines": 95,
+    "outcome": "valid"
+   },
+   {
+    "scan_id": "scan_val_013",
+    "degradation_class": 0,
+    "onset_line": -1,
+    "predicted_onset": -1,
+    "predicted_class": 0
+   },
+   {
+    "scan_id": "scan_val_014",
+    "degradation_class": 1,
+    "onset_line": 654,
+    "predicted_onset": 922,
+    "predicted_class": 2,
+    "latency_lines": 268,
+    "outcome": "valid",
+    "radius_rmse": 12.279915627816075
+   },
+   {
+    "scan_id": "scan_val_015",
+    "degradation_class": 4,
+    "onset_line": 114,
+    "predicted_onset": 114,
+    "predicted_class": 4,
+    "latency_lines": 0,
+    "outcome": "valid"
+   },
+   {
+    "scan_id": "scan_val_016",
+    "degradation_class": 0,
+    "onset_line": -1,
+    "predicted_onset": -1,
+    "predicted_class": 0
+   },
+   {
+    "scan_id": "scan_val_017",
+    "degradation_class": 4,
+    "onset_line": 873,
+    "predicted_onset": 1005,
+    "predicted_class": 4,
+    "latency_lines": 132,
+    "outcome": "valid"
+   },
+   {
+    "scan_id": "scan_val_018",
+    "degradation_class": 3,
+    "onset_line": 846,
+    "predicted_onset": 846,
+    "predicted_class": 3,
+    "latency_lines": 0,
+    "outcome": "valid"
+   },
+   {
+    "scan_id": "scan_val_019",
+    "degradation_class": 0,
+    "onset_line": -1,
+    "predicted_onset": -1,
+    "predicted_class": 0
+   },
+   {
+    "scan_id": "scan_val_020",
+    "degradation_class": 2,
+    "onset_line": 862,
+    "predicted_onset": -1,
+    "predicted_class": 0,
+    "latency_lines": 162,
+    "outcome": "missed",
+    "radius_rmse": 6.108451683663304
+   },
+   {
+    "scan_id": "scan_val_021",
+    "degradation_class": 1,
+    "onset_line": 831,
+    "predicted_onset": 913,
+    "predicted_class": 1,
+    "latency_lines": 82,
+    "outcome": "valid",
+    "radius_rmse": 2.575451931625229
+   },
+   {
+    "scan_id": "scan_val_022",
+    "degradation_class": 4,
+    "onset_line": 578,
+    "predicted_onset": 578,
+    "predicted_class": 4,
+    "latency_lines": 0,
+    "outcome": "valid"
+   },
+   {
+    "scan_id": "scan_val_023",
+    "degradation_class": 3,
+    "onset_line": 751,
+    "predicted_onset": -1,
+    "predicted_class": 0,
+    "latency_lines": 273,
+    "outcome": "missed"
+   },
+   {
+    "scan_id": "scan_val_024",
+    "degradation_class": 0,
+    "onset_line": -1,
+    "predicted_onset": -1,
+    "predicted_class": 0
+   },
+   {
+    "scan_id": "scan_val_025",
+    "degradation_class": 0,
+    "onset_line": -1,
+    "predicted_onset": -1,
+    "predicted_class": 0
+   },
+   {
+    "scan_id": "scan_val_026",
+    "degradation_class": 3,
+    "onset_line": 493,
+    "predicted_onset": -1,
+    "predicted_class": 0,
+    "latency_lines": 531,
+    "outcome": "missed"
+   },
+   {
+    "scan_id": "scan_val_027",
+    "degradation_class": 4,
+    "onset_line": 743,
+    "predicted_onset": -1,
+    "predicted_class": 0,
+    "latency_lines": 281,
+    "outcome": "missed"
+   },
+   {
+    "scan_id": "scan_val_028",
+    "degradation_class": 2,
+    "onset_line": 507,
+    "predicted_onset": 594,
+    "predicted_class": 2,
+    "latency_lines": 87,
+    "outcome": "valid",
+    "radius_rmse": 7.924248924314581
+   },
+   {
+    "scan_id": "scan_val_029",
+    "degradation_class": 2,
+    "onset_line": 185,
+    "predicted_onset": 185,
+    "predicted_class": 2,
+    "latency_lines": 0,
+    "outcome": "valid",
+    "radius_rmse": 3.2793209119461495
+   },
+   {
+    "scan_id": "scan_val_030",
+    "degradation_class": 4,
+    "onset_line": 755,
+    "predicted_onset": 755,
+    "predicted_class": 4,
+    "latency_lines": 0,
+    "outcome": "valid"
+   },
+   {
+    "scan_id": "scan_val_031",
+    "degradation_class": 3,
+    "onset_line": 715,
+    "predicted_onset": 715,
+    "predicted_class": 2,
+    "latency_lines": 0,
+    "outcome": "valid"
+   },
+   {
+    "scan_id": "scan_val_032",
+    "degradation_class": 2,
+    "onset_line": 801,
+    "predicted_onset": 801,
+    "predicted_class": 2,
+    "latency_lines": 0,
+    "outcome": "valid",
+    "radius_rmse": 4.905549043697235
+   },
+   {
+    "scan_id": "scan_val_033",
+    "degradation_class": 1,
+    "onset_line": 895,
+    "predicted_onset": 1016,
+    "predicted_class": 2,
+    "latency_lines": 121,
+    "outcome": "valid",
+    "radius_rmse": 2.163342845395373
+   },
+   {
+    "scan_id": "scan_val_034",
+    "degradation_class": 1,
+    "onset_line": 206,
+    "predicted_onset": 276,
+    "predicted_class": 1,
+    "latency_lines": 70,
+    "outcome": "valid",
+    "radius_rmse": 5.839082457667524
+   },
+   {
+    "scan_id": "scan_val_035",
+    "degradation_class": 0,
+    "onset_line": -1,
+    "predicted_onset": -1,
+    "predicted_class": 0
+   },
+   {
+    "scan_id": "scan_val_036",
+    "degradation_class": 3,
+    "onset_line": 326,
+    "predicted_onset": -1,
+    "predicted_class": 0,
+    "latency_lines": 698,
+    "outcome": "missed"
+   },
+   {
+    "scan_id": "scan_val_037",
+    "degradation_class": 0,
+    "onset_line": -1,
+    "predicted_onset": -1,
+    "predicted_class": 0
+   },
+   {
+    "scan_id": "scan_val_038",
+    "degradation_class": 2,
+    "onset_line": 710,
+    "predicted_onset": 951,
+    "predicted_class": 3,
+    "latency_lines": 241,
+    "outcome": "valid",
+    "radius_rmse": 22.117695946989492
+   },
+   {
+    "scan_id": "scan_val_039",
+    "degradation_class": 1,
+    "onset_line": 626,
+    "predicted_onset": -1,
+    "predicted_class": 0,
+    "latency_lines": 398,
+    "outcome": "missed",
+    "radius_rmse": 5.000220460391092
+   },
+   {
+    "scan_id": "scan_val_040",
+    "degradation_class": 2,
+    "onset_line": 120,
+    "predicted_onset": 120,
+    "predicted_class": 3,
+    "latency_lines": 0,
+    "outcome": "valid",
+    "radius_rmse": 6.33164804599551
+   },
+   {
+    "scan_id": "scan_val_041",
+    "degradation_class": 1,
+    "onset_line": 555,
+    "predicted_onset": -1,
+    "predicted_class": 0,
+    "latency_lines": 469,
+    "outcome": "missed",
+    "radius_rmse": 5.5390844477112
+   },
+   {
+    "scan_id": "scan_val_042",
+    "degradation_class": 2,
+    "onset_line": 340,
+    "predicted_onset": 413,
+    "predicted_class": 2,
+    "latency_lines": 73,
+    "outcome": "valid",
+    "radius_rmse": 7.378232654838277
+   },
+   {
+    "scan_id": "scan_val_043",
+    "degradation_class": 2,
+    "onset_line": 849,
+    "predicted_onset": -1,
+    "predicted_class": 0,
+    "latency_lines": 175,
+    "outcome": "missed",
+    "radius_rmse": 14.828286779693894
+   },
+   {
+    "scan_id": "scan_val_044",
+    "degradation_class": 1,
+    "onset_line": 802,
+    "predicted_onset": -1,
+    "predicted_class": 0,
+    "latency_lines": 222,
+    "outcome": "missed",
+    "radius_rmse": 4.299619359315244
+   },
+   {
+    "scan_id": "scan_val_045",
+    "degradation_class": 2,
+    "onset_line": 724,
+    "predicted_onset": -1,
+    "predicted_class": 0,
+    "latency_lines": 300,
+    "outcome": "missed",
+    "radius_rmse": 21.02599109702971
+   },
+   {
+    "scan_id": "scan_val_046",
+    "degradation_class": 3,
+    "onset_line": 528,
+    "predicted_onset": 528,
+    "predicted_class": 3,
+    "latency_lines": 0,
+    "outcome": "valid"
+   },
+   {
+    "scan_id": "scan_val_047",
+    "degradation_class": 3,
+    "onset_line": 508,
+    "predicted_onset": -1,
+    "predicted_class": 0,
+    "latency_lines": 516,
+    "outcome": "missed"
+   },
+   {
+    "scan_id": "scan_val_048",
+    "degradation_class": 3,
+    "onset_line": 909,
+    "predicted_onset": 909,
+    "predicted_class": 3,
+    "latency_lines": 0,
+    "outcome": "valid"
+   },
+   {
+    "scan_id": "scan_val_049",
+    "degradation_class": 4,
+    "onset_line": 756,
+    "predicted_onset": 869,
+    "predicted_class": 2,
+    "latency_lines": 113,
+    "outcome": "valid"
+   }
+  ]
+ }
+}

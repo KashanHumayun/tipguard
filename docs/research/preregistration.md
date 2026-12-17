@@ -672,3 +672,54 @@ bagD is replaced only if one finalist meets the synthC superiority criterion **a
       - Quiet timing: 5 nm median 9–12 ms/line, p99 ≤ 13.6, row 102 ≈ 33 ms, max ≤ 80 ms at row 1023; 1 nm median ≈ 7 ms.
     - SO-HGB at deployed C+N1 triggers: macro-F1 0.719 [0.644, 0.788].
     - **Per the rule, C+N1 replaces C as the research candidate. This is not a freeze; the user decides.**
+
+---
+
+## Final candidate freeze, one-time sealed confirmation and one-time official validation (2026-12-17)
+
+**Freeze.** `tipguard_c_n1_sohgb_e5_v1` (C+N1 + SO-HGB + E5) was frozen at commit bf559d3 (record
+`experiments/exp22_research/FINAL_FREEZE.json`, committed in 6481475). The bundle is 836d3422…, unchanged. The record
+holds SHA-256 hashes of 23 deployed-path source files and run scripts. It was pushed to branch `freeze/c-n1-v1` before
+any sealed data was opened.
+
+**A12 confirmation (synthF / obsF, opened once, criteria unchanged): PASS (P1, N1, N2, N3, N4, E all true).**
+- synthF, each detector at its own 5 % τ taken from the synthF clean peaks:
+  - finalist 88.17 vs Fusion 167.12;
+  - Δ −78.95 [95 % CI −88.0, −70.6];
+  - strict τ: 214.19 vs 434.91, Δ −220.7 [−231.6, −209.8].
+- synthF descriptive, finalist vs C: −6.96 [−10.06, −4.19]. The N1 gain holds out of sample.
+- obsF healthy S1–S3 alarms: finalist 9 / 120 vs Fusion 10 / 120.
+- obsF S4–S6 valid detections: 80 vs 75 (3 lost, 8 gained; McNemar p = 0.23, no significant decrease).
+- Engineering:
+  - rebuild parity 0.0; no safeguards fired;
+  - timing under an 8-worker load: median 21 ms/line, p99 35 ms/line, maximum 200 ms/line.
+- Output: `results/metrics/exp22_A12_CONFIRMATION_CN1.json`.
+
+**Official validation (run once, launched automatically after PASS; nothing tuned on it).**
+- Method:
+  - the official `score.py run` (practice key), with streaming `src.models.tipguard_c_n1:make_detector`;
+  - official `score.py calibrate` on the 40 pooled clean scans (30 train + 10 val), target FAR 5 %, giving τ = 0.68831;
+  - the 30 harness train-clean peaks equal the development stream exactly (difference 0.0).
+- At the official τ:
+  - Detection:
+    - 33 valid, 3 premature, 4 missed out of 40 degraded scans;
+    - latency mean 126.5 lines, median 2;
+    - valid-only mean 43.0 lines.
+  - Latency by class: blunting 147.1, fracture 10.4, contamination 191.1, double tip 157.5.
+  - False alarms: clean-scan FAR on val is 2 / 10 = 0.20 (`meets_far_target` false). On train-clean it is 0 / 30. Pooled it is
+    2 / 40 = 0.05, by construction.
+  - Classification: macro-F1 0.599 (per class 0.73 / 0.47 / 0.64 / 0.45 / 0.71).
+  - Reconstruction:
+    - radius RMSE for classes 1–2 (n = 20): mean 7.67 nm, median 5.95 nm. Truth was rebuilt from the manifest
+      `tip_params` with the official `simulator.tips.tip_schedule`, as in exp06.
+    - Surface RMSE is unavailable, because the release ships no val truth archives.
+- At the strict τ (0.99130, just above the highest pooled clean peak, which is a val scan, so in-sample):
+  - FAR 0;
+  - 26 valid / 0 premature / 14 missed;
+  - latency mean 199.8, median 133;
+  - macro-F1 0.557.
+- Runtime with the official harness and 2 workers: 14.7 ms/line on average; the worst scan averages 20.8 ms/line.
+- Caveats:
+  - the val clean scans enter the calibration, so the val FAR and the strict variant are not fully independent;
+  - all data are simulated degradations of real-AFM-derived or synthetic surfaces, not evidence from a real instrument.
+- Output: `results/metrics/exp23_val_once_cn1.json`.
