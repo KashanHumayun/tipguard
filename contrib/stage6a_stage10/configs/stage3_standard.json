@@ -1,0 +1,27 @@
+{
+ "name": "standard",
+ "description": "A: compact boosted trees, fixed before any training",
+ "model_file": "models/stage3_standard.npz",
+ "persistence_rows": 1,
+ "params": {
+  "learning_rate": 0.05,
+  "max_iter": 150,
+  "max_leaf_nodes": 8,
+  "max_depth": 3,
+  "min_samples_leaf": 500,
+  "l2_regularization": 1.0,
+  "max_features": 1.0,
+  "max_bins": 255
+ },
+ "seed": 20261214,
+ "warmup_rows": 96,
+ "pitches_nm": [
+  1.0,
+  5.0
+ ],
+ "n_features": 111,
+ "feature_config_hash": "c145ccdc81a79d4c28028892b0b137a89b0ba1bc3ef97d0b0a385dcbd55f3145",
+ "tau": 0.626378430010669,
+ "tau_oof": 0.9027878776903482,
+ "tau_source": "official rule, 20 fit-clean scans, in-sample (provisional)"
+}

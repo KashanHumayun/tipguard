@@ -1,0 +1,14 @@
+{
+ "frozen": "2026-12-14, after an observation-level look at fitting scans (emission locations, scales, clean lag-one correlation) and before any belief, out-of-fold or development result existed",
+ "fixed": {
+  "hazard": 0.001,
+  "type_weights": [0.25, 0.25, 0.25, 0.25],
+  "note": "The hazard per 8-row block is an assumption, not an estimated degradation rate. Student-t degrees of freedom 4, pooled prior worth 5 scans, scale floor 0.2 (spm/bayes_fit.py)."
+ },
+ "candidates": {
+  "A": {"description": "Student-t emissions with exact-likelihood filtering", "beta": 1},
+  "B": {"description": "A with one change: tempered likelihood, beta = (1-r)/(1+r), r = mean lag-one correlation of clean observations, estimated inside each fold", "beta": "dependence rule"}
+ },
+ "threshold_rule": "Official rule at 5 % on the out-of-fold p_deg maxima of the 20 fitting-clean scans (1 may alarm). A threshold above 1 is unattainable.",
+ "selection_rule": "On out-of-fold fitting predictions only. (1) A candidate needs an attainable threshold. (2) Cross-fitted false alarms: each fold is judged with the threshold of the other four folds' clean scans; if the counts differ by more than 1, the lower wins. (3) Otherwise the lower out-of-fold mean penalised latency wins; an exact tie goes to A."
+}

@@ -1,0 +1,51 @@
+{
+ "stage": 7,
+ "tau": {
+  "null": 5e-324,
+  "baseline": 0.4864847991242894,
+  "cusum": 0.7903634598272544,
+  "gbdt_A": 0.8813233088619853,
+  "gbdt_B": 0.8329938383897703,
+  "changeonly": 0.8732374736672291,
+  "bayes_B": 0.9974604383254227,
+  "policy": 0.251134925586616,
+  "geometric_6A": 0.251134925586616
+ },
+ "spec": {
+  "null": "evaluation.reference_detectors:NullDetector",
+  "baseline": "evaluation.baseline:BaselineDetector",
+  "cusum": "spm.detector:StatisticalDetector",
+  "gbdt_A": "spm.frozen:StandardGBDTDetector",
+  "gbdt_B": "spm.supervised:SupervisedDetector",
+  "changeonly": "spm.changeonly:ChangeOnlyDetector",
+  "bayes_B": "spm.bayes:BayesDetector",
+  "policy": "spm.fusion:FusionDetector",
+  "geometric_6A": "spm.geometric:GeometricFusionDetector"
+ },
+ "labels": {
+  "null": "NullDetector (reference)",
+  "baseline": "Official baseline",
+  "cusum": "CUSUM",
+  "gbdt_A": "GBDT A",
+  "gbdt_B": "GBDT B",
+  "bayes_B": "Bayesian filter B",
+  "changeonly": "Change-only GBDT",
+  "policy": "BO fusion (Stage 5B)",
+  "geometric_6A": "Physics-informed BO (Stage 6A)"
+ },
+ "primary": "geometric_6A",
+ "fallback_if_check_failed": "policy",
+ "geometric_check_pass": true,
+ "rules": "no retraining, no parameter or threshold changes from validation outcomes; sweeps are plots only",
+ "sha256": {
+  "configs/stage6_thresholds.json": "40460584460d24dee328f6e28aacaa05f83fe2e2b742fcf62824a2a011f0c0a8",
+  "configs/stage6_frozen.json": "1712fd5cfbe6e2a0bb78d83d96fbe2e16a146b3afb324bc152356022766ea113",
+  "configs/stage6a_geometric.json": "79a457722dcfef15ea8ccafb7a5d78e3e5704429e55d2eefd235075dec6c8b7e",
+  "configs/stage6a_spec.json": "e7d588ef4e997daca44876936140d2a070be26b9998e132499c30e64ab017991",
+  "configs/stage5b_policy.json": "cee2a5eb0ac81683ad8496c8ca72ed2a1ef82d26cc68c5f55fc3414d4fec41dc",
+  "spm/geometric.py": "b51aeefa5d316e42fd646d1bbcc2ae085d3c32db77dcd8595f8b06c0cd786ca3",
+  "spm/fusion.py": "65eba86db69151bee1cf386ee8fb2b93892d8870e13f9df7fd7167c5437ac1ba",
+  "reports/stage7_geometric_check.json": "c0eccee39e0b4e86999c9472a0cd4e487312737a496fa8f1439e04204a834078",
+  "scripts/stage7_geometric_check.py": "30e9b5a01e91aba7935b91f2c5a17f1131ba56e2a991fe92c2579303663f2c86"
+ }
+}

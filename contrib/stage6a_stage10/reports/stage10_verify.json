@@ -1,0 +1,38 @@
+{
+ "audit": {
+  "n": 600,
+  "p_identical": 600,
+  "earlier_rows_identical": 600,
+  "final_p_clean_identical": 600,
+  "class_matches_offline": 600,
+  "alarm_identical": 600
+ },
+ "official": {
+  "fit": {
+   "n": 100,
+   "p_deg_bit_identical": 100,
+   "earlier_rows_identical": 100,
+   "final_row_changed": 78
+  },
+  "dev": {
+   "n": 25,
+   "p_deg_bit_identical": 25,
+   "earlier_rows_identical": 25,
+   "final_row_changed": 16
+  }
+ },
+ "causality_audit": {
+  "scans": [
+   "scan_train_013",
+   "scan_train_014",
+   "scan_train_015"
+  ],
+  "cuts": [
+   95,
+   300,
+   700,
+   1022
+  ],
+  "passed": true
+ }
+}

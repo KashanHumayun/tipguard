@@ -1,0 +1,86 @@
+[
+ {
+  "scan_id": "aud_000_c0",
+  "surface": {
+   "family": "beads",
+   "pitch": 1.0,
+   "surface_seed": 3627083760
+  },
+  "scan": {
+   "class": 0,
+   "seed": 1323123355,
+   "tip_seed": 885911529
+  },
+  "alarm": -1
+ },
+ {
+  "scan_id": "aud_000_c2",
+  "surface": {
+   "family": "beads",
+   "pitch": 1.0,
+   "surface_seed": 3627083760
+  },
+  "scan": {
+   "class": 2,
+   "seed": 3081674168,
+   "tip_seed": 2217820549
+  },
+  "alarm": 354
+ },
+ {
+  "scan_id": "aud_011_c1",
+  "surface": {
+   "family": "beads",
+   "pitch": 5.0,
+   "surface_seed": 2908059216
+  },
+  "scan": {
+   "class": 1,
+   "seed": 2089789176,
+   "tip_seed": 2233073116
+  },
+  "alarm": 442
+ },
+ {
+  "scan_id": "aud_011_c4",
+  "surface": {
+   "family": "beads",
+   "pitch": 5.0,
+   "surface_seed": 2908059216
+  },
+  "scan": {
+   "class": 4,
+   "seed": 1020395288,
+   "tip_seed": 3483914143
+  },
+  "alarm": 586
+ },
+ {
+  "scan_id": "aud_060_c3",
+  "surface": {
+   "family": "pores",
+   "pitch": 1.0,
+   "surface_seed": 1503150161
+  },
+  "scan": {
+   "class": 3,
+   "seed": 2876739474,
+   "tip_seed": 541884165
+  },
+  "alarm": -1
+ },
+ {
+  "scan_id": "aud_071_c2",
+  "surface": {
+   "family": "pores",
+   "pitch": 5.0,
+   "surface_seed": 1674751696
+  },
+  "scan": {
+   "class": 2,
+   "seed": 3893603613,
+   "tip_seed": 4148775741
+  },
+  "alarm": -1
+ }
+]

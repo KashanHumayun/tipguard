@@ -1,0 +1,35 @@
+{
+ "stage": 6,
+ "rule": "evaluation.metrics.calibrate_threshold(peaks of the 5 reserved clean calibration scans, 0.05); 0 of 5 may alarm",
+ "calibration_scans": [
+  "scan_train_032",
+  "scan_train_049",
+  "scan_train_064",
+  "scan_train_074",
+  "scan_train_116"
+ ],
+ "frozen_hashes": "configs/stage6_frozen.json",
+ "warning": "zero alarms among five clean scans is not population-level FAR control",
+ "primary": "policy",
+ "fallback": "changeonly",
+ "tau": {
+  "null": 5e-324,
+  "baseline": 0.4864847991242894,
+  "cusum": 0.7903634598272544,
+  "gbdt_A": 0.8813233088619853,
+  "gbdt_B": 0.8329938383897703,
+  "changeonly": 0.8732374736672291,
+  "bayes_B": 0.9974604383254227,
+  "policy": 0.251134925586616
+ },
+ "spec": {
+  "null": "evaluation.reference_detectors:NullDetector",
+  "baseline": "evaluation.baseline:BaselineDetector",
+  "cusum": "spm.detector:StatisticalDetector",
+  "gbdt_A": "spm.frozen:StandardGBDTDetector",
+  "gbdt_B": "spm.supervised:SupervisedDetector",
+  "changeonly": "spm.changeonly:ChangeOnlyDetector",
+  "bayes_B": "spm.bayes:BayesDetector",
+  "policy": "spm.fusion:FusionDetector"
+ }
+}

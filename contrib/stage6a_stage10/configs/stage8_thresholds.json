@@ -1,0 +1,22 @@
+{
+ "stage": 8,
+ "tau_A_stage6_5scans": {
+  "baseline": 0.4864847991242894,
+  "policy": 0.251134925586616,
+  "geometric_6A": 0.251134925586616,
+  "geometric_alone": 5e-324,
+  "baseline_G": 0.4864847991242894,
+  "fixed6040": 0.29224176754098286,
+  "fixed6040_G": 0.29224176754098286
+ },
+ "tau_B_pooled_40scans": {
+  "baseline": 0.5000257179162494,
+  "policy": 0.251134925586616,
+  "geometric_6A": 0.251134925586616,
+  "geometric_alone": 5e-324,
+  "baseline_G": 0.5000257179162494,
+  "fixed6040": 0.29224176754098286,
+  "fixed6040_G": 0.29224176754098286
+ },
+ "note": "from clean peaks only; B is the official pooled calibration (D-016)"
+}

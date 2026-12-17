@@ -1,0 +1,66 @@
+{
+ "stage": "5B",
+ "frozen": "2026-12-14, before any fused policy was scored on any scan. Inspected beforehand: only existing Stage 5 results of the three base detectors (their OOF thresholds and the logits of their highest OOF clean peaks, to check that the clip keeps the anchors exact).",
+ "data": {
+  "policy_development": "OOF predictions of the 100 fitting scans (five grouped Stage 3 folds); 20 clean, 80 degraded",
+  "development": "25 dev scans, evaluated once after the policy is frozen; examined in earlier stages, so not independent test evidence",
+  "never_read": "reserved calibration scans, official validation scans"
+ },
+ "base_detectors": {
+  "gbdt_A": {"label": "GBDT A (Stage 3 standard)", "oof": "runs/stage3/standard/oof", "fit": "runs/stage3/standard/fit",
+             "dev": "runs/stage3/standard/dev", "config": "configs/stage3_standard.json"},
+  "changeonly": {"label": "Change-only GBDT (Stage 5 A)", "oof": "runs/stage5/changeonly/oof", "fit": "runs/stage5/changeonly/fit",
+                 "dev": "runs/stage5/changeonly/dev", "config": "configs/stage5_changeonly.json"},
+  "cusum": {"label": "CUSUM (Stage 2; OOF refits of Stage 5)", "oof": "runs/stage5/cusum/oof", "fit": "runs/stage2/cusum/fit",
+            "dev": "runs/stage2/cusum/dev", "config": "configs/detector_cusum.json"}
+ },
+ "not_retrained": "all three base detectors are used exactly as saved; their per-fold OOF predictions are read from disk",
+ "score_alignment": {
+  "centers": "tau_m = the base detector's own official 5 % threshold on its 20 fitting-clean OOF peaks (reports/stage5_oof.json tau: gbdt_A, changeonly, cusum_oof)",
+  "transform": "u_m(t) = clip(logit(clip(p_m(t), 1e-12, 1 - 1e-12)) - logit(tau_m), -4, +4)",
+  "meaning": "u_m = 0 at the detector's own clean operating threshold; u_m > 0 means it would alarm on its own. For the GBDTs logit(p) is the model's damage log odds; for CUSUM p = s / (1 + s), so logit(p) = log s and u is the log of the CUSUM statistic relative to its threshold value",
+  "clip": "4 logit units (odds ratio e^4 ~ 55 around the threshold). Fixed in advance: it must exceed 1.58, the largest u of a highest clean peak among the anchors, so that every anchor reproduces its base detector exactly at k = 0, 1 and 2; below -4 the evidence counts as absent (a zero CUSUM statistic would otherwise be -inf, an unbounded veto); above +4 one detector cannot dominate by extreme confidence",
+  "scale": "only locations are aligned. Spreads differ between detectors and are absorbed by the weights, which are free on the simplex; the threshold is re-derived for every policy, so the overall scale of the fused score is irrelevant"
+ },
+ "policy": {
+  "fused_evidence": "x(t) = w_A u_A(t) + w_C u_C(t) + w_U u_U(t), w >= 0, w_A + w_C + w_U = 1 (A = GBDT A, C = change-only, U = CUSUM)",
+  "persistence": "S(96) = x(96); S(t) = a x(t) + (1 - a) S(t-1); a = 1 - 2^(-1/h) for half-life h in rows, a = 1 at h = 0",
+  "output": "p_deg(t) = 1 / (1 + exp(-S(t))) for t >= 96, a monotone transform, not a calibrated probability; rows 0-95 return clean (p_deg = 0) as all base detectors do",
+  "alarm": "official first threshold crossing p_deg >= tau_policy; tau_policy = evaluation.metrics.calibrate_threshold(OOF fused peaks of the 20 fitting-clean scans, 0.05)",
+  "classes": "linear opinion pool of the base detectors' conditional damage-class distributions: c_m = q_m[1:] / sum(q_m[1:]) (uniform when the detector gives zero damage mass), c = sum_m w_m c_m; class_probs = (1 - p_deg, p_deg c). The official class is argmax of c at the last row of a scan that alarmed",
+  "parameters": {"w_A": "[0, 1]", "w_C": "[0, 1 - w_A]", "h": "[0, 32] rows"},
+  "w_U": "1 - w_A - w_C",
+  "anchors": {"gbdt_A": [1, 0, 0], "changeonly": [0, 1, 0], "cusum": [0, 0, 1], "half_life": 0,
+              "property": "a vertex with h = 0 is a strictly increasing transform of that base detector's p_deg, so threshold and alarms coincide with the base detector's at every k"}
+ },
+ "bayesian_optimisation": {
+  "objective": "exact official mean penalised detection latency (rows) over the 80 degraded fitting scans at tau_policy (k = 1 of 20 clean scans may alarm); premature alarms and misses cost n_lines - onset",
+  "minimised": true,
+  "budget": 32,
+  "initial_design": "the 3 anchors, then 8 scrambled Sobol points (scipy.stats.qmc.Sobol, d = 3, seed 20261214) mapped to the domain: w_A = 1 - sqrt(u1), w_C = sqrt(u1)(1 - u2), w_U = sqrt(u1) u2 (uniform on the simplex), h = 32 u3",
+  "iterations": 21,
+  "gp_inputs": "(w_A, w_C, h / 32)",
+  "surrogate": "sklearn GaussianProcessRegressor: ConstantKernel(1.0, (1e-3, 1e3)) * Matern(nu = 2.5, length_scale = [0.3, 0.3, 0.3], bounds (1e-2, 1e1)) + WhiteKernel(1e-2, (1e-6, 1)); normalize_y = True; n_restarts_optimizer = 8; random_state 20261214. The white term absorbs the piecewise-constant jumps of a latency computed on 80 scans",
+  "acquisition": "expected improvement over the best observed objective, xi = 0, with the latent (noise-free) GP standard deviation",
+  "acquisition_search": "maximised over a fixed candidate set: 8192 scrambled Sobol points (seed 20261215) mapped as above, 512 points on each of the 3 simplex edges x h (2-D Sobol, seed 20261216), and the 3 vertices at 64 evenly spaced h; candidates within 1e-6 of an evaluated point are excluded",
+  "recorded": "every evaluated parameter vector; GP mean, latent and total standard deviation and EI at the chosen point before it was evaluated; fitted kernel; incumbent after each evaluation; k = 0, 1, 2 operating points, false alarms, valid / premature / missed and macro-F1 of every evaluated policy",
+  "label": "policy-development results: the objective is evaluated on the same OOF scans that select the policy, so they are optimistic, not unbiased generalisation estimates"
+ },
+ "selection": {
+  "incumbent": "the evaluated policy with the lowest k = 1 latency; ties: lower k = 0 latency, then fewer premature alarms at k = 1, then the earlier evaluation",
+  "strongest_individual": "the anchor with the lowest OOF k = 1 latency",
+  "adoption_rule": [
+   "k = 1 latency at least 20 rows lower than the strongest individual detector",
+   "k = 0 latency not higher than the strongest individual detector",
+   "premature alarms at k = 1 at most 5 more than the strongest individual detector"
+  ],
+  "if_rule_fails": "the strongest individual detector is preserved as the fallback; the BO policy is reported as a negative result",
+  "development_check": "dev evaluated once after freezing. If the BO policy has a higher dev latency than the fallback at the same rule, the recommendation is marked tentative; dev is never used to change the policy",
+  "post_freeze_diagnostics_outside_budget": "leave-one-detector-out (weights renormalised, same h), smoothing-only control (strongest anchor with the selected h), per-scan best anchor (oracle bound); not used for selection"
+ },
+ "evaluation": {
+  "comparators": ["baseline", "cusum_oof", "gbdt_A", "changeonly", "bayes_B", "policy"],
+  "operating_points": "k = 0, 1, 2 OOF; dev at each method's OOF k = 1 threshold (baseline: its external fit-clean threshold)",
+  "bootstrap": "paired source-group bootstrap, 20000 draws, seed 20261214"
+ }
+}

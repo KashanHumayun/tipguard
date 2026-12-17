@@ -1,0 +1,48 @@
+{
+ "stage": "6C",
+ "frozen": "2026-12-14, before any matched pair was simulated and before any model was trained",
+ "pairs": {
+  "n": 48,
+  "simulator": "official upstream/code/simulator unchanged: generate_surface, sample_tip_schedule (official degradation sampler), simulate_scan; checked by bit-exact regeneration of fit scans of all four damage classes and of analytic clean fit/dev scans",
+  "matching": "within a pair: same surface (family, seed, pitch), same scan seed (noise realisation), same confounders and line rate; only the tip schedule differs (TipState() on every line vs the sampled degradation schedule)",
+  "design_per_class": "12 pairs for each damage class: 1 nm linear_fibers 3, 1 nm bacteria 3, 1 nm circular_fibers 1, 1 nm pores 1, 5 nm bacteria 2, 5 nm linear_fibers 1, 5 nm beads (blunting, double tip) or grating (fracture, debris) 1. Totals: 32 at 1 nm, 16 at 5 nm; 24 of 48 are 1 nm linear fibres or bacteria",
+  "confounders": "Latin hypercube over the official sample_confounders ranges; line rate 1 Hz at 5 nm, Latin hypercube 1.5-2.5 Hz at 1 nm",
+  "seeds": "SeedSequence(6206121420261214) spawn key 3 (keys 0 and 1 are the Stage 6B banks, key 2 the Stage 6C audit bank); independence checked against fit/dev manifests and both other banks"
+ },
+ "training": {
+  "model": "change-only GBDT only: the 88 retained features, Stage 5 hyperparameters and seed unchanged, persistence 1",
+  "rows": "rows 96.. of each scan, labels as before (class from onset on). Synthetic clean partner: all rows; synthetic degraded scan: rows >= onset only, because its pre-onset rows are bit-identical to its clean partner's (verified) and would be duplicated observations",
+  "weights": "original rows keep their Stage 5 weights (spm.supervised.row_weights on the training scans). Synthetic rows get row_weights-style relative weights, rescaled so that for every class c the synthetic total equals one third of the original total: 75 % of each class's weight is original data, 25 % synthetic",
+  "folds": "existing five grouped folds: fold model k trains on the original scans of the other four folds plus all 48 pairs (the pairs are fresh surfaces, outside every fold); the full model trains on all 100 fitting scans plus all pairs"
+ },
+ "detector": {
+  "name": "Stage 6C = Stage 6A with the change-only component replaced by the augmented model",
+  "unchanged": "fusion weights (0.14963285925861436, 0.471826844744367, 0.37854029599701866), half-life 31.864624440670013, clip 4, warm-up 96, GBDT A, CUSUM, geometric alarm (2 nm, 0.999)",
+  "recomputed_from_training_evidence_only": "change-only centre = official 5 % rule on the OOF peaks of the augmented model on the 20 fitting-clean scans; fused tau_0 / tau_1 = thresholds letting 0 / 1 fitting-clean OOF peaks alarm"
+ },
+ "evaluation": {
+  "matched_operating_points": "each detector at its own tau_0 and tau_1 (0 and 1 fitting-clean OOF false alarms)",
+  "metrics": "mean / median penalised latency, clean false alarms, valid / premature / missed, exact onset, macro-F1, per class; paired grouped bootstrap",
+  "simulated_far": "existing Stage 6B optimisation bank (regenerated bit-exactly) and a fresh audit bank (spawn key 2, 120 scans, same design rules), both scored only after the candidate is frozen; Wilson intervals; paired exact McNemar test on the same scans",
+  "diagnostic": "OOF latency of each detector at the threshold letting 6 of 120 optimisation-bank scans alarm (matched simulated FAR); not used for adoption",
+  "dev": "25 dev scans once, at each detector's OOF tau_0 / tau_1"
+ },
+ "adoption_rule": {
+  "adopt_stage6c_only_if_all": [
+   "audit-bank FAR at tau_1 at least 8 percentage points lower than Stage 6A's on the same scans, with exact two-sided McNemar p < 0.05",
+   "optimisation-bank FAR at tau_1 lower than Stage 6A's",
+   "OOF mean penalised latency at tau_0 and at tau_1 no more than 10 rows higher than Stage 6A's",
+   "dev at tau_1: no added clean false alarm and no added premature alarm"
+  ],
+  "otherwise": "retain Stage 6A"
+ },
+ "not_done": "no BO or other search; no calibration-scan outcome used; no official validation or hidden-test data; geometric margin unchanged",
+ "amendments": [
+  {
+   "when": "2026-12-14, after the 48 pairs were simulated and before any model was trained or any result was seen",
+   "change": "synthetic degraded rows whose 111-feature vector is exactly identical to the clean partner's vector of the same row are also dropped (not only pre-onset rows)",
+   "reason": "the official sampler sometimes draws a damage that leaves rows unchanged (blunting keeps R0 on its onset row; some double tips/debris never touch the surface: pair_25 is identical to its clean partner on all post-onset rows); such rows are duplicated observations with contradicting labels, the case the specification asks to avoid. 1942 rows affected",
+   "verification_note": "3 of 85 degraded analytic fit/dev scans regenerate to within 1e-12 nm in a single row instead of bit-exactly (floating-point summation order); the other 82 are bit-identical"
+  }
+ ]
+}

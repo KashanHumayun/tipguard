@@ -1,0 +1,12 @@
+{
+ "name": "stage6a_geometric",
+ "description": "Stage 5B policy + physics-informed immediate geometric alarm (Stage 6A)",
+ "base_policy_config": "configs/stage5b_policy.json",
+ "base_policy_sha256": "cee2a5eb0ac81683ad8496c8ca72ed2a1ef82d26cc68c5f55fc3414d4fec41dc",
+ "half_angle_deg": 15.0,
+ "margin_nm": 2.0,
+ "alarm_score": 0.999,
+ "tau_unchanged_stage5b": 0.1830639662283194,
+ "spec": "configs/stage6a_spec.json",
+ "frozen": "before G was computed on any scan"
+}

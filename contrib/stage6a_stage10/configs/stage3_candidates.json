@@ -1,0 +1,18 @@
+{
+ "frozen": "2026-12-14, after the fit-only diagnostics of reports/stage3_fitdiag.json and before any supervised prediction on a development scan",
+ "selection_rule": "A candidate is eligible if it raises at most 1 false alarm on the 5 dev clean scans at its provisional threshold. Among eligible candidates the lower dev mean penalised latency wins. If none is eligible: fewer dev false alarms, then lower latency. An exact tie goes to 'standard'.",
+ "candidates": {
+  "standard": {
+   "description": "A: compact boosted trees, fixed before any training",
+   "persistence_rows": 1,
+   "params": {"learning_rate": 0.05, "max_iter": 150, "max_leaf_nodes": 8, "max_depth": 3,
+              "min_samples_leaf": 500, "l2_regularization": 1.0, "max_features": 1.0, "max_bins": 255}
+  },
+  "regularised": {
+   "description": "B: A with one change, 30 iterations instead of 150 (lowest scan-grouped out-of-fold log loss of A on fit)",
+   "persistence_rows": 1,
+   "params": {"learning_rate": 0.05, "max_iter": 30, "max_leaf_nodes": 8, "max_depth": 3,
+              "min_samples_leaf": 500, "l2_regularization": 1.0, "max_features": 1.0, "max_bins": 255}
+  }
+ }
+}

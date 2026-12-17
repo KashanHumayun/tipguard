@@ -1,0 +1,39 @@
+{
+ "name": "stage8_fixed6040",
+ "description": "Stage 6B comparator \"fixed 60/40\": weights (gbdt_A, changeonly, cusum) = (0, 0.6, 0.4), Stage 5B half-life, centres, clip and base detectors unchanged. Not tuned.",
+ "frozen": "definition taken from configs/stage6b_frozen.json (frozen in Stage 6B); weights NOT optimised",
+ "weights": {
+  "gbdt_A": 0.0,
+  "changeonly": 0.6,
+  "cusum": 0.4
+ },
+ "half_life": 31.864624440670013,
+ "centers": {
+  "gbdt_A": 0.9027878776903482,
+  "changeonly": 0.860463669988805,
+  "cusum": 0.7863875873491127
+ },
+ "clip": 4.0,
+ "eps": 1e-12,
+ "warmup_rows": 96,
+ "tau": null,
+ "tau_source": "not used: Stage 8 calibrates thresholds with the official rule",
+ "base_detectors": {
+  "gbdt_A": {
+   "model_file": "models/stage3_standard.npz",
+   "persistence_rows": 1
+  },
+  "changeonly": {
+   "model_file": "models/stage5_changeonly.npz",
+   "persistence_rows": 1
+  },
+  "cusum": {
+   "params_file": "configs/detector_cusum.json"
+  }
+ },
+ "pitches_nm": [
+  1.0,
+  5.0
+ ],
+ "feature_config_hash": "c145ccdc81a79d4c28028892b0b137a89b0ba1bc3ef97d0b0a385dcbd55f3145"
+}
