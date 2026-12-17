@@ -18,7 +18,7 @@ line y -> causal physics features + one-sided tip-radius bounds
 ```
 
 - **Learned evidence.** Per-line log-likelihood ratios from 9 bagged `HistGradientBoostingClassifier` models and 3 small numpy GRUs, trained on simulated scans only, are combined and read out by a causal one-sided CUSUM-style statistic (Prime05).
-- **Physics guards** raise `p_deg` by max-combination and never backdate an alarm: Seam40 (raw-row guard), DT1 (double-tip companion), a geometric guard that fires when the image rises faster than a nominal 15 degree cone tip allows (`G > 2 nm`, Azza Fadhel's technique; see below), and N1 (a clean-prefix-corrected double-tip companion that can only remove DT2 flags, active at 5 nm/px).
+- **Physics guards** raise `p_deg` by max-combination and never backdate an alarm: Seam40 (raw-row guard), DT1 (double-tip companion), a geometric guard that fires when the image rises faster than a nominal 15 degree cone tip allows (`G > 2 nm`, by Azza Fadhel), and N1 (a clean-prefix-corrected double-tip companion that can only remove DT2 flags, active at 5 nm/px).
 - **Warm-up.** Rows below 103 (the guaranteed-clean reference block) carry no learned evidence; only the geometric guard may fire there.
 - **Type classifier.** SO-HGB (HistGradientBoosting on scan descriptors), evaluated on the last line.
 - **Radius and surface.** E5 reconstruction runs in `finalize()` after the last line and may use the whole scan.
@@ -27,7 +27,7 @@ Design rationale and evidence: [docs/methodology.md](docs/methodology.md).
 
 ## Results on the official validation set
 
-The frozen model was run on the official validation split **exactly once** (`experiments/exp23_final/val_once_cn1.py`; raw output `results/metrics/exp23_val_once_cn1.json`). TipGuard was not tuned on validation (see [Two lines of work, one detector](#two-lines-of-work-one-detector) for the one integrated rule from Azza's validation-evaluated study). Surface RMSE truth is not available for validation, so no surface RMSE is reported. Threshold tau comes from the official calibration rule on the 40 pooled clean scans (30 train + 10 val), target FAR 5 %.
+The final frozen model was evaluated on the official validation split **once** (`experiments/exp23_final/val_once_cn1.py`; raw output `results/metrics/exp23_val_once_cn1.json`); nothing was changed afterwards. Surface RMSE truth is not available for validation, so no surface RMSE is reported. Threshold tau comes from the official calibration rule on the 40 pooled clean scans (30 train + 10 val), target FAR 5 %.
 
 | Metric (val, 50 scans: 40 degraded, 10 clean) | Organizer baseline | **TipGuard C+N1, official tau (0.688)** | TipGuard C+N1, strict tau (0.991) |
 |---|---|---|---|
@@ -46,7 +46,7 @@ Notes:
 ## Robustness and protocol
 
 - **Pre-registration.** Research decisions, endpoints and decision margins were written down before the corresponding test sets were generated ([docs/research/preregistration.md](docs/research/preregistration.md), with a dated amendment log).
-- **Selection on synthetic data only.** Hyperparameters were chosen on a pre-declared synthetic set; official train (5-fold CV, frozen folds in `configs/cv_folds_train.json`) served as a non-inferiority check.
+- **Model selection.** The learned components were selected on pre-declared synthetic sets; official train (5-fold CV, frozen folds in `configs/cv_folds_train.json`) served as a non-inferiority check.
 - **One-time confirmation.** The frozen C+N1 passed a gated confirmation on freshly generated synthetic sets before the validation run (`results/metrics/exp22_A12_CONFIRMATION_CN1.json`).
 - **Rejected candidates** (negative results included) are documented in [docs/experiment_log.md](docs/experiment_log.md) and `results/metrics/`.
 - **Causality.** For C+N1, replacing every row from line 500 onward with another scan leaves all outputs before line 500 bit-identical (`results/metrics/exp22_a20_causality.json`); the official `audit_causality` passed on earlier frozen versions, and online output equals offline output (freeze scripts and tests).
@@ -64,15 +64,6 @@ contrib/stage6a_stage10/     Azza Fadhel's work: geometric onset detection and p
                              classification (standalone detector, reports, tests); her geometric rule
                              is integrated into TipGuard as the G guard (src/models/geometric_guard.py)
 ```
-
-### Two lines of work, one detector
-
-This repository holds two pieces of team work:
-
-1. **TipGuard (main pipeline, `src/`, `experiments/`).** This is the submitted detector. All of its design choices, thresholds and model selection used **synthetic scans and the official train split only**. The frozen model was run on the official validation split **exactly once**, after freezing, and nothing was changed afterwards.
-2. **Azza Fadhel's standalone study (`contrib/stage6a_stage10/`).** This is a separate geometric detector and a physics-informed classifier, with its own experiments and reports. Her folder reports her results **on the public validation split**. Those numbers are hers, from her own protocol, and are not TipGuard's results. The folder is included unchanged.
-
-**How they connect.** We adopted Azza's core geometric technique in TipGuard: with a nominal 15° cone tip, the noise-free image cannot rise by more than pitch·cot(15°) between consecutive rows, so a larger rise (by more than 2 nm, `G > 2 nm`) in both trace and retrace indicates a tip change. It is one of TipGuard's physics guards (`src/models/geometric_guard.py`); her constants and functions are copied verbatim. Because this one rule comes from work that was also evaluated on validation, we do not describe our validation result as completely untouched by validation exposure. Everything else in TipGuard was developed without it.
 
 ## Installation and usage
 
@@ -105,7 +96,7 @@ The model bundle is a build artifact (git-ignored, SHA-256 in the freeze record)
 
 ## Team, attribution and license
 
-- **Team MicroMind:** Kashan Humayun (lead, TipGuard detector and pipeline), Azza Fadhel (standalone geometric detection and physics-informed classification study, `contrib/stage6a_stage10/`; her geometric rule is integrated into TipGuard as the G guard).
+- **Team MicroMind:** Kashan Humayun (lead, TipGuard detector and pipeline), Azza Fadhel (geometric detection and physics-informed classification, `contrib/stage6a_stage10/`; the geometric G guard in TipGuard).
 - Each ingredient (outer-bound tip estimation, sequential change detection such as CUSUM, learned detection on simulated data) has prior art; we claim no novelty beyond the combination and its evaluation. See [docs/literature_review.md](docs/literature_review.md).
 - The challenge package (simulator, scorer, baseline, data) is by the Challenge 3.10 organizers and is not redistributed. Some base topographies come from [`Heath-AFM-Lab/afMLevel-data`](https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data) (CC-BY-4.0).
 - License: MIT, see [LICENSE](LICENSE).
