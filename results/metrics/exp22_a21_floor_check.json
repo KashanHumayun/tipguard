@@ -1,0 +1,104 @@
+{
+ "CN1": {
+  "mean_latency": 74.24,
+  "far_heldout": 0.065,
+  "premature": 13.5,
+  "missed": 62.5,
+  "valid": 724.0,
+  "macro_f1": 0.7078,
+  "obs_healthy_S1_S3": 11.5,
+  "obs_S0": 6.0,
+  "obs_S4_S6_valid": 83.5,
+  "folds": [
+   {
+    "tau": 0.8351191105033338,
+    "n_cal_positive": 69,
+    "far_heldout": 0.04,
+    "outcomes": {
+     "valid": 724,
+     "premature": 9,
+     "missed": 67
+    },
+    "macro_f1": 0.7065476950401605,
+    "obs_healthy": 9,
+    "obs_S0": 5,
+    "obs_S4_S6_valid": 83
+   },
+   {
+    "tau": 0.6778508422596249,
+    "n_cal_positive": 58,
+    "far_heldout": 0.09,
+    "outcomes": {
+     "valid": 724,
+     "premature": 18,
+     "missed": 58
+    },
+    "macro_f1": 0.7090352507731843,
+    "obs_healthy": 14,
+    "obs_S0": 7,
+    "obs_S4_S6_valid": 84
+   }
+  ]
+ },
+ "Floor": {
+  "mean_latency": 74.24,
+  "far_heldout": 0.065,
+  "premature": 13.5,
+  "missed": 62.5,
+  "valid": 724.0,
+  "macro_f1": 0.7078,
+  "obs_healthy_S1_S3": 11.5,
+  "obs_S0": 6.0,
+  "obs_S4_S6_valid": 83.5,
+  "folds": [
+   {
+    "tau": 0.8351191105033338,
+    "n_cal_positive": 10,
+    "far_heldout": 0.04,
+    "outcomes": {
+     "valid": 724,
+     "premature": 9,
+     "missed": 67
+    },
+    "macro_f1": 0.7065476950401605,
+    "obs_healthy": 9,
+    "obs_S0": 5,
+    "obs_S4_S6_valid": 83
+   },
+   {
+    "tau": 0.6778508422596249,
+    "n_cal_positive": 6,
+    "far_heldout": 0.09,
+    "outcomes": {
+     "valid": 724,
+     "premature": 18,
+     "missed": 58
+    },
+    "macro_f1": 0.7090352507731843,
+    "obs_healthy": 14,
+    "obs_S0": 7,
+    "obs_S4_S6_valid": 84
+   }
+  ]
+ },
+ "paired_Floor_minus_CN1": {
+  "delta": [
+   0.0,
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "better_tied_worse": [
+   0,
+   800,
+   0
+  ]
+ },
+ "gpt_primary_criteria": {
+  "saves_5": false,
+  "ci_upper_lt0": false,
+  "premature_not_up": true,
+  "far_not_up": true
+ }
+}

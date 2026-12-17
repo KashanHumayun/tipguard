@@ -827,3 +827,16 @@ Runtime under 8-worker load: detector median 29.0 ms/row, p99 58.6 ms/row; both 
 p99 0.61 ms/row.
 
 Neither variant replaces the frozen model.
+
+### A21 (exploratory, not pre-registered): GPT "TipGuard_stability" package, 17 Dec 2026 18:33 CET
+The package (zip sha d585f21d…, pdf sha 24247ad6…) has a valid SHA256SUMS. Its replay (`analyze.py`,
+`attribute.py`) reproduces the archived JSON; the 99 differences are all below 1e-9 (NumPy 2.5.5 vs 2.3.5).
+GPT's own verdict is negative:
+- On their 172-scan fresh panel, the main "Support" rule gives 96.71 vs 94.26 for C+N1 (+2.45, CI [−10.4, +12.8]).
+- "Floor" gives 91.23 (−3.03, CI [−15.3, +6.1]). It fails GPT's primary criteria.
+
+Independent check of Floor (prime < 0.6397 set to 0; physical unchanged) on the cached A20 synthG/obsG streams, same
+2-fold protocol: Floor equals C+N1 on all 800 degraded scans (Δ 0.00, 800/800 tied), on held-out FAR and on obsG.
+The calibrated τ (0.835 and 0.678) sits above the floor in both folds, so Floor cannot change any crossing. It only
+acts when calibration puts τ below 0.64, as on GPT's panels (τ 0.438 and 0.471). It changes nothing on official
+validation either (τ 0.688). No change to the frozen model.
