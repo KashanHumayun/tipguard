@@ -58,7 +58,7 @@ def stage2():
     ents = {e["scan_id"]: e for e in C.load("train")[0]}
     es, Lb, Lg = C.load("train"); folds = cv_eval.fold_of()
     trig = {}
-    for det, f in (("C", "stream_train_pdeg_C.npz"), ("C+N1", "stream_train_pdeg_CN1.npz"), ("A", "stream_train_pdeg_A.npz")):
+    for det, f in (("C", "stream_train_pdeg_C.npz"), ("C+N1", "stream_train_pdeg_CN1.npz"), ("A", "stream_train_pdeg_A.npz"), ("Fusion", "stream_train_pdeg_Fusion.npz")):
         with np.load(DP / "exp22" / f) as a:
             trig[det] = cv_eval._rows({s: a[s] for s in ents}, None).set_index("scan_id").trig.to_dict()
     D = {}
@@ -84,7 +84,7 @@ def stage2():
             "S-HGB": ("HGB_aug", True, False), "SO-HGB": ("HGB_aug", True, True)}
     rng = np.random.default_rng(20261215); idx = [rng.integers(0, len(ids), len(ids)) for _ in range(2000)]
     res, pred = {}, {}
-    for det in ("A", "C", "C+N1"):
+    for det in ("A", "C", "C+N1", "Fusion"):
         for arm, (kind, use_s, use_o) in arms.items():
             cl = {}
             for f in range(cv_eval.N_FOLDS):
