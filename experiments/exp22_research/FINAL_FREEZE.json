@@ -1,0 +1,41 @@
+{
+ "name": "tipguard_c_n1_sohgb_e5_v1",
+ "entry": "src.models.tipguard_c_n1:make_detector (TIPGUARD_BUNDLE -> bundle below)",
+ "components": "Fusion evidence (bagD 9 HGB + 3 numpy GRU, 0.5/0.5) -> Prime05 v1 readout -> Seam40 v1 guard -> DT1 v1 companion -> geometric guard G (Azza Fadhel, contrib/stage6a-stage10 bc2f51d; half-angle 15 deg, margin 2 nm, p=0.999) -> N1 (GPT package; DT2 minus clean-prefix baseline, 5 nm only, removes DT2 flags only); type classifier SO-HGB (A13); E5 radius/surface unchanged; tau_internal 0.6677 (frozen)",
+ "bundle": {
+  "path": "data/processed/final/tipguard_ps40_dt1_sohgb_full.pkl",
+  "sha256": "836d3422985a8b89f6c29f321d5b149e7d0603166d0f87df73cf2b50c1ed09d9"
+ },
+ "sources": {
+  "src/models/tipguard.py": "ae889c19a7988ecb6823d3f29d39a31ba22a1bc650ee702b060eb469cb6f2fa0",
+  "src/models/tipguard_fusion.py": "57e42d0292af765e93a4832cbc8d19d70d3fdf4f87d5561aaea4b8ae52b832fa",
+  "src/models/tipguard_prime05.py": "b94258d868bb6e5f4d7ee0f99f98a94a0ca04bd7d708e2aa5fb83ad05dc8ca2f",
+  "src/models/prime05_readout.py": "d8905c71f137cf296748b3c34de3d3f35c1150f8c3b49945428bee2a8abf3419",
+  "src/models/seam40_guard.py": "cdd7d479ea3c3faa1bf98ae99738d924f3f044e80e315a9ff73d5ae43e6d00d2",
+  "src/models/tipguard_prime05_seam40.py": "1a67897ba96dac0bdcf69dc66be066a4c2577981611d2ee91223eef2326d6e0c",
+  "src/models/dt1_companion.py": "3f206c0da6c37bd3ecaddabd9a551052ffbfe4e1388811c3717d0975994c6b8b",
+  "src/models/tipguard_ps40_dt1.py": "a9babbfb8d72eaffbd1a50d8dc10e6cea57f9cc1d0618a928097cfbddd0a2e11",
+  "src/models/geometric_guard.py": "435dcb9aee55ac5b96f38bd4ad5a43433354387cd7fad1f7c9d81052e2db6312",
+  "src/models/tipguard_ps40_dt1_geom.py": "7a1655b4abac3418ceeeaa2385c68eab37cec1862623213849be40154db26574",
+  "src/models/dt2_companion.py": "4949fd8102b5db12c49596a1aaf8b22cf6c5e5074647f1f2ecac625e47e91539",
+  "src/models/n1_companion.py": "0aa7b8b36e1e0d8a4d2319f26de82b77b009d2e76084eb8b4f967b3955393c8b",
+  "src/models/tipguard_c_n1.py": "5c4e4ff3a9240084500effdb7035ee8b8174785d465f7f50177976f4f1181b7b",
+  "src/models/type_hgb.py": "eb086d5e7137fadf2498c9e392f60b5717c15a4c3abacb9274b731ad65aa2ce9",
+  "src/models/classifier.py": "500ed232e9e8169788e69d3dcbed774533b3fc2c9e61fc2b2569a4129dea13b8",
+  "src/models/learned_detector.py": "225edccc0ecf477a7ee766958fd04d5e5bf0dded3e81595607d0747c730420bc",
+  "src/models/reconstruction.py": "918aeceaad332335ef4233b8df5bbf1b0a87c71f97bbd4277b2fedb44c3e153f",
+  "src/features/line_features.py": "4abfeccc149bd6cc4a856a2a8a0f335e09c1263062ace6d25309ca34176f91c5",
+  "src/features/reference.py": "aa0a4084c2f101fa99225adfc5198dbd9efb8b782abf9d25527eeaed6b903318",
+  "src/features/tip_bounds.py": "9885997399f79114ceee13890a720ea7b9021922de99f813208d3386c9537eef",
+  "src/paths.py": "ff738a50de5bec022f27482848fb0893b264be28ce41a590514a3cb460478eb0",
+  "experiments/exp22_research/a12_confirm_cn1.py": "1a5196eca7d4b9ac479a63b42dd57be3465b19fb8fe81e8ce6938a9867a4d1a7",
+  "experiments/exp23_final/val_once_cn1.py": "5fbfbb14b296a13a3d50b37c0df442f33f4661d10d223c0237f1663c9d2eb8a4"
+ },
+ "git_commit": "bf559d3db196d147518d679262f3e20537a92fbe",
+ "fallbacks": {
+  "C": "src.models.tipguard_ps40_dt1_geom:make_detector (same bundle)",
+  "A": "src.models.tipguard_ps40_dt1:make_detector (same bundle)"
+ },
+ "reference": "Fusion (tipguard_fusion_full.pkl, sha 7f631e089dcdc494d04b912744859d22d1aaae23c0c8ffe6a48e9e5b39a74c82)",
+ "development_evidence": "A19 (docs/research/preregistration.md); deployed leaderboard docs/research/LEADERBOARD_deployed.md"
+}
