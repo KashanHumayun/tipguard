@@ -1,0 +1,118 @@
+{
+ "strict_baseline": {
+  "tau": 0.8554896379449982,
+  "top3_pooled_clean_peaks": [
+   0.8554896379449981,
+   0.5447935391691905,
+   0.5000257179162493
+  ],
+  "val": {
+   "mean_latency": 408.75,
+   "median_latency": 357.5,
+   "outcomes": {
+    "valid": 2,
+    "premature": 0,
+    "missed": 38
+   },
+   "valid_only_mean": 107.0,
+   "valid_only_n": 2,
+   "far_clean": 0.0,
+   "meets_far_target": true,
+   "macro_f1": 0.10229885057471264,
+   "f1_by_class": [
+    0.3448275862068966,
+    0.16666666666666666,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "confusion": [
+    [
+     10,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     9,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     9,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     10,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     10,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "latency_by_class_mean": {
+    "1": 410.3,
+    "2": 357.0,
+    "3": 414.1,
+    "4": 453.6
+   },
+   "radius_rmse_mean": 12.069273748963006,
+   "radius_rmse_n": 20
+  },
+  "train": {
+   "far_clean": 0.0,
+   "mean_latency": 448.9583333333333,
+   "outcomes": {
+    "valid": 12,
+    "premature": 0,
+    "missed": 108
+   },
+   "macro_f1": 0.12457542457542456
+  },
+  "official_cli_agrees_with_library": true
+ },
+ "tipguard_strict": {
+  "tau": 0.9912999018832822,
+  "mean": 199.775,
+  "median": 133.0,
+  "far": 0.0,
+  "macro_f1": 0.5573202614379085
+ },
+ "paired_bootstrap": {
+  "method": "paired scan bootstrap, 40 degraded scans, B=10000, seed 20261216, percentile 95 % CI ",
+  "mean_diff_tipguard_minus_baseline": -208.975,
+  "diff_ci95": [
+   -295.651875,
+   -131.32125000000005
+  ],
+  "relative_reduction_pct": 51.12538226299694,
+  "relative_reduction_ci95_pct": [
+   34.386017095255035,
+   66.58075678812183
+  ],
+  "scans_tipguard_faster_tied_slower": [
+   26,
+   14,
+   0
+  ],
+  "note": "resamples the 40 degraded validation scans only; 10 clean scans carry zero alarms for both and do not enter latency; tau of each detector is fixed (pooled calibration) and not re-derived inside the bootstrap",
+  "macro_f1_diff": 0.4550214108631958,
+  "macro_f1_diff_ci95": [
+   0.30339902821408654,
+   0.5794497174269655
+  ]
+ }
+}
