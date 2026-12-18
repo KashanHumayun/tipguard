@@ -3,13 +3,13 @@
 **Team MicroMind** (Kashan Humayun, lead; Azza Fadhel) · Machine Learning for Microscopy Hackathon 3 · **Challenge 3.10: SPM Tip Degradation Detection**
 (challenge, simulator, scorer and baseline by the organizers)
 
-TipGuard watches an AFM scan **one line at a time** and raises an alarm as soon as the probe tip has degraded (gradual blunting, abrupt fracture, double tip, debris pickup). It is strictly causal: the output for row `y` uses rows `0..y` only. The final detector is **C+N1**, frozen as `tipguard_c_n1_sohgb_e5_v1` (entry point `src.models.tipguard_c_n1:make_detector`; freeze record in `experiments/exp22_research/FINAL_FREEZE.json`). At the end of a scan it also returns the degradation type and reconstructs the tip radius and surface.
+TipGuard watches an AFM scan **one line at a time** and aims to detect probe tip degradation as early as possible (gradual blunting, abrupt fracture, double tip, debris pickup). It is strictly causal: the output for row `y` uses rows `0..y` only. The final detector is **C+N1**, frozen as `tipguard_c_n1_sohgb_e5_v1` (entry point `src.models.tipguard_c_n1:make_detector`; freeze record in `experiments/exp22_research/FINAL_FREEZE.json`). At the end of a scan it also returns the degradation type and reconstructs the tip radius and surface.
 
 All degradations in this work are **simulated** (real-AFM-derived and analytic surfaces scanned with simulated tips). Nothing here was tested on a real instrument or in closed-loop hardware control.
 
 ## Hackathon Submission
 
-- [Scientific report (PDF)](https://drive.google.com/file/d/1dWSb9Ae55kZNQIqPnXKghKE5Kq5UHPao/view?usp=drive_link)
+- [Scientific report (PDF)](https://drive.google.com/file/d/1dWSb9Ae55kZNQIqPnXKghKE5Kq5UHPao/view?usp=drive_link), also in this repository as [submission/Report.pdf](submission/Report.pdf)
 - [Video pitch](https://drive.google.com/drive/folders/1B72IEYJhEqxAloXpqWp2bI_tKdaTBaPj)
 - [Blind-test predictions](results/blind_test/predictions.csv): one row per hidden scan (50), produced by the frozen model. **We make no claim about blind-test accuracy**: the hidden labels are not available to us.
 - [Final frozen model](experiments/exp22_research/FINAL_FREEZE.json): `tipguard_c_n1_sohgb_e5_v1`, bundle SHA-256 `836d3422…`
@@ -57,9 +57,9 @@ Notes:
 
 ## Geometric certificate
 
-A noise-free image of a nominal cone tip (half-angle 15 degrees) cannot rise between two consecutive lines by more than `pixel_size / tan(15 deg)`. If the rise exceeds that bound by more than **2 nm** in both trace and retrace at the same pixel, the tip must have changed, and `p_deg` is set to at least 0.999 ([src/models/geometric_guard.py](src/models/geometric_guard.py), by Azza Fadhel). The certificate uses only lines `t` and `t-1`, needs **no healthy reference**, and has **no learned parameters**; the 15 degree half-angle comes from the challenge's nominal tip model, while the 2 nm margin is manually selected.
+A noise-free image of a nominal cone tip (half-angle 15 degrees) cannot rise between two consecutive lines by more than `pixel_size / tan(15 deg)`. If the rise exceeds that bound by more than **2 nm** in both trace and retrace at the same pixel, the observation violates the nominal-tip imaging model, indicating possible tip degradation, and `p_deg` is set to at least 0.999 ([src/models/geometric_guard.py](src/models/geometric_guard.py), by Azza Fadhel). The certificate uses only lines `t` and `t-1`, needs **no healthy reference**, and has **no learned parameters**; the 15 degree half-angle comes from the challenge's nominal tip model, while the 2 nm margin is manually selected.
 
-**Contribution (sealed synthetic ablation, 400 clean + 1,600 degraded scans, same tau for both arms; `results/metrics/exp22_A12_CONFIRMATION_CN1.json`):** adding the certificate to the otherwise identical arm without it lowers the strict-calibration mean penalized latency from **334.1 to 214.2 lines (-35.9 %)**. At the 5 % operating point the gain is smaller (104.0 to 95.1 lines, -8.5 %). The evidence is synthetic only; the ablation was not repeated on the official validation set. The rule assumes the nominal tip model (15 degree half-angle) and never fired on any clean scan of our development sets, which does not guarantee this for other instruments.
+**Contribution (sealed synthetic ablation, 400 clean + 1,600 degraded scans, under matched false-alarm calibration; `results/metrics/exp22_A12_CONFIRMATION_CN1.json`):** adding the certificate to the otherwise identical arm without it lowers the strict-calibration mean penalized latency from **334.1 to 214.2 lines (-35.9 %)**. At the 5 % operating point the gain is smaller (104.0 to 95.1 lines, -8.5 %). The evidence is synthetic only; the ablation was not repeated on the official validation set. The rule assumes the nominal tip model (15 degree half-angle) and never fired on any clean scan of our development sets, which does not guarantee this for other instruments.
 
 ## Robustness and protocol
 
